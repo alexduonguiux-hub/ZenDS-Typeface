@@ -51,6 +51,7 @@ b,strong{font-weight:600}
 .mbtn span:last-child{display:none}.top.open .mbtn span:first-child{display:none}.top.open .mbtn span:last-child{display:inline}
 .top .buy{grid-column:10/13;grid-row:1;justify-self:end;position:relative;z-index:1;display:inline-flex;align-items:center;height:32px;padding:0 12px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
 .top .buy:hover{background:rgba(156,66,52,.08)}
+.top .buy .pr{font-style:normal;font-weight:400}
 .top .buy.solid{background:var(--ink);color:var(--paper)}
 .top .buy.solid:hover{background:#84372b;border-color:#84372b}
 .top nav{position:fixed;left:0;top:48px;width:calc(var(--m)*2 + (100vw - var(--m)*2 - var(--gut)*11)/4 + var(--gut)*2);max-height:calc(100dvh - 48px);margin:0;padding:calc(var(--u)*1) var(--m) var(--m);background:var(--paper);display:flex;flex-direction:column;overflow-y:auto;counter-reset:mn;
@@ -399,7 +400,7 @@ footer .base{display:flex;flex-direction:column;align-items:center;gap:0;margin-
  <a class="logo" href="#top" aria-label="ZenDS Type">ZenDS<span class="zen" aria-hidden="true">&#xE001;</span><small>Type</small></a>
  <nav id="snav" aria-label="Sections"><a href="#playground">Playground</a><a href="#tester">Tester</a><a href="#glyphs">Glyphs</a><a href="#families">Families</a><a href="#languages">Languages</a><a href="#license">License</a><a href="#faq">FAQ</a></nav>
  <button class="mbtn" type="button" aria-expanded="false" aria-controls="snav"><span>Menu</span><span>Close</span></button>
- <a class="buy" href="#license"><span>Buy · $109</span></a>
+ <a class="buy" href="#license"><span>Buy · <i class="pr">$109</i></span></a>
  <span class="cur" aria-hidden="true"><b id="cur-n"></b><span id="cur-t"></span></span>
 </header>
 <main>
