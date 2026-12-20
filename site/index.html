@@ -437,6 +437,22 @@ html.ob-on{overflow:hidden}
 .ob-on main>:not(.hero):not(#playground),.ob-on footer{visibility:hidden}
 .ob-on .hmeta{opacity:var(--hm,0)}
 .ob-on #playground{opacity:var(--c,0);translate:0 calc((1 - var(--c,0)) * 24vh)}
+
+/* custom cursor (mouse only): a difference disc tuned so that on paper it reads as the ink brown (#fffef9 − #9c4234 = #63bcc5); over the carousel it grows and says Swipe */
+#cur{display:none}
+@media (hover:hover) and (pointer:fine){
+html.cc,html.cc *{cursor:none!important}
+html.cc textarea,html.cc input:not([type=range]){cursor:text!important}
+html.cc #cur{display:grid;place-items:center;position:fixed;left:0;top:0;z-index:70;pointer-events:none;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#63bcc5;mix-blend-mode:difference;opacity:0;
+ transition:width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1),margin .45s cubic-bezier(.2,.8,.2,1),opacity .2s,scale .2s}
+html.cc #cur span{font:600 var(--S)/1 var(--d);text-transform:uppercase;letter-spacing:.05em;color:#000;white-space:nowrap;opacity:0;transform:scale(.5);transition:opacity .2s,transform .35s cubic-bezier(.2,.8,.2,1)}
+html.cc #cur.on{opacity:1}
+html.cc #cur.ln{width:26px;height:26px;margin:-13px 0 0 -13px}
+html.cc #cur.sw{width:96px;height:96px;margin:-48px 0 0 -48px}
+html.cc #cur.sw span{opacity:1;transform:none;transition-delay:.08s}
+html.cc #cur.dn{scale:.85}
+html.cc #cur.tx{opacity:0}
+}
 </style>
 </head>
 <body>
@@ -1008,6 +1024,21 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
    const box=els[0].parentElement,cs=getComputedStyle(box),cw=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
    const hw=parseFloat(getComputedStyle(document.getElementById('word')).fontSize);const fs=Math.min(hw*(mult[g[0]]||1),...els.map(e=>cw*.96/w700(e)));els.forEach(e=>e.style.fontSize=fs.toFixed(1)+'px')}}
  document.fonts.ready.then(run);addEventListener('resize',run);mq.addEventListener('change',run)})();
+</script>
+<script>
+(()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ const R=document.documentElement,c=document.createElement('div');c.id='cur';c.setAttribute('aria-hidden','true');c.innerHTML='<span>Swipe</span>';document.body.appendChild(c);R.classList.add('cc');
+ const red=matchMedia('(prefers-reduced-motion: reduce)').matches;let x=0,y=0,tx=0,ty=0,raf=0;
+ function tick(){const k=red?1:.3;x+=(tx-x)*k;y+=(ty-y)*k;c.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;raf=Math.abs(tx-x)+Math.abs(ty-y)>.2?requestAnimationFrame(tick):0}
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;
+  if(!c.classList.contains('on')){x=tx;y=ty;c.classList.add('on')}
+  const t=e.target instanceof Element?e.target:null,sw=!!(t&&t.closest('#car'));
+  c.classList.toggle('sw',sw);c.classList.toggle('ln',!sw&&!!(t&&t.closest('a,button,summary,label,input[type=range],.gl button,[role=button]')));
+  c.classList.toggle('tx',!!(t&&t.closest('textarea,input:not([type=range]),[contenteditable=true]')));
+  if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+ R.addEventListener('mouseleave',()=>c.classList.remove('on'));R.addEventListener('mouseenter',()=>c.classList.add('on'));
+ addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')c.classList.add('dn')});addEventListener('pointerup',()=>c.classList.remove('dn'));
+ addEventListener('blur',()=>c.classList.remove('on'))})();
 </script>
 </body>
 </html>
