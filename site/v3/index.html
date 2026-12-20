@@ -857,12 +857,12 @@ let tk=0,lk=-1;const tick=()=>{tk=0;const y=scrollY,h=R.scrollHeight-innerHeight
 addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:true});tick();})();
 </script>
 <script>
-/* checkout: Lemon Squeezy overlay. Paste the product's checkout link (Share → Checkout URL) into LS_URL.
-   Empty → the Buy button stays an e-mail to hello@dizai.studio. */
-(()=>{const LS_URL='';if(!LS_URL)return;const u=LS_URL+(LS_URL.includes('?')?'&':'?')+'embed=1&media=0&logo=0';
- const b=document.getElementById('buylic');b.href=u;b.classList.add('lemonsqueezy-button');
- const s=document.createElement('script');s.src='https://app.lemonsqueezy.com/js/lemon.js';s.defer=true;
- s.onload=()=>window.createLemonSqueezy&&window.createLemonSqueezy();document.head.appendChild(s)})();
+/* checkout: Gumroad overlay. Paste the product's link (Share → e.g. https://dizai.gumroad.com/l/zends) into GR_URL.
+   Empty → the Buy button stays an e-mail to hello@dizai.studio. gumroad.js opens the checkout over the page;
+   without JS the link still goes to the Gumroad product page. */
+(()=>{const GR_URL='';if(!GR_URL)return;
+ const b=document.getElementById('buylic');b.href=GR_URL;b.dataset.gumroadOverlayCheckout='true';   /* no .gumroad-button class: it would restyle the button */
+ const s=document.createElement('script');s.src='https://gumroad.com/js/gumroad.js';s.async=true;document.head.appendChild(s)})();
 </script>
 </body>
 </html>
