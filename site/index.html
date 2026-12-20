@@ -3,341 +3,439 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZenDS typeface</title>
-<meta name="claude:search" content="Cream and black type foundry product page for ZenDS and ZenDS Rounded, a condensed display typeface by Đìzai Studio. A fixed left column holds the name, specs, section index and buy buttons while specimens scroll on the right: a live type tester, sixteen styles, a glyph explorer with metric lines, Vietnamese accents, languages, OpenType features, licence and FAQ.">
-<meta name="description" content="ZenDS and ZenDS Rounded — a condensed display typeface family by Đìzai Studio. Variable weight 400–700 and italic, full Vietnamese, Latin and Cyrillic. One licence for every use.">
+<title>ZenDS Typeface</title>
+<meta name="description" content="ZenDS and ZenDS Rounded — a condensed display typeface family by Đìzai Studio. Variable weight 400–700 and italic, full Vietnamese, Latin and Cyrillic. One license for every use.">
 <style>
 @font-face{font-family:"ZenDS";src:url("fonts/ZenDS-VF-1000.woff2") format("woff2");font-weight:400 700;font-display:block}
 @font-face{font-family:"ZenDS Rounded";src:url("fonts/ZenDSRounded-VF-1000.woff2") format("woff2");font-weight:400 700;font-display:block}
-:root{color-scheme:light;--ink:#9c4234;--paper:#fffef9;--mute:#ab5e52;--line:#9c4234;
- --brick:var(--ink);--coral:var(--ink);--cream:var(--paper);--bgc:var(--paper);
- --d:"ZenDS",Impact,"Arial Narrow",sans-serif;--r:"ZenDS Rounded","ZenDS",Impact,sans-serif;--t:"ZenDS Rounded","ZenDS",system-ui,sans-serif;--g:clamp(16px,2.4vw,40px);--side:clamp(260px,24vw,340px);--side-bg:#fffef9;--tone:rgba(156,66,52,.055)}
+/* ───────── grid module ─────────
+   12 columns · gutter --gut · margin --m · baseline unit --u (8px)
+   type scale (one family, three sizes that matter):
+   S  label   15–18px caps           → meta, captions, column text
+   M  medium  clamp(28,3.4vw,52)   → statements, list rows
+   L  large   clamp(64,10vw,170)   → section words, numbers
+   XL fit     the line fills the 12 columns (hero, footer)
+   KEYLINES: everything starts on one of four edges — K1 col 1 · K2 col 4 · K3 col 7 · K4 col 10.
+   Press G to show the grid.                                                     */
+:root{color-scheme:light;--ink:#9c4234;--paper:#fffef9;--mute:var(--ink);--hair:rgba(156,66,52,.28);--tint:rgba(156,66,52,.12);
+ --d:"ZenDS",Impact,"Arial Narrow",sans-serif;--r:"ZenDS Rounded","ZenDS",Impact,sans-serif;
+ --m:clamp(16px,2.5vw,40px);--gut:clamp(12px,1.4vw,24px);--u:8px;
+ --S:clamp(15px,1.2vw,18px);--M:clamp(28px,3.4vw,52px);--L:clamp(64px,10vw,170px);--P:clamp(20px,1.9vw,28px);
+ --side-bg:#fffef9;--paper2:#fffef9;--brick:var(--ink);--coral:var(--ink);--cream:var(--paper);--tone:rgba(156,66,52,.055)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.25 var(--t);letter-spacing:.012em;overflow-x:clip}
+html{scroll-padding-top:56px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--S)/1.08 var(--d);text-transform:uppercase;letter-spacing:.05em;overflow-x:clip}
 a{color:inherit}
-button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.z{font-family:var(--d);font-weight:600;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(15px,1.3vw,18px);line-height:1.15}
-.inv{}
+button{font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+p{margin:0}
+b,strong{font-weight:600}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding:0 var(--m)}
+.lc{text-transform:none;letter-spacing:0}                      /* running text keeps its case */
+.mute{color:var(--mute)}
+.M{font-size:var(--M);line-height:.95;font-weight:400;letter-spacing:0}
+.L{font-size:var(--L);line-height:.86;font-weight:600;letter-spacing:0}
+/* cap box: the element is exactly cap-height tall (ZenDS: asc .905, desc .215, cap .69 → .155em each side at line-height 1) */
+.cap{line-height:1;margin:-.155em 0}
+/* guide rules at cap height and baseline, like a type-hierarchy sheet */
+.rule{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.rule>span{display:block;line-height:1;margin:-.155em 0}   /* inner span trimmed to cap height, so the rules sit on cap line and baseline */
+.fit{display:block;width:max-content;white-space:nowrap;font-weight:600;line-height:.84;font-size:20vw}
 .lg{text-transform:none;letter-spacing:0;font-variant-ligatures:common-ligatures}
-.fit{display:block;width:max-content;white-space:nowrap;font-family:var(--d);font-weight:700;text-transform:uppercase;line-height:.84;font-size:20vw}
 
-.box{display:inline-flex;background:rgba(156,66,52,.12);padding:3px;gap:2px}
-.box>*{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;background:none;border:0;cursor:pointer;font-family:var(--d);font-weight:600;text-transform:uppercase;font-size:clamp(16px,1.4vw,19px);letter-spacing:.01em;text-decoration:none}
-.box>span{color:var(--mute);padding-right:8px}
+/* top bar: Menu at keyline 1, logo centred, Buy at the right edge. The section list drops from Menu. */
+.top{position:sticky;top:0;z-index:6;background:var(--paper);height:48px;align-items:center}
+.top .logo{grid-column:1/13;grid-row:1;justify-self:center;font-weight:600;font-size:var(--S);letter-spacing:0;text-decoration:none;white-space:nowrap}
+.top .logo small,.flogo small{font-size:inherit;font-weight:400;font-variation-settings:"wght" 400}
+.mbtn{grid-column:1/4;grid-row:1;justify-self:start;position:relative;z-index:1;background:none;border:0;padding:12px 0;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+.mbtn span:last-child{display:none}.top.open .mbtn span:first-child{display:none}.top.open .mbtn span:last-child{display:inline}
+.top .buy{grid-column:10/13;grid-row:1;justify-self:end;position:relative;z-index:1;display:inline-flex;align-items:center;height:32px;padding:0 12px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
+.top .buy:hover{background:rgba(156,66,52,.08)}
+.top .buy .pr{font-style:normal;font-weight:400}
+.top .buy.solid{background:var(--ink);color:var(--paper)}
+.top .buy.solid:hover{background:#84372b;border-color:#84372b}
+.top nav{position:fixed;left:0;top:48px;width:calc(var(--m)*2 + (100vw - var(--m)*2 - var(--gut)*11)/4 + var(--gut)*2);max-height:calc(100dvh - 48px);margin:0;padding:calc(var(--u)*1) var(--m) var(--m);background:var(--paper);display:flex;flex-direction:column;overflow-y:auto;counter-reset:mn;
+ visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+.top.open nav{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .2s}
+.top nav a{display:grid;grid-template-columns:3ch minmax(0,1fr);column-gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--hair);color:var(--ink);text-decoration:none;font-size:var(--M);line-height:1;font-weight:400;letter-spacing:0;counter-increment:mn;transition:padding .2s}
+.top nav a:last-child{border-bottom:1px solid var(--hair)}
+.top nav a:hover{padding-left:6px}
+.top nav a::before{content:counter(mn,decimal-leading-zero);font-size:var(--S);letter-spacing:.05em}
+.top nav a.on::before{content:"→"}
 
-.box>span{cursor:default}
-.box i{font-style:normal}
-.box button{color:var(--ink)}
-.box [aria-pressed=true]{background:var(--side-bg);color:var(--ink)}
-.box [aria-pressed=true] i{color:var(--ink)}
-.btn{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 18px;border:1.5px solid currentColor;font:600 clamp(18px,1.5vw,21px)/1 var(--d);text-transform:uppercase;text-decoration:none;letter-spacing:.01em}
-.btn.solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-
-.btn:hover{opacity:.85}
-
-/* layout: fixed spec column + scrolling specimen */
-.page{display:grid;grid-template-columns:var(--side) minmax(0,1fr)}
-aside{position:sticky;top:0;height:100vh;height:100svh;overflow:auto;background:var(--side-bg);padding:24px 20px;display:flex;flex-direction:column;gap:16px}
-aside .logo{font:700 36px/.9 var(--d);white-space:nowrap;text-transform:uppercase;text-decoration:none}
-aside .logo{display:block}
-aside .logo small{font-size:inherit;font-weight:400;font-variation-settings:"wght" 400}
-aside p{margin:0;font-size:15px}
-dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);row-gap:2px}
-dt,dd{margin:0;padding:2px 0;font-size:16px}
-dt{color:var(--mute);padding-right:12px}
-dd{text-align:right}
-.idx{display:flex;flex-direction:column}
-.idx a{display:flex;justify-content:space-between;text-decoration:none;padding:3px 0;color:var(--mute)}
-.idx a.on{color:var(--ink)}
-.idx a.on::after{content:"←"}
-aside .buy{margin-top:auto;display:flex;flex-direction:column;gap:8px}
-main{min-width:0}
-section{padding:clamp(40px,5vw,88px) var(--g) clamp(28px,4vw,64px)}
-.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:clamp(20px,3vw,40px)}
-.sh .gh{margin:0}
-.rh{--hs:clamp(20px,1.8vw,26px);display:grid;grid-template-columns:3.2em auto minmax(0,1fr);align-items:start;gap:8px 16px;border-top:1px solid;padding-top:10px}
-.rh .no{font:500 18px/1 var(--d);color:var(--mute);padding-top:calc((var(--hs) - 18px)*.155)}  /* đỉnh số = đỉnh chữ hoa tiêu đề */
-.rh h2{margin:0;font:600 var(--hs)/1 var(--d);text-transform:uppercase;letter-spacing:.01em}
-.rh>p,.rh>.box{justify-self:end;text-align:right}
-.rh>p{color:var(--mute)}
-.rh>p{max-width:46ch;font-size:16px;line-height:1.3}
-@media(max-width:700px){.rh{grid-template-columns:2.4em minmax(0,1fr)}.rh>p,.rh>.box{grid-column:1/-1;justify-self:start;text-align:left}}
-.sh p{margin:0;max-width:40ch;text-align:right}
-.mbar{display:none}
-@media(max-height:900px) and (min-width:901px){aside>p{display:none}dt,dd{padding:3px 0}.idx a{padding:1px 0}aside .btn{min-height:46px}}
-@media(max-width:900px){
- .page{grid-template-columns:minmax(0,1fr)}
- aside{display:none}
- .mbar{display:flex;position:sticky;top:0;z-index:5;height:52px;align-items:center;justify-content:space-between;padding:0 var(--g);background:var(--side-bg);border-bottom:1px solid rgba(156,66,52,.12)}
- .mbar a{text-decoration:none}
- .mbar .mlogo{font-weight:700;font-size:22px;white-space:nowrap}
- .mbar .mlogo small{font-size:inherit;font-weight:400;font-variation-settings:"wght" 400}
- .sh p{text-align:left}
+@media(max-width:800px){
+ .top nav{right:0;width:auto;height:calc(100dvh - 48px);max-height:none;padding-top:calc(var(--u)*2)}
+ .top nav a{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gut);padding:12px 0;font-size:var(--M)}
+ .top nav a.on::before{content:"→ " counter(mn,decimal-leading-zero)}
+ body.mopen{overflow:hidden}
 }
 
-/* hero */
-.hero{min-height:100svh;display:flex;flex-direction:column;padding-top:var(--g)}
-.word{margin:auto 0 0;font-weight:700;cursor:crosshair;touch-action:pan-y;user-select:none}
-.word .fit{line-height:.8;padding-top:.04em}
-.word span span{display:inline-block;font-variation-settings:'wght' var(--w,700),'slnt' var(--s,0)}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);margin-top:clamp(16px,2vw,28px)}
-.hgrid>div{padding:0}
+/* section head: number + name left, descriptor right, hairline over the whole width */
+section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
+.sh{border-top:1px solid;padding-top:10px;margin:0 var(--m) calc(var(--u)*5);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:2px;align-items:start}
 
-.tp{font:400 clamp(64px,9vw,150px)/.8 var(--r);text-transform:uppercase;animation:wg 5s ease-in-out infinite alternate}
-@keyframes wg{from{font-variation-settings:'wght' 400}to{font-variation-settings:'wght' 700}}
-.axes div{display:grid;grid-template-columns:44px minmax(0,1fr) 48px;align-items:center;gap:10px;margin-bottom:10px}
-.axes i{height:1.5px;background:rgba(156,66,52,.2);position:relative}
-.axes s{position:absolute;left:0;top:-5px;width:4px;height:12px;background:var(--ink);transition:left .12s}
-.axes b{text-align:right;font-weight:600}
-.axes p{margin:4px 0 0;opacity:.6;font-size:14px}
-.hcta p{margin:0 0 14px;font-size:15px;opacity:.85;max-width:40ch}
-.hero .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid;margin-top:clamp(16px,2vw,24px)}
-.hero .row div{padding:12px 12px 0 0}
-.hero .row b{display:block;font:700 clamp(28px,3vw,48px)/1 var(--d)}
-@media(max-width:900px) and (min-width:601px){.hero{min-height:calc(100svh - 52px)}}
-@media(max-width:1000px) and (min-width:601px){.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:600px){.hero{min-height:0}.hero .row{grid-template-columns:repeat(2,minmax(0,1fr))}.hgrid{grid-template-columns:minmax(0,1fr)}.hgrid>div+div{border-left:0;padding-left:0}}
-@media(prefers-reduced-motion:reduce){.tp{animation:none}.axes s{transition:none}}
+.sh .no{grid-column:1/4}
+.sh .ht{grid-column:4/7;display:flex;flex-direction:column;gap:2px}
+.sh h2{margin:0 0 8px;font:inherit;font-size:var(--M);line-height:.9;font-weight:600;letter-spacing:0}
+.sh .ds{grid-column:7/13}
+.sh .meta{color:var(--mute);white-space:pre}
+.sh .box{grid-column:7/13;justify-self:start}
+@media(max-width:900px){.sh .no{grid-column:1/7}.sh .ht,.sh .ds,.sh .box{grid-column:7/13}.sh .box{margin-top:12px}}
+@media(max-width:600px){.sh .ds,.sh .box{grid-column:1/13}.sh .ds{margin-top:10px}}
 
-/* micro interactions */
-.btn{transition:background .2s,color .2s,transform .12s}
-.btn:active{transform:scale(.98)}
-.btn span:last-child{transition:transform .25s}
-.btn:hover span:last-child{transform:translateX(4px)}
-.btn:hover{opacity:1}
-.btn.solid:hover{background:#84372b;border-color:#84372b;color:var(--paper)}
-.btn:not(.solid):hover{background:rgba(156,66,52,.08)}
-
-
-.box>*{transition:background .18s}
-.box{position:relative;isolation:isolate}
-.box>button{position:relative;z-index:1;transition:color .25s,background .18s}
+/* segmented controls and buttons (unchanged behaviour) */
+.box{display:inline-flex;background:var(--tint);padding:3px;gap:2px;position:relative;isolation:isolate}
+.box>*{display:flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;background:none;border:0;cursor:pointer;font-weight:400;text-decoration:none;transition:background .18s}
+.box>span{color:var(--mute);padding-right:6px;cursor:default;font-weight:400}
+.box i{font-style:normal;display:inline-block;transition:transform .15s}
+.box>button{position:relative;z-index:1;min-width:64px;transition:color .25s,background .18s}
+.box [aria-pressed=true]{background:var(--side-bg)}
 .box>b.knob{position:absolute;top:3px;bottom:3px;left:0;width:0;padding:0;margin:0;min-height:0;flex:none;background:var(--side-bg);z-index:0;pointer-events:none;transition:transform .38s cubic-bezier(.3,1.25,.4,1),width .38s cubic-bezier(.3,1.25,.4,1)}
 .box.k [aria-pressed=true]{background:none}
 .box.k button:active i{transform:scale(.94)}
-.box i{display:inline-block;transition:transform .15s}
-@media(prefers-reduced-motion:reduce){.box>b.knob{transition:none}}
 .box button:not([aria-pressed=true]):hover{background:rgba(156,66,52,.1)}
-.srow{cursor:pointer;transition:padding .25s}
-.srow .tx{transition:transform .3s}
-.srow:hover .tx{transform:translateX(12px)}
-.srow .nm::after{content:"Try in tester →";display:block;margin-top:4px;font-size:12px;opacity:0;transition:opacity .2s}
-.srow:hover .nm::after{opacity:.7}
-summary::after{transition:transform .25s}
-details[open] summary::after{content:"+";transform:rotate(45deg)}
-details[open] p{animation:fd .3s ease}
-@keyframes fd{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-summary:hover{padding-left:6px;transition:padding .2s}
-.grp button{transition:transform .12s}
-.grp button:hover{transform:scale(1.12)}
-#gch.pop{animation:pop .22s ease}
-#gch .bl{display:inline-block;width:0;height:0;vertical-align:baseline}
-@keyframes pop{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 16px;font:600 16px/1 var(--d);text-transform:uppercase;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:9}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.idx a{transition:color .2s,padding .2s}
-.idx a:hover{color:var(--ink);padding-left:4px}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 16px;border:1.5px solid var(--ink);font-weight:600;font-size:var(--S);text-decoration:none;transition:background .2s,transform .12s}
+.btn>span,.top .buy>span{text-box:trim-both cap alphabetic;line-height:1}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:#84372b;border-color:#84372b}
+.btn:not(.solid):hover{background:rgba(156,66,52,.08)}
+.btn:active{transform:scale(.98)}
+.btn span:last-child{transition:transform .25s;font-weight:400}
+.btn:hover span:last-child{transform:translateX(4px)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* tester */
-.ctrls{display:flex;flex-wrap:wrap;gap:10px}
-.sl{display:flex;align-items:center;gap:12px;background:rgba(156,66,52,.12);padding:0 14px;min-height:50px}
-.sl label{color:var(--mute)}
-.sl label,.sl output{font-family:var(--d);font-weight:600;text-transform:uppercase;font-size:clamp(16px,1.4vw,19px);white-space:nowrap}
-.sl output{min-width:3ch;text-align:right}
-input[type=range]{-webkit-appearance:none;appearance:none;width:clamp(100px,10vw,160px);height:28px;background:none;margin:0;cursor:pointer;color:inherit}
-input[type=range]::-webkit-slider-runnable-track{height:1.5px;background:currentColor}
-input[type=range]::-moz-range-track{height:1.5px;background:currentColor}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:24px;margin-top:-11px;background:var(--ink);border:0}
-input[type=range]::-moz-range-thumb{width:10px;height:24px;background:var(--ink);border:0;border-radius:0}
-@media(max-width:600px){.ctrls>*{width:100%}.ctrls .box>*{flex:1}.ctrls .box>span{flex:none}.sl input{flex:1;width:auto}}
-.presets{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:10px}
-.presets button{background:none;border:0;min-height:44px;padding:0 4px;cursor:pointer;color:var(--mute)}
+/* ── hero (after the exhibition poster: one huge line, then the grid breaks it up) ── */
+.hero{min-height:calc(100svh - 48px);display:flex;flex-direction:column;padding:calc(var(--u)*2) 0 calc(var(--u)*3)}
+.hero .meta{row-gap:4px}
+.hero .meta>*{grid-column:span 3}
+.word{margin:auto 0 0;padding:0 var(--m);cursor:crosshair;touch-action:pan-y;user-select:none;font-weight:600}
+.word .fit{line-height:.8;padding-top:.04em}
+.word span span{display:inline-block;will-change:transform,opacity;font-variation-settings:'wght' var(--w,700),'slnt' var(--s,0)}
+.h2row{align-items:start;margin-top:calc(var(--u)*2)}
+.h2row .big{font-weight:600;line-height:.8;letter-spacing:0;font-size:var(--hb,var(--L))}
+.h2row .a{grid-column:1/4}
+.h2row .b{grid-column:4/10;padding-top:.2em}
+.h2row .c{grid-column:10/13}
+.h3row{margin-top:calc(var(--u)*1)}
+.h3row .big{grid-column:4/13}
+.axes>div{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;margin-bottom:6px}
+.axes i{height:1px;background:var(--hair);position:relative}
+.axes s{position:absolute;left:0;top:-5px;width:3px;height:11px;background:var(--ink);transition:left .12s}
+.axes b{text-align:right}
+.cols{margin-top:calc(var(--u)*5);row-gap:24px}
+.cols>div{grid-column:span 3}
+.cols>.cbuy{grid-column:10/13}
+.cols p+p{margin-top:2px}
+.cols .btn{margin-top:4px}
+@media(max-width:900px){.cols>.cbuy{grid-column:span 6}.h2row .a{grid-column:1/7}.h2row .c{grid-column:7/13;grid-row:1}.h2row .b{grid-column:1/13;grid-row:2;margin-top:16px}.h3row .big{grid-column:1/13}.cols>div{grid-column:span 6}.hero .meta>*{grid-column:span 6}}
+@media(max-width:600px){.hero{min-height:0}.cols>div,.cols>.cbuy{grid-column:1/13}}
+
+/* ── tester ── */
+.ctrls{grid-column:1/13;display:flex;flex-wrap:wrap;gap:8px}
+/* the bar fills the full width; each group has a floor, so they wrap as the screen narrows */
+.ctrls>.box{flex:none}
+.ctrls .box>*{flex:none}
+@media(max-width:900px){.ctrls>.box{flex:1 1 auto;min-width:min(100%,240px)}.ctrls .box>*{flex:1 1 auto}.ctrls .box>span{flex:0 0 auto}}
+.ctrls>.sl{flex:1 1 150px;min-width:min(100%,150px)}
+@media(max-width:900px){.ctrls>.sl{flex-basis:220px;min-width:min(100%,220px)}}
+.ctrls .sl input{flex:1 1 0;width:auto;min-width:40px}
+.sl output{flex:none}
+.sl{display:flex;align-items:center;gap:10px;background:var(--tint);padding:0 12px;min-height:46px}
+.sl label{color:var(--mute);font-weight:400}
+.sl output{min-width:3ch;text-align:right;font-weight:400}
+input[type=range]{-webkit-appearance:none;appearance:none;width:clamp(90px,9vw,150px);height:28px;background:none;margin:0;cursor:pointer;color:inherit}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--hair)}
+input[type=range]::-moz-range-track{height:1px;background:var(--hair)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:3px;height:11px;margin-top:-5px;background:var(--ink);border:0}
+input[type=range]::-moz-range-thumb{width:3px;height:11px;background:var(--ink);border:0;border-radius:0}
+@media(max-width:600px){.ctrls>*{width:100%}}
+.presets{grid-column:1/13;display:flex;flex-wrap:wrap;gap:0 14px;margin-top:10px}
+.presets button{background:none;border:0;min-height:40px;padding:0;cursor:pointer;color:var(--mute)}
 .presets button:hover{color:var(--ink)}
-.presets span{align-self:center;color:var(--mute)}
-#tt{display:block;width:100%;background:none;border:0;color:var(--ink);resize:none;overflow:hidden;padding:.32em 0 .22em;margin:clamp(12px,2vw,28px) 0 0;line-height:1.12;font-family:var(--d)}
+.presets span{display:flex;align-items:center;font-feature-settings:"case" 1}
+#tt{grid-column:1/13;display:block;width:100%;background:none;border:0;color:var(--ink);resize:none;overflow:hidden;padding:.3em 0 .2em;margin-top:calc(var(--u)*3);line-height:1.12;font-family:var(--d);letter-spacing:0;text-transform:none}
 #tt:focus-visible{outline:0}
 
-/* glyph explorer (layout after foundry specimen pages: sticky preview + all groups listed) */
-.gh{font:700 clamp(64px,9vw,140px)/.85 var(--d);text-transform:uppercase;margin:0 0 clamp(20px,3vw,40px)}
-.gh sup{font-size:.22em;vertical-align:top;margin-left:.15em;position:relative;top:.25em}
-.gx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:start;--gw:700;--gf:var(--d)}
-.gl{align-self:stretch}
-.gstick{position:sticky;top:68px}
-.gctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.gfig{--fs:clamp(180px,22vw,330px);position:relative;margin:0;height:calc(var(--fs)*1.2);display:flex;justify-content:center;overflow:hidden}
-.ml{position:absolute;left:0;right:0;top:calc(var(--fs)*(var(--y) + .02));border-top:1px solid color-mix(in srgb,var(--brick) 35%,transparent)}
-.ml span{position:absolute;left:0;bottom:3px;font:400 12px/1 var(--d);font-variation-settings:'wght' 400;text-transform:uppercase;letter-spacing:.02em;opacity:.7}
-#gch{position:relative;display:inline-block;font-size:var(--fs);line-height:1.12;margin-top:calc(var(--fs)*.02);font-family:var(--gf);font-variation-settings:'wght' var(--gw);color:var(--brick);border-inline:1px dashed color-mix(in srgb,var(--coral) 70%,transparent);height:calc(var(--fs)*1.12)}
-.ginfo{display:flex;justify-content:space-between;padding-top:10px}
-.grp+.grp{margin-top:28px}
-.grp h3{display:flex;justify-content:space-between;font:600 clamp(16px,1.4vw,19px)/1 var(--d);text-transform:uppercase;letter-spacing:.01em;color:var(--mute);padding-bottom:6px;margin:0 0 4px}
-.grp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}
-.grp button{width:100%;aspect-ratio:1;background:none;border:0;cursor:pointer;color:var(--brick);font-size:28px;line-height:1;font-family:var(--gf);font-variation-settings:'wght' var(--gw)}
-.grp button:hover{background:color-mix(in srgb,var(--brick) 10%,transparent)}
-.grp button[aria-pressed=true]{background:var(--coral);color:var(--cream)}
-@media(max-width:780px){.gx{grid-template-columns:minmax(0,1fr)}.gl{position:sticky;top:52px;z-index:2;background:var(--cream);padding:8px 0 4px;align-self:start}.gstick{position:static}.gfig{--fs:110px}.gctl{margin-bottom:6px}.gctl .box>*{padding:0 10px;min-height:40px}.ginfo{padding-top:6px}}
-
-
-.gstick{top:24px}
-@media(max-width:780px){.gl{background:var(--paper)}}
-.ml{border-top-color:rgba(156,66,52,.2)}
-#gch{border-inline-color:rgba(156,66,52,.45)}
-.grp button:hover{background:rgba(156,66,52,.07)}
-.grp button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-
-/* styles */
-.srow{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px;align-items:center;padding:0}
-
-.srow .nm{font:600 clamp(15px,1.3vw,18px)/1.2 var(--d);text-transform:uppercase}
+/* ── styles: a type-hierarchy sheet, every sample between its cap and base rules ── */
+.srow{grid-column:1/13;display:grid;grid-template-columns:subgrid;align-items:end;padding:calc(var(--u)*2) 0;cursor:pointer}
+.srow .nm{grid-column:1/4;align-self:start;padding-top:2px}
 .srow .nm span{display:block;color:var(--mute)}
-.srow .tx{font-size:clamp(38px,5.6vw,88px);line-height:1;white-space:nowrap;overflow-x:clip;overflow-y:visible;padding:.14em 0 .02em}
-@media(max-width:600px){.srow{grid-template-columns:minmax(0,1fr);gap:0}}
+.srow .tx{grid-column:4/13;font-size:var(--L);white-space:nowrap;overflow:clip;overflow-clip-margin:.2em;letter-spacing:0;text-transform:none}
+.srow .tx span{display:block;line-height:1;margin:-.155em 0;padding:0}
+.srow .tx{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.srow .tx span{transition:transform .3s}
+.srow:hover .tx span{transform:translateX(12px)}
+@media(max-width:900px){.srow .nm{grid-column:1/13;margin-bottom:12px}.srow .tx{grid-column:1/13}}
 
-/* families */
-.fam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0}
-.fam>div{padding:clamp(28px,4vw,56px) var(--g);display:flex;flex-direction:column;gap:14px}
+/* ── glyphs: same layout and interaction as before ── */
+#glyphs .gx{margin:0 var(--m)}
+.gx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gut);align-items:start;--gw:700;--gf:var(--d);text-transform:none;letter-spacing:0}
+.gl{align-self:stretch}
+.gstick{position:sticky;top:64px}
+.gctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em}
+.gfig{--fs:clamp(180px,22vw,330px);position:relative;margin:0;height:calc(var(--fs)*1.3);display:flex;justify-content:center;overflow:hidden}
+.ml{position:absolute;left:0;right:0;top:calc(var(--fs)*(var(--y) + .02));border-top:1px solid rgba(156,66,52,.2)}
+.ml span{position:absolute;left:0;bottom:3px;font:400 var(--S)/1 var(--d);text-transform:uppercase;letter-spacing:.05em}
+#gch{position:relative;display:inline-block;font-size:var(--fs);line-height:1.12;margin-top:calc(var(--fs)*.12);font-family:var(--gf);font-variation-settings:'wght' var(--gw);color:var(--ink);border-inline:1px dashed rgba(156,66,52,.45);height:calc(var(--fs)*1.12)}
+#gch .bl{display:inline-block;width:0;height:0;vertical-align:baseline}
+.ginfo{display:flex;justify-content:space-between;padding-top:10px;text-transform:uppercase;letter-spacing:.05em}
+/* outline on hover: the font's real drawing points (OTF, after R58) over the glyph */
+.gfig{cursor:crosshair}
+.gfig:focus-visible{outline:1px dashed var(--ink);outline-offset:-1px}
+#gch{transition:color .2s}
+.gfig.ol #gch{color:transparent}
+.gol{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .2s;overflow:visible}
+.gfig.ol .gol{opacity:1}
+.gol .sh{fill:rgba(156,66,52,.08);fill:color-mix(in srgb,var(--ink) 9%,transparent);stroke:var(--ink);stroke-width:1.25;stroke-linejoin:round}
+.gol .hd{stroke:rgba(156,66,52,.75);stroke-width:1;fill:none}
+.gol .on{fill:var(--ink)}
+.gol .of{fill:var(--paper);stroke:rgba(156,66,52,.95);stroke-width:1.25}
+.ghint{position:absolute;right:0;top:4px;font:400 var(--S)/1 var(--d);text-transform:uppercase;letter-spacing:.05em;color:var(--mute);pointer-events:none}
+#gpts{display:none}
+.gx.ol #gpts{display:inline}.gx.ol #ggrp{display:none}
+.grp+.grp{margin-top:28px}
+.grp h3{display:flex;justify-content:space-between;font:400 var(--S)/1 var(--d);text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding-bottom:6px;margin:0 0 4px;border-bottom:1px solid var(--hair)}
+.grp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}
+.grp button{width:100%;aspect-ratio:1;background:none;border:0;cursor:pointer;color:var(--ink);font-size:28px;line-height:1;font-family:var(--gf);font-variation-settings:'wght' var(--gw);text-transform:none;letter-spacing:0;transition:transform .12s}
+.grp button:hover{background:rgba(156,66,52,.07);transform:scale(1.12)}
+.grp button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+@media(max-width:780px){.gx{grid-template-columns:minmax(0,1fr)}.gl{position:sticky;top:48px;z-index:2;background:var(--paper);padding:8px 0 4px;align-self:start}.gstick{position:static}.gfig{--fs:110px}.gctl{margin-bottom:6px}.gctl .box>*{padding:0 10px;min-height:38px;min-width:0}.ginfo{padding-top:6px}}
 
+/* ── families: two columns, like the two-column foot of a gallery poster ── */
+.fam .f{grid-column:span 6;display:flex;flex-direction:column;gap:calc(var(--u)*2)}
+.fam .f .L{letter-spacing:0;text-transform:uppercase}
+.fam .f .say{text-transform:none;letter-spacing:.02em;font-size:var(--P);line-height:1.2;font-weight:400;max-width:24em}
+@media(max-width:600px){.fam .f{grid-column:1/13;margin-bottom:40px}}
 
-.fam .say{font-size:clamp(24px,2.6vw,38px);line-height:1.05;font-weight:600}
-@media(max-width:700px){.fam{grid-template-columns:minmax(0,1fr)}}
-
-/* vietnamese */
-.q{font:700 clamp(44px,7.2vw,120px)/1.06 var(--d);text-transform:uppercase;margin:0 0 clamp(20px,3vw,36px);padding-top:.2em}
-.vn>p{max-width:58ch;margin:0;font-size:17px}
+/* ── vietnamese: stacked lines, flush left, tight leading ── */
+#vq{grid-column:1/13}
 #vq *{font-feature-settings:inherit}
-.vn .q{font-size:clamp(34px,5.6vw,96px);line-height:1.12;margin:0;padding-top:.25em}
-.vrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin:clamp(14px,2vw,24px) 0}
-.vlow{margin:0;font:500 clamp(22px,2.6vw,40px)/1.2 var(--d)}
-.vrow cite{font-style:normal;color:var(--mute);font-size:14px;text-align:right}
-.stk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-bottom:clamp(20px,3vw,32px)}
-.stk div{background:var(--tone);padding:10px 12px 14px;transition:background .2s,color .2s}
-.stk div:hover{background:var(--ink);color:var(--paper)}
-.stk b{display:block;font:600 13px/1 var(--d);opacity:.6;margin-bottom:6px}
-.stk span{font:700 clamp(30px,3.4vw,56px)/1.25 var(--d);letter-spacing:.02em;white-space:nowrap}
-@media(max-width:1000px){.stk{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.stk{grid-template-columns:repeat(2,minmax(0,1fr))}.vrow{grid-template-columns:1fr}.vrow cite{text-align:left}}
+.q{margin:0;font-weight:600;font-size:var(--L);line-height:1;letter-spacing:0;padding-top:.22em}
+.q span{display:block}
+.vrow{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);margin-top:calc(var(--u)*4);align-items:end}
+.vlow{grid-column:1/9;font-size:var(--M);line-height:1.12;font-weight:400;letter-spacing:0;text-transform:none}
+.vrow cite{grid-column:10/13;font-style:normal;color:var(--mute)}
+.stk{grid-column:1/13;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--gut);margin-top:calc(var(--u)*6);border-top:1px solid var(--hair)}
+.stk div{padding:10px 0 0}
+.stk b{display:block;color:var(--mute);margin-bottom:10px}
+.stk span{font-size:var(--M);font-weight:600;line-height:1.3;letter-spacing:.02em;white-space:nowrap}
+.vnote{grid-column:7/13;margin-top:calc(var(--u)*5);text-transform:none;letter-spacing:0;font-size:var(--P);line-height:1.2;font-weight:400;max-width:24em;text-wrap:balance}
+@media(max-width:900px){.stk{grid-template-columns:repeat(2,minmax(0,1fr))}.vrow cite{grid-column:1/13;justify-self:start;text-align:left;margin-top:12px}.vlow{grid-column:1/13}.vnote{grid-column:1/13}}
+@media(max-width:600px){.stk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* languages */
-.langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,48px)}
-.langs div{padding:0 0 28px}
-.langs b{display:block;font:500 15px/1 var(--t);color:var(--mute);margin-bottom:8px}
-.langs p{margin:0;font:600 clamp(24px,2.3vw,36px)/1.08 var(--d);transition:font-variation-settings .4s}
-.langs div:first-child{grid-column:1/-1}
-.langs div:first-child p{font-size:clamp(40px,5.4vw,92px);line-height:1.02;font-weight:700;text-wrap:pretty}
-.src{color:var(--mute);font-size:15px;margin:8px 0 0}
-@media(max-width:1000px){.langs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.langs{grid-template-columns:minmax(0,1fr)}}
+/* ── languages: a big range, then one running list ── */
+.lnum{grid-column:1/13;font-size:var(--L);line-height:.86;font-weight:600;letter-spacing:0;margin-bottom:calc(var(--u)*3)}
+.ltext{grid-column:1/13;font-size:var(--P);line-height:1.2;font-weight:400;letter-spacing:0;text-transform:none;text-wrap:pretty}
+.ltext span{transition:color .2s}
+.ltext b{font-weight:600}
+.ltext sup{font-size:.42em;vertical-align:.95em;font-weight:400;letter-spacing:.06em;margin:0 .25em 0 .1em;color:var(--mute)}
+.ltext:hover span{color:var(--mute)}
+.ltext span:hover{color:var(--ink)}
+.lsrc{grid-column:1/7;margin-top:calc(var(--u)*3);color:var(--mute)}
 
-/* opentype */
-.ot{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:end;padding:8px 0 10px}
-.ot+.ot{border-top:1px solid rgba(156,66,52,.1)}
+/* ── opentype: table on the grid ── */
+.ot{grid-column:1/13;display:grid;grid-template-columns:subgrid;align-items:end;padding:14px 0 10px;border-top:1px solid var(--hair)}
+.ot:last-child{border-bottom:1px solid var(--hair)}
+.ot .tg{grid-column:1/4;align-self:start}
+.ot .tg b{display:block;font-weight:600;text-transform:lowercase;font-size:var(--S);letter-spacing:0}
+.ot .tg span{color:var(--mute)}
+.ot em,.ot i{text-transform:none;font-style:normal;font-weight:600;font-size:var(--M);line-height:1.15;letter-spacing:0;white-space:nowrap}
+.ot em:first-of-type{grid-column:4/7;color:var(--mute);opacity:.6}
+.ot i{display:none}
+.ot em:last-of-type{grid-column:7/13}
+.ot em:last-of-type::before{content:"→ ";color:var(--mute)}
+@media(max-width:900px){.ot .tg{grid-column:1/13;margin-bottom:8px}.ot em:first-of-type{grid-column:1/7}.ot em:last-of-type{grid-column:7/13}}
 
-.ot .tg b{display:block;font:600 20px/1 var(--d);text-transform:lowercase}
-.ot .tg span{color:var(--mute);font-size:15px;line-height:1.2}
-.ot em{font:700 clamp(36px,4vw,64px)/1.15 var(--d);font-style:normal;white-space:nowrap;padding-right:.15em}
-.ot em:first-of-type{color:var(--mute);opacity:.55}
-.ot i{font:700 clamp(36px,4vw,64px)/1.15 var(--d);font-style:normal;color:var(--mute)}
-@media(max-width:700px){.ot{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.ot .tg{grid-column:1/-1}}
-
-
-/* playground: perspective carousel */
-.car{--n:8;--cw:clamp(210px,24vw,400px);--r:calc(var(--cw)*1.38);perspective:calc(var(--cw)*4.2);height:calc(var(--cw)*1.4);display:grid;place-items:center;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;outline-offset:-3px}
+/* ── playground: the posters line the inside of a cylinder, you stand at its centre.
+   x on screen = R·tan θ, so cards grow toward the edges and the band bows out top and bottom.
+   The two outer zones diffuse the light, like looking through a curved lens.          ── */
+.car{grid-column:1/13;margin:0 calc(var(--m)*-1);position:relative;height:var(--ch,520px);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;outline-offset:-3px;perspective:var(--R,600px);perspective-origin:50% 50%}
 .car.drag{cursor:grabbing}
-.ring{position:relative;width:var(--cw);height:var(--cw);transform-style:preserve-3d;transform:translateY(calc(var(--cw)*-.12)) translateZ(calc(var(--r)*-1)) rotateX(-6deg) rotateY(calc(var(--a,0)*1deg))}
-.card{position:absolute;inset:0;margin:0;transform:rotateY(calc(var(--i)*45deg)) translateZ(var(--r));backface-visibility:hidden;transition:filter .3s}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:translateZ(var(--R,600px)) rotateY(calc(var(--a,0)*1deg))}
+.card{position:absolute;left:calc(var(--cw,300px)/-2);top:calc(var(--cw,300px)/-2);width:var(--cw,300px);height:var(--cw,300px);margin:0;transform:rotateY(calc(var(--i)*var(--st,22.5deg)*-1)) translateZ(calc(var(--R,600px)*-1));backface-visibility:hidden}
 .card img{display:block;width:100%;height:100%;pointer-events:none}
-.carctl{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:8px;font:600 20px/1 var(--d)}
-.cb{background:var(--tone);border:0;width:52px;height:44px;cursor:pointer;font:700 24px/1 var(--d);color:var(--ink);transition:background .2s}
-.cb:hover{background:var(--side-bg)}
-@media(max-width:600px){.car{--cw:56vw;--r:calc(var(--cw)*1.3)}}
+.glc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.car.gl .ring{opacity:0}
 
-/* licence */
-.lic .amt{font:700 clamp(150px,24vw,380px)/.8 var(--d);margin:0 0 clamp(20px,3vw,36px)}
-.lic ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
-.lic li{font:600 clamp(22px,2.2vw,32px)/1.05 var(--d);text-transform:uppercase;padding:0 16px 0 0}
-@media(max-width:600px){.lic ul{grid-template-columns:minmax(0,1fr)}}
-.lic .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:clamp(24px,3vw,40px)}
-@media(max-width:600px){.lic .acts{grid-template-columns:minmax(0,1fr)}}
-.lic .note{color:var(--mute);font-size:14px;margin:14px 0 0}
+.car::before,.car::after{content:"";position:absolute;top:0;bottom:0;width:15%;z-index:2;pointer-events:none;
+ }
+.car.lens::before{-webkit-backdrop-filter:url(#lensL);backdrop-filter:url(#lensL);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.car.lens::after{-webkit-backdrop-filter:url(#lensR);backdrop-filter:url(#lensR);-webkit-mask-image:linear-gradient(270deg,#000 85%,transparent);mask-image:linear-gradient(270deg,#000 85%,transparent)}
+.car::before{left:0;-webkit-mask-image:linear-gradient(90deg,#000 20%,transparent);mask-image:linear-gradient(90deg,#000 20%,transparent);background:linear-gradient(90deg,rgba(255,254,249,.35),transparent)}
+.car::after{right:0;-webkit-mask-image:linear-gradient(270deg,#000 20%,transparent);mask-image:linear-gradient(270deg,#000 20%,transparent);background:linear-gradient(270deg,rgba(255,254,249,.35),transparent)}
 
-/* faq */
-details+details{border-top:1px solid rgba(156,66,52,.1)}
+/* ── license: the price as the headline number, rules at cap and base ── */
+.amt{grid-column:1/13;font-weight:600;font-size:clamp(160px,30vw,520px);letter-spacing:-.01em}
+.amt span{display:block;line-height:1;margin:-.155em 0}
+.lmeta{grid-column:1/13;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gut);margin:calc(var(--u)*4) 0 calc(var(--u)*5)}
+.lic ul{grid-column:1/13;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:subgrid;row-gap:0}
+.lic li{grid-column:span 3;font-size:var(--M);line-height:1;font-weight:400;letter-spacing:0;padding:12px 0;border-top:1px solid var(--hair)}
+.lic .acts{grid-column:1/13;display:grid;grid-template-columns:subgrid;margin-top:calc(var(--u)*5)}
+.lic .acts .btn{grid-column:span 6}
+.lic .note{grid-column:1/7;color:var(--mute);margin-top:14px}
+@media(max-width:900px){.lic li{grid-column:span 6}.lmeta{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}}
+@media(max-width:600px){.lic li,.lic .acts .btn{grid-column:1/13}.lic .acts{row-gap:8px}.lic .note{grid-column:1/13}}
 
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:14px 0;font:600 clamp(24px,2.4vw,34px)/1.1 var(--d)}
+/* ── faq ── */
+.faq{grid-column:1/13}
+details{border-top:1px solid var(--hair)}
+details:last-child{border-bottom:1px solid var(--hair)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding:14px 0;align-items:baseline;transition:padding .2s}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+"}
-details[open] summary::after{content:"−"}
-details p{margin:0 0 16px;max-width:62ch}
+summary .n{grid-column:1/4;color:var(--mute)}
+summary .t{grid-column:4/12;font-size:var(--M);line-height:1;font-weight:400;letter-spacing:0;text-transform:none}
+summary::after{content:"";grid-column:12/13;justify-self:end;align-self:center;font-size:var(--M);width:.56em;height:.56em;background:linear-gradient(currentColor,currentColor) center/100% .09em no-repeat,linear-gradient(currentColor,currentColor) center/.09em 100% no-repeat;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{display:grid;margin:0 0 18px;padding-left:calc((100% - 11*var(--gut))/4 + 3*var(--gut));max-width:calc((100% - 11*var(--gut))/4 + 3*var(--gut) + 30em);text-transform:none;letter-spacing:0;font-size:var(--P);line-height:1.2;font-weight:400}
+details[open] p{animation:fd .3s ease}
+@keyframes fd{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+summary:hover .t{padding-left:6px;transition:padding .2s}
+@media(max-width:900px){summary .n{grid-column:1/7}summary .t{grid-column:7/12}details p{padding-left:calc(50% + var(--gut)/2);max-width:none}}
+@media(max-width:600px){summary .n{grid-column:1/13;margin-bottom:6px}summary .t{grid-column:1/12}summary::after{grid-row:2}details p{padding-left:0}}
 
-footer{padding:clamp(40px,5vw,88px) var(--g) var(--g)}
-footer .flogo small{font-size:inherit;font-weight:400;font-variation-settings:"wght" 400}
-footer .row{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}
+/* ── footer: two text columns, then the wordmark across the full grid ── */
+footer{padding:calc(var(--u)*12) 0 var(--m)}
+footer .two{row-gap:16px}
+footer .two>div{grid-column:span 6;font-size:var(--M);line-height:1;font-weight:400;letter-spacing:0;text-transform:none}
+footer .two a{text-decoration:none}
+footer .two a:hover{text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:2px}
+footer .wm{padding:0 var(--m);margin-top:calc(var(--u)*6)}
+footer .base{margin-top:12px}
+footer .base>:first-child{grid-column:1/7}
+footer .base>:last-child{grid-column:7/13}
+@media(max-width:600px){footer .two>div{grid-column:1/13}}
+
+.gridov{position:fixed;inset:0;z-index:20;pointer-events:none;display:none}
+.gridov.on{display:grid}
+.gridov i{background:rgba(156,66,52,.06);border-left:1px solid rgba(156,66,52,.18)}
+.gridov i:nth-child(3n+1){border-left:1px solid rgba(156,66,52,.7)}
+@media(max-width:900px){.gridov i:nth-child(3n+1){border-left-color:rgba(156,66,52,.18)}.gridov i:nth-child(6n+1){border-left-color:rgba(156,66,52,.7)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 16px;font-weight:600;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+
+
+/* ── scroll story: the page reads itself in order. Progress + current chapter in the header; each section
+   draws its rule and lifts its title as it arrives; the type does the telling (weights grow, accents land).
+   CSS scroll-driven animations only; without support (or with reduced motion) the page is static. ── */
+.top .cur{grid-column:7/10;grid-row:1;justify-self:start;display:flex;gap:12px;font-weight:400;white-space:nowrap;opacity:0;transition:opacity .3s}
+.top .cur.on{opacity:1}
+.top .cur b{font-weight:400;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.top .cur{display:none}}
+/* Reveal runs on IntersectionObserver + transitions, so it works in every browser. */
+.rv-on .sh{border-top-color:transparent;background:linear-gradient(currentColor,currentColor) 0 0/0% 1px no-repeat;transition:background-size 1s cubic-bezier(.2,.7,.2,1)}
+.rv-on .sh.in{background-size:100% 1px}
+.rv-on .sh>*{opacity:0;transform:translateY(.7em);transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv-on .sh.in>*{opacity:1;transform:none}
+.rv-on .sh.in .ht{transition-delay:.12s}.rv-on .sh.in .ds,.rv-on .sh.in .box,.rv-on .sh.in .meta{transition-delay:.28s}
+.rv-on .up{opacity:0;transform:translateY(40px);transition:opacity .8s,transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d0,0s)}
+.rv-on .up.in{opacity:1;transform:none}
+.rv-on .srow .tx{transition:font-variation-settings 1s steps(6,end);transition-delay:var(--d0,0s);font-variation-settings:'wght' 400,'slnt' 0!important}
+.rv-on .srow .tx.in{font-variation-settings:'wght' var(--tw),'slnt' var(--ts)!important}
+.rv-on .stk span{display:inline-block;opacity:0;transform:translateY(-.6em);transition:opacity .6s,transform .9s cubic-bezier(.2,1.4,.4,1);transition-delay:var(--d0,0s)}
+.rv-on .stk span.in{opacity:1;transform:none}
+.rv-on .q span{display:block;clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.6,0,.2,1);transition-delay:var(--d0,0s)}
+.rv-on .q span.in{clip-path:inset(-.3em -.1em -.3em 0)}
+
+/* ═════ v3 — centred layout (Figma 2767:3178) ═════ */
+.top .logo .zen{font-weight:400;margin:0 .08em;letter-spacing:0}
+.top .cur{display:none}
+section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
+.sh{display:block;border-top:0;padding-top:0;margin:0 var(--m) calc(var(--u)*5)}
+.sh h2{margin:0;font:inherit;font-size:var(--S);font-weight:400;line-height:1.08;letter-spacing:.05em}
+.sh.c{text-align:center}.sh.c .ds{display:block}
+.hero{min-height:0;display:block;padding:38px var(--m) 0;text-align:center}
+.word{margin:0;padding:0;font-weight:700;font-size:19.84vw;letter-spacing:0;line-height:1}
+.word .ln{display:block;line-height:1;margin:-.155em 0}
+.word{display:flex;flex-direction:column;align-items:center;gap:.08em}
+.hmeta{margin-top:24px;line-height:1.0}
+.sl label{white-space:nowrap;flex:none}
+#playground{padding-top:40px}
+.presets{justify-content:center}
+#tt{text-align:center}
+.fam .g{row-gap:80px}
+.fam .f{grid-column:1/13;align-items:center;text-align:center;gap:16px}
+.fam .f .L{align-self:stretch}
+.fam .f .say{max-width:none}
+/* families: one viewport each, pinned; scrolling slides one name out through the rules and the next one in */
+.fam.pin{height:calc(var(--n,2)*100svh + 20svh);position:relative;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0}
+.fam.pin .fstage{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
+.fam.pin .g{width:100%;row-gap:0}
+.fam.pin .f{grid-area:1/1/2/13}
+.fam.pin .f.up{opacity:1;transform:none;transition:none}
+.fam.pin .f .L{clip-path:inset(-.02em -2em)}
+.fam.pin .f .L>span{transform:translateY(calc(var(--o,0)*112%));will-change:transform}
+.fam.pin .f>.mute,.fam.pin .f .say{opacity:calc(1 - min(1,abs(var(--o,0))*2.5));transform:translateY(calc(var(--o,0)*28px))}
+.fam.pin .f:not(.on){pointer-events:none}
+.fam.pin .f:not(:first-child) .L{border-color:transparent}
+.fidx{display:none}
+.fam.pin .fidx{display:block;position:absolute;left:var(--m);bottom:calc(var(--u)*4);font-size:var(--S)}
+#languages .lnum{text-align:center}
+#languages .lsrc{grid-column:1/13;text-align:center}
+#languages .sh,#languages .sh h2{letter-spacing:.06em}
+#languages .ltext{letter-spacing:.01em}
+.lic .amt{text-align:center;font-size:clamp(140px,28.6vw,520px)}
+.lic .lmeta{display:flex;flex-direction:column;align-items:center;gap:4px;line-height:24px;margin:32px 0 40px;font-feature-settings:"case" 1}
+.lic .lmeta span{text-box:trim-both cap alphabetic;font-feature-settings:"case" 1}
+.lic ul{display:flex;flex-direction:column;align-items:center;gap:2px}
+.lic li{font-family:var(--r);font-size:var(--P);line-height:1.05;text-transform:none;border:0;padding:0}
+.lic .acts{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin-top:32px}
+.lic .acts .btn{width:223px;min-width:0;gap:12px;border-width:1px}
+.lic .note{grid-column:1/13;text-align:center}
+/* footer per Figma 2767:6225: Rounded P lines, wordmark ZENDS 600 + TYPE 400, stacked S base */
+footer{text-align:center;padding:96px 0 36px}
+footer .two{display:flex;flex-direction:column;align-items:center;row-gap:0;padding:32px var(--m);font-family:var(--r);font-size:var(--P);line-height:1.14;letter-spacing:0;text-transform:none}
+footer .two a{text-decoration:none}
+footer .two a:hover{text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:2px}
+footer .wm{margin-top:48px;padding:0 calc(var(--m) + 3.1vw)}
+footer .wm .fit{margin:0 auto}
+footer .base{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:12px;font-size:var(--S);line-height:.9;letter-spacing:.05em;text-transform:uppercase}
+@media(max-width:600px){.lic .acts .btn{width:100%}.hero{padding-top:28px}.hmeta{margin-top:18px}}
+/* reveal for the label heads: a simple lift */
+.rv-on .sh{background:none}
 </style>
 </head>
 <body>
-<div class="mbar z"><a href="#top" class="mlogo">ZenDS<small>Type</small></a><a href="#licence">Buy · $99</a></div>
-<div class="page">
-<aside aria-label="About ZenDS">
- <a class="logo" href="#top">ZenDS<small>Type</small></a>
- <p>A condensed display typeface by Đìzai Studio. Two families on one skeleton, square or round ends, for posters, signage and screens.</p>
- <dl>
-  <dt>Families</dt><dd>2</dd>
-  <dt>Styles</dt><dd>16</dd>
-  <dt>Weight</dt><dd>400–700</dd>
-  <dt>Italic</dt><dd>0 to −10°</dd>
-  <dt>Glyphs</dt><dd>881</dd>
-  <dt>Scripts</dt><dd>Latin, Tiếng Việt, Cyrillic</dd>
-  <dt>Formats</dt><dd>OTF, TTF, WOFF2, VF</dd>
-  <dt>Version</dt><dd>1.000 · 2026</dd>
- </dl>
- <nav class="idx z" aria-label="Sections">
-  <a href="#tester">Type tester</a><a href="#styles">Styles</a><a href="#glyphs">Glyphs</a><a href="#families">Families</a><a href="#vietnamese">Tiếng Việt</a><a href="#languages">Languages</a><a href="#opentype">OpenType</a><a href="#playground">Playground</a><a href="#licence">Licence</a><a href="#faq">FAQ</a>
- </nav>
- <div class="buy"><a class="btn solid" href="#licence"><span>Buy the family</span><span>$99</span></a><a class="btn" href="#trial"><span>Free trial</span><span>↓</span></a></div>
-</aside>
-
+<header class="top g">
+ <a class="logo" href="#top" aria-label="ZenDS Type">ZenDS<span class="zen" aria-hidden="true">&#xE001;</span><small>Type</small></a>
+ <nav id="snav" aria-label="Sections"><a href="#playground">Playground</a><a href="#tester">Tester</a><a href="#glyphs">Glyphs</a><a href="#families">Families</a><a href="#languages">Languages</a><a href="#license">License</a><a href="#faq">FAQ</a></nav>
+ <button class="mbtn" type="button" aria-expanded="false" aria-controls="snav"><span>Menu</span><span>Close</span></button>
+ <a class="buy" href="#license"><span>Buy · <i class="pr">$109</i></span></a>
+ <span class="cur" aria-hidden="true"><b id="cur-n"></b><span id="cur-t"></span></span>
+</header>
 <main>
-<section class="hero" id="top" aria-label="ZenDS Type">
- <div class="sh z" style="margin:0"><span><span class="lg">:ZEN:</span> ZenDS type family</span><span>Đìzai Studio · 2026</span></div>
- <h1 class="word" id="word" aria-label="ZenDS"><span class="fit" id="wfit"><span>Z</span><span>E</span><span>N</span><span>D</span><span>S</span></span></h1>
- <div class="hgrid">
-  <div class="axes z" aria-hidden="true">
-   <div><span>wght</span><i><s id="ax-w"></s></i><b id="ax-wv">700</b></div>
-   <div><span>slnt</span><i><s id="ax-s"></s></i><b id="ax-sv">0°</b></div>
-   <p>Move across the letters</p>
-  </div>
-  <div class="hcta">
-   <p>A condensed display typeface in two families, square and rounded, one variable file each, with full Vietnamese, Latin and Cyrillic.</p>
-   <a class="btn solid" href="#licence"><span>Buy the family</span><span class="ar">$99 →</span></a>
-  </div>
+<section class="hero" id="top" aria-label="ZenDS Typeface">
+ <h1 class="word" id="word" aria-label="ZenDS Typeface"><span class="ln"><span>Z</span><span>E</span><span>N</span><span>D</span><span>S</span></span><span class="ln"><span>T</span><span>Y</span><span>P</span><span>E</span><span>F</span><span>A</span><span>C</span><span>E</span></span></h1>
+ <p class="hmeta">Default + Rounded<br>400—700 · 0 to −10°<br>16 styles · 881 glyphs</p>
+</section>
+
+<section id="playground" aria-label="Playground">
+ <div class="g">
+ <div class="car" id="car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Posters set in ZenDS"><div class="ring" id="ring"><figure class="card" style="--i:0"><img src="play/s1.webp" alt="ZenDS Typeface poster: Default + Rounded" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:1"><img src="play/s2.webp" alt="Billboard: Bánh mì de M. Vũ est désormais disponible à Paris" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:2"><img src="play/s3.webp" alt="Bánh mì de M. Vũ poster: Les saveurs de la culture culinaire vietnamienne" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:3"><img src="play/s4.webp" alt="ZenDS alphabet, figures and symbols set large on coral" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:4"><img src="play/s5.webp" alt="ZenDS Weather: HCM City 32–36°C" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:5"><img src="play/s6.webp" alt="Nón lá hồn Việt: conical hats lettered in ZenDS" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:6"><img src="play/s7.webp" alt="Run stats set in ZenDS: 23.78 km, 169 bpm" width="900" height="900" draggable="false"></figure></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lensdefs"></defs></svg>
  </div>
 </section>
 
 <section id="tester" aria-labelledby="tt-h">
- <div class="sh rh"><span class="no">01</span><h2 id="tt-h">Type tester</h2><p>Type anything, drag the weight, flip the switches</p></div>
+ <div class="sh"><h2 id="tt-h">Type tester</h2></div>
+ <div class="g">
  <div class="ctrls">
-  <div class="box" role="group" aria-label="Family"><span>Family</span><button id="f-d" aria-pressed="true"><i>Default</i></button><button id="f-r" aria-pressed="false"><i>Rounded</i></button></div>
-  <div class="box" role="group" aria-label="Tucked capital accents"><span>Tucked accent</span><button id="ss-on" aria-pressed="false"><i>On</i></button><button id="ss-off" aria-pressed="true"><i>Off</i></button></div>
-  <div class="box" role="group" aria-label="Case"><span>Case</span><button id="c-u" aria-pressed="false"><i>Caps</i></button><button id="c-n" aria-pressed="true"><i>As typed</i></button></div>
+  <div class="box" role="group" aria-label="Family"><span>Family:</span><button id="f-d" aria-pressed="true"><i>Default</i></button><button id="f-r" aria-pressed="false"><i>Rounded</i></button></div>
+  <div class="box" role="group" aria-label="Tucked capital accents"><span>Tucked accent:</span><button id="ss-on" aria-pressed="false"><i>On</i></button><button id="ss-off" aria-pressed="true"><i>Off</i></button></div>
+  <div class="box" role="group" aria-label="Case"><span>Case:</span><button id="c-u" aria-pressed="false"><i>Caps</i></button><button id="c-n" aria-pressed="true"><i>As typed</i></button></div>
   <div class="sl"><label for="wg">Weight</label><input id="wg" type="range" min="400" max="700" step="1" value="700"><output id="wg-o">700</output></div>
   <div class="sl"><label for="sl">Slant</label><input id="sl" type="range" min="0" max="10" step="0.5" value="0"><output id="sl-o">0°</output></div>
   <div class="sl"><label for="sz">Size</label><input id="sz" type="range" min="24" max="260" step="1" value="140"><output id="sz-o">140</output></div>
+  <div class="sl"><label for="lh" title="Line height">L. height</label><input id="lh" type="range" min="0.8" max="1.6" step="0.01" value="1.12"><output id="lh-o">1.12</output></div>
  </div>
- <div class="presets z" id="presets"></div>
+ <div class="presets" id="presets"></div>
  <textarea id="tt" spellcheck="false" aria-label="Type tester text" rows="2">MỘT SÁNG
 TRỜI TRONG XANH</textarea>
-</section>
-
-<section id="styles" aria-labelledby="st-h">
- <div class="sh rh"><span class="no">02</span><h2 id="st-h">Styles</h2><div class="box" role="group" aria-label="Family for styles"><button id="s-d" aria-pressed="true"><i>Default</i></button><button id="s-r" aria-pressed="false"><i>Rounded</i></button></div></div>
- <div id="wts"></div>
+ </div>
 </section>
 
 <section id="glyphs" aria-labelledby="gl-h">
- <div class="sh rh"><span class="no">03</span><h2 id="gl-h">Glyphs</h2><p>Hover to preview, tap to pin. Lines show the real metrics of the font.</p></div>
+ <div class="sh"><h2 id="gl-h">Glyphs</h2></div>
  <div class="gx">
   <div class="gl">
    <div class="gstick">
@@ -345,118 +443,96 @@ TRỜI TRONG XANH</textarea>
      <div class="box" role="group" aria-label="Glyph family"><button id="gf-d" aria-pressed="true"><i>Default</i></button><button id="gf-r" aria-pressed="false"><i>Rounded</i></button></div>
      <div class="box" role="group" aria-label="Glyph weight" id="gw"><button data-w="400" aria-pressed="false"><i>400</i></button><button data-w="500" aria-pressed="false"><i>500</i></button><button data-w="600" aria-pressed="false"><i>600</i></button><button data-w="700" aria-pressed="true"><i>700</i></button></div>
     </div>
-    <figure class="gfig" aria-live="polite">
+    <figure class="gfig" aria-live="polite" tabindex="0" aria-label="Glyph preview — hover, tap or focus to show its outline points">
      <div class="ml" data-v="0" style="--y:.905"><span>Baseline 0</span></div>
      <div class="ml" data-v="520" style="--y:.385"><span>x-height 520</span></div>
      <div class="ml" data-v="690" style="--y:.215"><span>Cap height 690</span></div>
      <div class="ml" data-v="-178" style="--y:1.083"><span>Descender −178</span></div>
      <span id="gch"><span id="gtx">Đ</span><i class="bl" aria-hidden="true"></i></span>
+     <svg class="gol" id="gol" aria-hidden="true"></svg>
+     <span class="ghint" id="ghint">Hover for outline</span>
     </figure>
-    <div class="ginfo z"><span id="gcode">U+0110</span><span id="ggrp">Vietnamese</span></div>
+    <div class="ginfo"><span id="gcode">U+0110</span><span id="ggrp">Vietnamese</span><span id="gpts"></span></div>
    </div>
   </div>
   <div class="gr" id="groups"></div>
  </div>
 </section>
 
-
-
-<section class="fam" id="families" aria-label="The two families">
- <div style="font-family:var(--d)">
-  <div class="sh z" style="margin:0"><span>Family 01</span><span>ZenDS</span></div>
-  <div><span class="fit">Default</span></div>
-  <div class="say">Square cuts. Straight talk. Built for signs, tickets and timetables.</div>
+<section class="fam" id="families" aria-label="Families">
+ <div class="fstage">
+ <div class="g">
+  <div class="f"><span class="mute">Family 01 · ZenDS</span><div class="L rule" style="font-family:var(--d)"><span>Default</span></div><p class="say">Square cuts. Straight talk. Built for signs, tickets and timetables.</p></div>
+  <div class="f"><span class="mute">Family 02 · ZenDS Rounded</span><div class="L rule" style="font-family:var(--r)"><span>Rounded</span></div><p class="say" style="font-family:var(--r)">Soft corners on the same bones. Friendly on packaging, menus and screens.</p></div>
  </div>
- <div class="rd" style="font-family:var(--r)">
-  <div class="sh z" style="margin:0"><span>Family 02</span><span>ZenDS Rounded</span></div>
-  <div><span class="fit" style="font-family:var(--r)">Rounded</span></div>
-  <div class="say">Soft corners on the same bones. Friendly on packaging, menus and screens.</div>
+ <div class="fidx" aria-hidden="true"><span id="fi">01</span> / 02</div>
  </div>
-</section>
-
-<section class="vn" id="vietnamese" aria-labelledby="vn-h">
- <div class="sh rh"><span class="no">04</span><h2 id="vn-h">Tiếng Việt</h2><div class="box" role="group" aria-label="Tucked capital accents"><span>Tucked accent</span><button id="v-on" aria-pressed="false"><i>On</i></button><button id="v-off" aria-pressed="true"><i>Off</i></button></div></div>
- <div id="vq">
- <blockquote class="q">Trăm năm trong cõi người ta,<br>chữ tài chữ mệnh khéo là ghét nhau.</blockquote>
- <div class="vrow"><p class="vlow">Trải qua một cuộc bể dâu,<br>những điều trông thấy mà đau đớn lòng.</p><cite class="z">Nguyễn Du · Truyện Kiều · 1820</cite></div>
- <div class="stk" aria-label="Stacked capital accents"><div><b>â</b><span>ẤẦẨẪẬ</span></div><div><b>ă</b><span>ẮẰẲẴẶ</span></div><div><b>ê</b><span>ẾỀỂỄỆ</span></div><div><b>ô</b><span>ỐỒỔỖỘ</span></div><div><b>ơ</b><span>ỚỜỞỠỢ</span></div><div><b>ư</b><span>ỨỪỬỮỰ</span></div></div>
- </div>
- <p>All 134 Vietnamese letters are drawn, not assembled. Marks share the stroke of the letters, stacked accents sit to the right of the circumflex, and ơ and ư share one horn. Switch on stylistic set 1 to tuck capital accents down for tight headlines: watch the row of stacked capitals above.</p>
 </section>
 
 <section id="languages" aria-labelledby="lg-h">
- <div class="sh rh"><span class="no">05</span><h2 id="lg-h">Languages</h2><p>Latin, Vietnamese and Cyrillic, with Bulgarian local forms</p></div>
- <div class="langs"><div lang="vi"><b>Tiếng Việt</b><p>Tất cả mọi người sinh ra đều được tự do và bình đẳng về nhân phẩm và quyền.</p></div><div lang="en"><b>English</b><p>All human beings are born free and equal in dignity and rights.</p></div><div lang="fr"><b>Français</b><p>Tous les êtres humains naissent libres et égaux en dignité et en droits.</p></div><div lang="de"><b>Deutsch</b><p>Alle Menschen sind frei und gleich an Würde und Rechten geboren.</p></div><div lang="es"><b>Español</b><p>Todos los seres humanos nacen libres e iguales en dignidad y derechos.</p></div><div lang="pl"><b>Polski</b><p>Wszyscy ludzie rodzą się wolni i równi pod względem swej godności i swych praw.</p></div><div lang="cs"><b>Čeština</b><p>Všichni lidé rodí se svobodní a sobě rovní co do důstojnosti a práv.</p></div><div lang="hu"><b>Magyar</b><p>Minden emberi lény szabadon születik és egyenlő méltósága és joga van.</p></div><div lang="ro"><b>Română</b><p>Toate ființele umane se nasc libere și egale în demnitate și în drepturi.</p></div><div lang="tr"><b>Türkçe</b><p>Bütün insanlar hür, haysiyet ve haklar bakımından eşit doğarlar.</p></div><div lang="lv"><b>Latviešu</b><p>Visi cilvēki piedzimst brīvi un vienlīdzīgi savā pašcieņā un tiesībās.</p></div><div lang="ru"><b>Русский</b><p>Все люди рождаются свободными и равными в своем достоинстве и правах.</p></div><div lang="uk"><b>Українська</b><p>Всі люди народжуються вільними і рівними у своїй гідності та правах.</p></div><div lang="bg"><b>Български</b><p>Всички хора се раждат свободни и равни по достойнство и права.</p></div><div lang="sr"><b>Српски</b><p>Сва људска бића рађају се слободна и једнака у достојанству и правима.</p></div></div>
- <p class="src">Article 1, Universal Declaration of Human Rights, in fifteen of the languages ZenDS covers.</p>
-</section>
-
-<section id="opentype" aria-labelledby="ot-h">
- <div class="sh rh"><span class="no">06</span><h2 id="ot-h">OpenType</h2><p>Features that work in every modern app</p></div>
- <div class="ots"><div class="ot"><div class="tg"><b>slnt</b><span>Slant axis, 0 to −10° in the same file</span></div><em style="font-variation-settings:'wght' 700,'slnt' 0">Italic</em><i>→</i><em class="lg" style="font-variation-settings:'wght' 700,'slnt' -10">Italic</em></div><div class="ot"><div class="tg"><b>ss01</b><span>Tucked capital accents</span></div><em style="">ẤN ĐỘ · KHỔ</em><i>→</i><em class="lg" style="font-feature-settings:'ss01'">ẤN ĐỘ · KHỔ</em></div><div class="ot"><div class="tg"><b>case</b><span>Punctuation raised for capitals</span></div><em style="">(HÀ-NỘI)</em><i>→</i><em class="lg" style="font-feature-settings:'case'">(HÀ-NỘI)</em></div><div class="ot"><div class="tg"><b>locl</b><span>Bulgarian letterforms</span></div><em style="">вгдзийк</em><i>→</i><em lang="bg" class="lg" style="">вгдзийк</em></div><div class="ot"><div class="tg"><b>liga</b><span>The studio mark, lowercase or capital</span></div><em style="font-variant-ligatures:none">:zen: :ZEN:</em><i>→</i><em class="lg" style="">:zen: :ZEN:</em></div><div class="ot"><div class="tg"><b>figures</b><span>Fractions, Roman, circled, super and subscript</span></div><em>1/2 8 (7) x2</em><i>→</i><em>½ Ⅷ ⑦ x²</em></div></div>
-</section>
-
-<section id="playground" aria-labelledby="pg-h">
- <div class="sh rh"><span class="no">07</span><h2 id="pg-h">Playground</h2><p>Posters set in ZenDS. Drag or swipe to spin, or use the arrows.</p></div>
- <div class="car" id="car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Posters set in ZenDS"><div class="ring" id="ring"><figure class="card" style="--i:0"><img src="play/p1.webp" alt="ZenDS Typeface poster, Default and Rounded, coral" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:1"><img src="play/p2.webp" alt="Bánh mì poster in ZenDS Rounded with a photo of four baguettes" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:2"><img src="play/p3.webp" alt="Bánh mì advert: Les saveurs de la culture culinaire Vietnamienne" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:3"><img src="play/p4.webp" alt="Coral poster filled with the ZenDS alphabet and symbols" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:4"><img src="play/p5.webp" alt="ZenDS Weather poster: HCM City 32–36°C over a sun drawing" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:5"><img src="play/p6.webp" alt="ZenDS Airline ticket poster over a plane silhouette: SGN to HAN, flight VN254" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:6"><img src="play/p7.webp" alt="Cream poster in brown ZenDS: Bánh mì de M. Vu est désormais disponible à Paris" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:7"><img src="play/p8.webp" alt="Cream poster in coral ZenDS Rounded: Bánh mì de M. Vu est désormais disponible à Paris" width="900" height="900" loading="lazy" draggable="false"></figure></div></div>
- <div class="carctl"><button class="cb" id="car-p" aria-label="Previous poster">←</button><span id="carn" aria-live="polite">01 / 08</span><button class="cb" id="car-n" aria-label="Next poster">→</button></div>
-</section>
-
-<section class="lic" id="licence" aria-labelledby="lc-h">
- <div class="sh rh"><span class="no">08</span><h2 id="lc-h">Licence</h2><p>ZenDS Complete · one-time payment</p></div>
- <div class="amt">$99</div>
- <ul>
-  <li>Both families, all 16 styles</li><li>OTF, TTF, WOFF2, variable</li>
-  <li>Print, packaging, logos</li><li>Websites, unlimited views</li>
-  <li>PDFs, e-books, apps, games</li><li>Video, broadcast, social</li>
-  <li>Unlimited users</li><li>Free updates forever</li>
- </ul>
- <div class="acts"><a class="btn solid" href="mailto:hello@dizai.studio?subject=ZenDS%20licence"><span>Buy licence</span><span>$99</span></a><a class="btn" id="trial" href="ZenDS-v1.000-Trial.zip"><span>Free trial · Regular</span><span>296 KB</span></a></div>
- <p class="note">Orders: hello@dizai.studio. The trial is for personal, non-commercial use.</p>
-</section>
-
-<section id="faq" aria-labelledby="fq-h">
- <div class="sh rh"><span class="no">09</span><h2 id="fq-h">FAQ</h2><p>The licence in plain words</p></div>
- <div>
-  <details><summary>What can I do with the licence?</summary><p>Anything except redistribute the fonts. Use them in print, logos, packaging, websites, PDFs, apps, games, video and broadcast, for your own projects and for client work, with no limits on projects, print runs or page views.</p></details>
-  <details><summary>How many people can use it?</summary><p>Everyone in your organisation, on as many computers as you need. There is one price for a freelancer and for a company.</p></details>
-  <details><summary>Can my client use the fonts?</summary><p>You may send your client designs and PDFs with the fonts embedded. If the client wants to install the fonts and edit the work themselves, they need their own licence.</p></details>
-  <details><summary>Do I get updates?</summary><p>Yes, every future update of ZenDS and ZenDS Rounded is free, including new glyphs and styles.</p></details>
-  <details><summary>What is not allowed?</summary><p>Sharing or reselling the font files, putting them in templates, mock-ups or logo makers that others can extract the fonts from, and releasing modified versions of the fonts.</p></details>
-  <details><summary>Can I trademark a logo made with ZenDS?</summary><p>Yes. You can register a trademark for a logo or lettering made with the fonts. The typeface itself stays the property of Đìzai Studio.</p></details>
-  <details><summary>Which file should I install?</summary><p>On a computer, install one variable file per family; it holds every weight and the italic. Or install the static OTF set instead, not both. On the web, use the WOFF2 files.</p></details>
+ <div class="sh c"><span class="ds">Latin, Vietnamese, Cyrillic</span><h2 id="lg-h">Languages</h2></div>
+ <div class="g">
+  <div class="lnum">01—09</div>
+  <p class="ltext"><span lang="vi"><b>Tiếng Việt</b><sup>VI</sup>Tất cả mọi người sinh ra đều được tự do và bình đẳng về nhân phẩm và quyền. </span><span lang="en"><b>English</b><sup>EN</sup>All human beings are born free and equal in dignity and rights. </span><span lang="fr"><b>Français</b><sup>FR</sup>Tous les êtres humains naissent libres et égaux en dignité et en droits. </span><span lang="de"><b>Deutsch</b><sup>DE</sup>Alle Menschen sind frei und gleich an Würde und Rechten geboren. </span><span lang="es"><b>Español</b><sup>ES</sup>Todos los seres humanos nacen libres e iguales en dignidad y derechos. </span><span lang="pl"><b>Polski</b><sup>PL</sup>Wszyscy ludzie rodzą się wolni i równi pod względem swej godności i swych praw. </span><span lang="tr"><b>Türkçe</b><sup>TR</sup>Bütün insanlar hür, haysiyet ve haklar bakımından eşit doğarlar. </span><span lang="ru"><b>Русский</b><sup>RU</sup>Все люди рождаются свободными и равными в своем достоинстве и правах. </span><span lang="bg"><b>Български</b><sup>BG</sup>Всички хора се раждат свободни и равни по достойнство и права. </span></p>
+  <p class="lsrc">Article 1, Universal Declaration of Human Rights</p>
  </div>
 </section>
 
+<section class="lic" id="license" aria-labelledby="lc-h">
+ <div class="sh"><h2 id="lc-h">License</h2></div>
+ <div class="g">
+  <div class="amt rule"><span>$109</span></div>
+  <div class="lmeta"><span>USD, one - time</span><span>Both families · 16 styles</span><span>OTF, TTF, WOFF2, variable</span></div>
+  <ul>
+   <li>Print, packaging, logos</li><li>Web, apps, video</li><li>Unlimited users</li><li>Free updates forever</li>
+  </ul>
+  <div class="acts"><a class="btn solid" id="buylic" href="mailto:hello@dizai.studio?subject=ZenDS%20license"><span>Buy license</span><span>$109</span></a><a class="btn" id="trial" href="ZenDS-v1.000-Trial.zip"><span>Free trial · Regular</span><span>296 KB</span></a></div>
+  <p class="note">Trial: personal, non-commercial use.</p>
+ </div>
+</section>
+
+<section id="faq" aria-labelledby="fq-h">
+ <div class="sh"><h2 id="fq-h">FAQ</h2></div>
+ <div class="g"><div class="faq">
+  <details><summary><span class="n">01</span><span class="t">What can I do with the license?</span></summary><p>Use the fonts anywhere, for yourself or for clients. Just don’t share the files.</p></details>
+  <details><summary><span class="n">02</span><span class="t">How many people can use it?</span></summary><p>Your whole team, on any number of computers.</p></details>
+  <details><summary><span class="n">03</span><span class="t">Can my client use the fonts?</span></summary><p>They can receive designs and PDFs. To install the fonts, they need their own license.</p></details>
+  <details><summary><span class="n">04</span><span class="t">What is not allowed?</span></summary><p>Sharing, reselling or modifying the font files, or bundling them in templates others can extract.</p></details>
+  <details><summary><span class="n">05</span><span class="t">Can I trademark a logo made with ZenDS?</span></summary><p>Yes. The typeface itself stays with Đìzai Studio.</p></details>
+  <details><summary><span class="n">06</span><span class="t">Which file should I install?</span></summary><p>One variable file per family, or the static OTFs — not both. WOFF2 for the web.</p></details>
+ </div></div>
+</section>
+
 <footer>
- <div class="row z"><span>© 2026 Đìzai Studio</span><span>hello@dizai.studio</span></div>
- <span class="fit flogo" aria-label="ZenDS Type">ZenDS<small>Type</small></span>
+ <div class="two"><a href="mailto:hello@dizai.studio">hello@dizai.studio</a><span>ZenDSType by Đìzai Studio</span></div>
+ <div class="wm"><span class="fit flogo" aria-label="ZenDS Type">ZenDS<small>Type</small></span></div>
+ <div class="base"><span>© 2026 Đìzai Studio</span><span>Version 1.000</span></div>
 </footer>
 </main>
-</div>
+<div class="g gridov" id="gridov" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="toast" id="toast" role="status"></div>
-
 <script>
 {
 const $=id=>document.getElementById(id);
 const pr=(a,b,v)=>{$(a).setAttribute('aria-pressed',v);$(b).setAttribute('aria-pressed',!v)};
 function fit(){for(const el of document.querySelectorAll('.fit')){const p=el.parentElement,cs=getComputedStyle(p);const w=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);el.style.animation='none';const v=el.style.fontVariationSettings;if(el.classList.contains('b'))el.style.fontVariationSettings="'wght' 700";el.style.fontSize='100px';el.style.fontSize=(100*w/el.getBoundingClientRect().width*0.995)+'px';el.style.animation='';el.style.fontVariationSettings=v}capHero()}
 /* the hero never grows past one screen: shrink ZENDS until everything fits */
-function capHero(){const h=document.querySelector('.hero'),wf=$('wfit');if(!h||!wf||innerWidth<=600)return;const mb=document.querySelector('.mbar');const avail=innerHeight-(mb&&mb.offsetParent?mb.offsetHeight:0);for(let i=0;i<3;i++){const last=h.lastElementChild.getBoundingClientRect(),top=h.getBoundingClientRect().top;const need=last.bottom-top+parseFloat(getComputedStyle(h).paddingBottom);const over=need-avail;if(over<=0)break;const fs=parseFloat(wf.style.fontSize);wf.style.fontSize=Math.max(60,fs-over/0.84-1)+'px'}}
+function capHero(){const h=document.querySelector('.hero'),wf=$('wfit');if(!h||!wf)return;const hb=()=>h.style.setProperty('--hb',parseFloat(wf.style.fontSize)*.4+'px');hb();if(innerWidth<=600)return;const avail=innerHeight-48;for(let i=0;i<3;i++){const last=h.lastElementChild.getBoundingClientRect(),top=h.getBoundingClientRect().top;const need=last.bottom-top+parseFloat(getComputedStyle(h).paddingBottom);const over=need-avail;if(over<=0)break;const fs=parseFloat(wf.style.fontSize);wf.style.fontSize=Math.max(60,fs-over/(0.84+.4*.8)-1)+'px';hb()}}
 const fro=new ResizeObserver(fit);fro.observe(document.body);document.fonts.ready.then(fit);
 
 /* section index follows scroll */
-const links=[...document.querySelectorAll('.idx a')];
+const links=[...document.querySelectorAll('.top nav a')];
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))},{rootMargin:'-40% 0px -55% 0px'});
 links.forEach(a=>{const t=document.querySelector(a.hash);if(t)io.observe(t)});
 
 /* tester */
-const st={fam:'d',w:700,s:0,z:innerWidth<640?64:140,ss:false,up:false};
+const st={fam:'d',w:700,s:0,z:innerWidth<640?64:140,lh:1.12,ss:false,up:false};
 $('sz').value=st.z;
 const tt=$('tt');
 const famVar=f=>f==='d'?'var(--d)':'var(--r)';
 function grow(){tt.style.height='auto';tt.style.height=tt.scrollHeight+'px'}
 function paint(){
- tt.style.fontFamily=famVar(st.fam);tt.style.fontSize=st.z+'px';
+ tt.style.fontFamily=famVar(st.fam);tt.style.fontSize=st.z+'px';tt.style.lineHeight=st.lh;$('lh-o').textContent=st.lh.toFixed(2);
  tt.style.fontVariationSettings=`'wght' ${st.w},'slnt' ${-st.s}`;tt.style.fontWeight=st.w;
  tt.style.fontFeatureSettings=st.ss?"'ss01'":'normal';tt.style.textTransform=st.up?'uppercase':'none';
  $('wg-o').textContent=st.w;$('sl-o').textContent=st.s+'°';$('sz-o').textContent=st.z;
@@ -465,6 +541,7 @@ function paint(){
 $('wg').addEventListener('input',e=>{st.w=+e.target.value;paint()});
 $('sl').addEventListener('input',e=>{st.s=+e.target.value;paint()});
 $('sz').addEventListener('input',e=>{st.z=+e.target.value;paint()});
+$('lh').addEventListener('input',e=>{st.lh=+e.target.value;paint()});
 $('f-d').onclick=()=>{st.fam='d';paint()};$('f-r').onclick=()=>{st.fam='r';paint()};
 $('ss-on').onclick=()=>{st.ss=true;paint()};$('ss-off').onclick=()=>{st.ss=false;paint()};
 $('c-u').onclick=()=>{st.up=true;paint()};$('c-n').onclick=()=>{st.up=false;paint()};
@@ -479,25 +556,6 @@ const presets=[
 $('presets').innerHTML=presets.map((p,i)=>(i?'<span>*</span>':'')+`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
 $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tt.value=presets[+b.dataset.i][1];grow()});
 paint();document.fonts.ready.then(grow);
-
-/* styles */
-const W=[['Regular',400],['Medium',500],['SemiBold',600],['Bold',700]];
-const words=['Mưa rào chiều thứ Bảy','Đèn neon sáng phố cũ','Phố đông người qua lại','Gió đổi hướng về khuya'];
-let sf='d';
-function wts(){
- const out=[];
- for(const it of [0,1]) W.forEach(([n,w],i)=>{
-  const name=it?(n==='Regular'?'Italic':n+' Italic'):n;
-  out.push(`<div class="srow"><div class="nm">${name}<span>${w}${it?' · −10°':''}</span></div><div class="tx" style="font-family:${famVar(sf)};font-variation-settings:'wght' ${w},'slnt' ${it?-10:0};font-weight:${w}">${words[(i+it)%4]}</div></div>`);
- });
- $('wts').innerHTML=out.join('');pr('s-d','s-r',sf==='d');
-}
-$('s-d').onclick=()=>{sf='d';wts()};$('s-r').onclick=()=>{sf='r';wts()};
-wts();
-
-/* vietnamese switch */
-const vs=v=>{$('vq').style.fontFeatureSettings=v?"'ss01'":'normal';pr('v-on','v-off',v)};
-$('v-on').onclick=()=>vs(true);$('v-off').onclick=()=>vs(false);
 
 const ALL=[...`!"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_\`abcdefghijklmnopqrstuvwxyz{|}~¡¢£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćĈĉĊċČčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğĠġĢģĤĥĦħĨĩĪīĬĭĮįİıĲĳĴĵĶķĸĹĺĻļĽľĿŀŁłŃńŅņŇňŊŋŌōŎŏŐőŒœŔŕŖŗŘřŚśŜŝŞşŠšŢţŤťŦŧŨũŪūŬŭŮůŰűŲųŴŵŶŷŸŹźŻżŽžſƠơƯưȘșȚțȷˆˇ˘˙˚˛˜˝ЀЁЂЃЄЅІЇЈЉЊЋЌЍЎЏАБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмнопрстуфхцчшщъыьэюяѐёђѓєѕіїјљњћќѝўџҐґẀẁẂẃẄẅẞẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỲỳỴỵỶỷỸỹ–—‘’‚“”„•…‰‹›⁄⁰ⁱ⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿ₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓₕₖₗₘₙₚₛₜ₫€№™⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞⅟ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫⅬⅭⅮⅯⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹⅺⅻⅼⅽⅾⅿↃↄ↉←↑→↓↔↕↖↗↘↙−∞≠①②③④⑤⑥⑦⑧⑨⑴⑵⑶⑷⑸⑹⑺⑻⑼⒈⒉⒊⒋⒌⒍⒎⒏⒐⓪⓵⓶⓷⓸⓹⓺⓻⓼⓽⓿`];
 const VN=/[Ạ-ỹƠơƯưĐđĂăÂâÊêÔô]|[ÀÁÃÈÉÌÍÒÓÕÙÚÝàáãèéìíòóõùúýĨĩŨũ]/;
@@ -531,10 +589,13 @@ const word=$('word'),L=[...word.querySelectorAll('span span')];
 const cur=L.map(()=>({w:700,s:0})),tgt=L.map(()=>({w:700,s:0}));
 const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let raf=0,last=0,auto=!red;
-function aim(x){const r=word.getBoundingClientRect(),R=r.width*.32;
- L.forEach((el,i)=>{const b=el.getBoundingClientRect(),c=b.left+b.width/2,d=x-c,k=Math.max(0,1-Math.abs(d)/R);
+/* letter centres are measured once per resize, never inside the animation loop (no forced layout per frame) */
+let geo=null;const measure=()=>{const r=word.getBoundingClientRect();geo={l:r.left,w:r.width,c:L.map(el=>{const b=el.getBoundingClientRect();return b.left+b.width/2})}};
+new ResizeObserver(()=>{geo=null}).observe(word);
+function aim(x){if(!geo)measure();const R=geo.w*.32;
+ L.forEach((el,i)=>{const c=geo.c[i],d=x-c,k=Math.max(0,1-Math.abs(d)/R);
   tgt[i].w=700-300*k*k*(3-2*k);tgt[i].s=Math.max(-10,Math.min(0,-d/R*10*k))});
- const p=Math.max(0,Math.min(1,(x-r.left)/r.width));go()}
+ go()}
 function rest(){tgt.forEach(t=>{t.w=700;t.s=0});go()}
 function go(){if(!raf)raf=requestAnimationFrame(tick)}
 function tick(){raf=0;let moving=false,mw=700,ms=0,md=1e9;
@@ -542,31 +603,28 @@ function tick(){raf=0;let moving=false,mw=700,ms=0,md=1e9;
   if(Math.abs(t.w-c.w)>.5||Math.abs(t.s-c.s)>.05)moving=true;
   el.style.setProperty('--w',c.w.toFixed(1));el.style.setProperty('--s',c.s.toFixed(2));
   if(c.w<mw){mw=c.w;ms=c.s}});
- $('ax-wv').textContent=Math.round(mw);$('ax-sv').textContent=ms.toFixed(1).replace('-','−').replace('−0.0','0.0')+'°';
- $('ax-w').style.left=((mw-400)/300*100)+'%';$('ax-s').style.left=(-ms/10*100)+'%';
  if(moving)go()}
 word.addEventListener('pointermove',e=>{auto=false;last=performance.now();aim(e.clientX)});
 word.addEventListener('pointerleave',()=>{last=performance.now();rest()});
 /* idle sweep so touch screens and first visits see the axis move */
-function sweep(t){if(auto||performance.now()-last>4000){const r=word.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){aim(r.left+r.width*(.5+.62*Math.sin(t/1400)))}}requestAnimationFrame(sweep)}
-if(!red)requestAnimationFrame(sweep);else{$('ax-wv').textContent=700}
+/* runs only while the hero is on screen, and holds still while the page is being scrolled */
+let seen=true,sraf=0,scrollT=0;
+function sweep(t){sraf=0;if(!seen)return;if(performance.now()-scrollT>500&&(auto||performance.now()-last>4000)){if(!geo)measure();aim(geo.l+geo.w*(.5+.62*Math.sin(t/1400)))}sraf=requestAnimationFrame(sweep)}
+addEventListener('scroll',()=>{scrollT=performance.now();geo=null},{passive:true});
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen&&!sraf&&!red)sraf=requestAnimationFrame(sweep)}).observe(word);
+if(!red)sraf=requestAnimationFrame(sweep);
 tick();
 }
 
-/* style rows load into the tester */
-$('wts').addEventListener('click',e=>{const r=e.target.closest('.srow');if(!r)return;const i=[...$('wts').children].indexOf(r);const w=W[i%4][1],it=i>3;
- st.w=w;st.s=it?10:0;st.fam=sf;$('wg').value=w;$('sl').value=st.s;paint();glide($('tester'))});
-
-/* glyph: pop on change, copy on click */
+/* glyph: copy on click */
 let tmr=0;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>t.classList.remove('on'),1400)};
-new MutationObserver(()=>{const g=$('gch');g.classList.remove('pop');void g.offsetWidth;g.classList.add('pop')}).observe($('gch'),{childList:true,characterData:true,subtree:true});
 $('groups').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;navigator.clipboard?.writeText(b.textContent).then(()=>toast('Copied '+b.textContent),()=>{})});
 }
 
 /* in-page links glide instead of jumping */
 (function(){let raf=0;const stop=()=>cancelAnimationFrame(raf);
 ['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,stop,{passive:true}));
-function glide(el){stop();const mb=document.querySelector('.mbar');const off=mb&&mb.offsetParent?mb.offsetHeight:0;
+function glide(el){stop();const off=48;
  const y0=scrollY,y1=Math.max(0,Math.min(el.getBoundingClientRect().top+scrollY-off,document.documentElement.scrollHeight-innerHeight)),d=y1-y0;
  if(matchMedia('(prefers-reduced-motion: reduce)').matches||Math.abs(d)<2){scrollTo(0,y1);return}
  const T=Math.min(1100,Math.max(450,Math.abs(d)*.25)),t0=performance.now();
@@ -582,30 +640,151 @@ function placeMetrics(){const fig=document.querySelector('.gfig'),bl=document.qu
  for(const m of fig.querySelectorAll('.ml'))m.style.top=(y0-(+m.dataset.v)/1000*fs)+'px'}
 new ResizeObserver(placeMetrics).observe(document.querySelector('.gfig'));document.fonts.ready.then(placeMetrics);
 
-/* playground carousel: drag, arrows, keys, slow idle spin */
+/* families pinned: section = one viewport per family; the switch happens in the middle of each scroll step */
+(function(){const sec=document.getElementById('families');if(!sec||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const fs=[...sec.querySelectorAll('.f')],n=fs.length,fi=document.getElementById('fi');if(n<2)return;
+ sec.classList.add('pin');sec.style.setProperty('--n',n);
+ const ss=x=>x<=0?0:x>=1?1:x*x*(3-2*x);let raf=0;
+ function upd(){raf=0;const r=sec.getBoundingClientRect(),span=r.height-innerHeight;
+  const p=Math.min(1,Math.max(0,-r.top/Math.max(1,span)))*(n-1);           /* 0 … n−1 */
+  fs.forEach((f,i)=>{const d=p-i;                                             /* <0 coming, >0 gone */
+   const o=d<=0?ss(Math.min(1,(-d-.3)/.4))*1:-ss(Math.min(1,(d-.3)/.4));      /* hold ±.3 around its own step, slide in .4 */
+   f.style.setProperty('--o',o.toFixed(4));f.classList.toggle('on',Math.abs(o)<.5)});
+  fi.textContent=String(Math.min(n,Math.round(p)+1)).padStart(2,'0')}
+ addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()})();
+
+/* glyph outline: hover (tap on touch, focus by keyboard) swaps the filled glyph for its drawing —
+   on-curve points (■ corner, ● smooth), handles (○) and their lines, read from the OTF itself */
+(function(){const fig=document.querySelector('.gfig'),gx=document.querySelector('.gx'),svg=document.getElementById('gol'),
+  gtx=document.getElementById('gtx'),bl=document.querySelector('#gch .bl'),pts=document.getElementById('gpts'),hint=document.getElementById('ghint');
+ if(!fig||!svg)return;const cache={},NS='http://www.w3.org/2000/svg';let on=false,tok=0;
+ if(matchMedia('(hover: none)').matches)hint.textContent='Tap for outline';
+ const key=()=>(document.getElementById('gf-r').getAttribute('aria-pressed')==='true'?'ZenDSRounded':'ZenDS')+'-'+((document.querySelector('#gw [aria-pressed=true]')||{dataset:{w:700}}).dataset.w);
+ const load=k=>cache[k]||(cache[k]=fetch('fonts/outline/'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete cache[k];return null}));
+ async function draw(){if(!on)return;const t=++tok,d=await load(key());if(t!==tok||!on)return;
+  const ch=gtx.textContent,cp=ch.codePointAt(0).toString(16),cs=d&&d.c[cp];svg.textContent='';
+  if(!cs){pts.textContent='No outline';return}
+  /* layout offsets, not getBoundingClientRect: rects include any transform in flight (section reveal),
+     so a hover during one used to pin the outline off until re-hover */
+  const gc=gtx.parentNode,s=parseFloat(getComputedStyle(gc).fontSize)/1000,
+   ox=gc.offsetLeft+gc.clientLeft+gtx.offsetLeft,oy=gc.offsetTop+gc.clientTop+bl.offsetTop;
+  svg.setAttribute('viewBox',`0 0 ${fig.clientWidth} ${fig.clientHeight}`);
+  const X=x=>(ox+x*s).toFixed(2),Y=y=>(oy-y*s).toFixed(2),R=Math.max(1.6,Math.min(3.5,s*1000/90)),Q=R*1.9;let path='',hd='',dots='',nOn=0,nOff=0;
+  for(const c of cs){const P=[];for(let i=0;i<c.length;i+=3)P.push(c.slice(i,i+3));const n=P.length;
+   path+=`M${X(P[0][0])} ${Y(P[0][1])}`;
+   for(let i=1;i<=n;){const p=P[i%n];
+    if(p[2]===2){const c2=P[(i+1)%n],e=P[(i+2)%n],a=P[i-1];
+     path+=`C${X(p[0])} ${Y(p[1])} ${X(c2[0])} ${Y(c2[1])} ${X(e[0])} ${Y(e[1])}`;
+     hd+=`M${X(a[0])} ${Y(a[1])}L${X(p[0])} ${Y(p[1])}M${X(c2[0])} ${Y(c2[1])}L${X(e[0])} ${Y(e[1])}`;i+=3}
+    else{if(i<n)path+=`L${X(p[0])} ${Y(p[1])}`;i+=1}}
+   path+='Z';
+   for(const p of P){const x=X(p[0]),y=Y(p[1]);
+    if(p[2]===2){nOff++;dots+=`<circle class="of" cx="${x}" cy="${y}" r="${(R*.86).toFixed(2)}"/>`}
+    else{nOn++;dots+=p[2]===1?`<circle class="on" cx="${x}" cy="${y}" r="${R.toFixed(2)}"/>`:`<rect class="on" x="${(x-Q/2).toFixed(2)}" y="${(y-Q/2).toFixed(2)}" width="${Q.toFixed(2)}" height="${Q.toFixed(2)}"/>`}}}
+  svg.innerHTML=`<path class="sh" d="${path}" fill-rule="nonzero"/><path class="hd" d="${hd}"/>${dots}`;
+  pts.textContent=`${nOn} on · ${nOff} off`}
+ function set(v){on=v;fig.classList.toggle('ol',v);gx.classList.toggle('ol',v);if(v)draw();else tok++}
+ fig.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')set(true)});
+ fig.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')set(false)});
+ fig.addEventListener('pointerup',e=>{if(e.pointerType==='touch')set(!on)});
+ fig.addEventListener('focus',()=>set(true));fig.addEventListener('blur',()=>set(false));
+ fig.addEventListener('keydown',e=>{if(e.key==='Escape')fig.blur()});
+ /* redraw when the glyph, family, weight or size changes */
+ let rt=0;const later=()=>{clearTimeout(rt);if(on)rt=setTimeout(draw,240)};
+ new MutationObserver(()=>{if(on){draw();later()}}).observe(gtx,{childList:true,characterData:true,subtree:true});
+ new MutationObserver(()=>{if(on)draw()}).observe(gx,{attributes:true,attributeFilter:['style','aria-pressed'],subtree:true});
+ new ResizeObserver(()=>{if(on)draw()}).observe(fig);
+ /* the glyph's box moves when the web font finishes loading: redraw then */
+ if(document.fonts){document.fonts.addEventListener('loadingdone',()=>{if(on)draw()});document.fonts.ready.then(()=>{if(on)draw()})}
+ /* warm the cache for the current style once the section is near */
+ new IntersectionObserver(([e],o)=>{if(e.isIntersecting){load(key());o.disconnect()}},{rootMargin:'400px'}).observe(fig);
+})();
+
+/* playground carousel: inside a cylinder — drag, swipe, arrows, keys, slow idle spin */
 (function(){const car=document.getElementById('car'),ring=document.getElementById('ring');if(!car)return;
- const cards=[...ring.children],N=cards.length,step=360/N,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
- let a=0,v=0,target=null,drag=null,hover=false,last=performance.now(),idle=0;
- const front=()=>((Math.round(-a/step)%N)+N)%N;
- function paint(){ring.style.setProperty('--a',a.toFixed(3));const f=front();
-  cards.forEach((c,i)=>{let d=Math.abs((((i*step+a)%360)+540)%360-180);c.style.filter=`brightness(${1-Math.min(d,180)/180*.45})`});
-  document.getElementById('carn').textContent=String(f+1).padStart(2,'0')+' / '+String(N).padStart(2,'0')}
- function go(dir){const base=Math.round(a/step)*step;target=(target!==null?target:base)-dir*step;idle=0}
+ const base=[...ring.children];for(let k=1;k<3;k++)base.forEach(c=>{const d=c.cloneNode(true);d.setAttribute('aria-hidden','true');ring.appendChild(d)});
+ const all=[...ring.children],P=base.length,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let N=16,step=22.5,cw=300,Rr=600,a=0,v=0,target=null,drag=null,hover=false,last=performance.now(),idle=0,glr=null;
+ function layout(){const W=car.clientWidth,small=W<700;N=small?P*Math.max(1,Math.round(12/P)):P*Math.max(1,Math.round(16/P));step=360/N;
+  const th=(small?30:36)*Math.PI/180,R=W/2/Math.tan(th);Rr=R;cw=2*R*Math.sin(Math.PI/N)*.93;
+  car.style.setProperty('--R',R.toFixed(1)+'px');car.style.setProperty('--cw',cw.toFixed(1)+'px');car.style.setProperty('--st',step+'deg');
+  car.style.setProperty('--ch',(cw/Math.cos(th)*1.08).toFixed(0)+'px');
+  all.forEach((c,i)=>{c.style.setProperty('--i',i);c.style.display=i<N?'':'none'});if(glr)glr.size()}
+ const front=()=>((Math.round(a/step)%P)+P)%P;
+ function paint(){if(glr&&glr.ok){glr.draw();return}
+  ring.style.transform=`translateZ(var(--R,600px)) rotateY(${a.toFixed(3)}deg)`;
+  all.forEach((c,i)=>{if(i>=N)return;const d=Math.abs((((a-i*step)%360)+540)%360-180);c.style.visibility=d>80?'hidden':'visible'});
+}
+ function go(dir){const b=Math.round(a/step)*step;target=(target!==null?target:b)+dir*step;idle=0}
  function tick(t){const dt=Math.min(50,t-last);last=t;idle+=dt;
   if(drag){}else if(target!==null){a+=(target-a)*Math.min(1,dt/90);if(Math.abs(target-a)<.05){a=target;target=null}}
   else if(Math.abs(v)>.01){a+=v*dt;v*=Math.pow(.94,dt/16);if(Math.abs(v)<.01){target=Math.round(a/step)*step}}
-  else if(!red&&!hover&&idle>1500){a-=dt*.006}
-  paint();requestAnimationFrame(tick)}
+  else if(!red&&!hover&&idle>1500){a+=dt*.004}
+  paint();raf=vis?requestAnimationFrame(tick):0}
+ const k=()=>step/(cw*1.05);
  car.addEventListener('pointerdown',e=>{drag={x:e.clientX,a,t:e.timeStamp,px:e.clientX};target=null;v=0;car.setPointerCapture(e.pointerId);car.classList.add('drag')});
- car.addEventListener('pointermove',e=>{if(!drag)return;const k=step/(car.querySelector('.card').offsetWidth*.9);a=drag.a+(e.clientX-drag.x)*k;const dt=e.timeStamp-drag.t;if(dt>0){v=(e.clientX-drag.px)*k/dt}drag.t=e.timeStamp;drag.px=e.clientX});
+ car.addEventListener('pointermove',e=>{if(!drag)return;a=drag.a-(e.clientX-drag.x)*k();const dt=e.timeStamp-drag.t;if(dt>0){v=-(e.clientX-drag.px)*k()/dt}drag.t=e.timeStamp;drag.px=e.clientX});
  const up=()=>{if(!drag)return;drag=null;idle=0;car.classList.remove('drag');if(Math.abs(v)<.02){v=0;target=Math.round(a/step)*step}};
  car.addEventListener('pointerup',up);car.addEventListener('pointercancel',up);
- let wt=0;car.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();const k=step/(car.querySelector('.card').offsetWidth*.9);
-  target=null;v=0;a-=e.deltaX*k;idle=0;clearTimeout(wt);wt=setTimeout(()=>{target=Math.round(a/step)*step},140)},{passive:false});
+ let wt=0;car.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();target=null;v=0;a+=e.deltaX*k();idle=0;clearTimeout(wt);wt=setTimeout(()=>{target=Math.round(a/step)*step},140)},{passive:false});
  car.addEventListener('pointerenter',()=>hover=true);car.addEventListener('pointerleave',()=>{hover=false});
- document.getElementById('car-p').onclick=()=>go(-1);document.getElementById('car-n').onclick=()=>go(1);
  car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}if(e.key==='ArrowRight'){go(1);e.preventDefault()}});
- paint();requestAnimationFrame(tick)})();
+ /* WebGL: one shader ray-casts the same ring the CSS draws (camera at the ring's centre, flat cards at distance R),
+    and bends each poster as one image, continuously with its angle: water-drop bulge, rim bent out,
+    spectral dispersion (six wavelengths refracted differently), blur growing with the bend. */
+ glr=(()=>{const cv=document.createElement('canvas');cv.className='glc';cv.setAttribute('aria-hidden','true');
+  const gl=cv.getContext('webgl',{premultipliedAlpha:true,antialias:false,alpha:true});if(!gl)return null;const LODX=!!gl.getExtension('EXT_shader_texture_lod');
+  const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const FS=(LODX?'#extension GL_EXT_shader_texture_lod : enable\n#define TL(a,b,c) texture2DLodEXT(a,b,c)\n':'#define TL(a,b,c) texture2D(a,b,c-gLod0)\n')+`precision highp float;
+uniform vec2 uRes;uniform float uDpr,uR,uCw,uA,uStep,uP,uFov;uniform sampler2D uTex;float gLod0=0.;
+/* which card a screen ray hits, where on it (q 0..1) and at what angle (th) */
+bool hit(vec2 s,out vec2 q,out float id,out float th){vec3 d=vec3(s.x,s.y,-uR);float phi=atan(s.x,uR);float k=floor((phi+uA)/uStep+.5);
+ for(int j=-1;j<=1;j++){float kk=k+float(j);th=kk*uStep-uA;vec3 n=vec3(sin(th),0.,-cos(th));float dn=dot(d,n);if(dn<=0.)continue;
+  vec3 p=d*(uR/dn);q=vec2(dot(p,vec3(cos(th),0.,sin(th))),p.y)/uCw+.5;
+  if(q.x>=-.01&&q.x<=1.01&&q.y>=-.01&&q.y<=1.01){id=mod(kk,uP);return true;}}
+ return false;}
+/* the same card's q for another screen point: used to measure one pixel's footprint on the card (edge anti-aliasing) */
+vec2 qOn(vec2 s,float th){vec3 d=vec3(s.x,s.y,-uR);vec3 n=vec3(sin(th),0.,-cos(th));vec3 p=d*(uR/dot(d,n));return vec2(dot(p,vec3(cos(th),0.,sin(th))),p.y)/uCw+.5;}
+vec3 tex(vec2 q,float id,float lod){q=clamp(q,.002,.998);vec2 t=vec2(mod(id,4.),floor(id/4.));return TL(uTex,(t+.012+q*.976)/vec2(4.,2.),lod).rgb;}
+/* the poster itself, refracted as if through a water drop lying on it: centre magnified, rim bent outward.
+   Each wavelength bends by a slightly different amount (dispersion), so the rim splits into a spectrum. */
+vec2 bend(vec2 q,float amt,float disp){vec2 d=q-.5;float r=length(d)/.54;
+ float f=r<1.?.34+.66*r*r:1.+(r-1.)*.3;f=mix(1.,f,amt);return .5+d*f*(1.+disp*.11*r*r*amt);}
+void main(){vec2 s=vec2(gl_FragCoord.x/uDpr-uRes.x*.5,uRes.y*.5-gl_FragCoord.y/uDpr);
+ vec2 q;float id,th;if(!hit(s,q,id,th)){gl_FragColor=vec4(0.);return;}
+ float px=1./uDpr;vec2 a1=qOn(s+vec2(px,0.),th)-q,a2=qOn(s+vec2(0.,px),th)-q;vec2 fp=abs(a1)+abs(a2);
+ float cov=clamp(min(q.x,1.-q.x)/fp.x+.5,0.,1.)*clamp(min(q.y,1.-q.y)/fp.y+.5,0.,1.);float lod0=log2(max(max(fp.x,fp.y)*512.,1.));gLod0=lod0;
+ float amt=smoothstep(.56,1.,abs(s.x)/(uRes.x*.5));amt*=amt*(3.-2.*amt);
+  /* spectral sampling: 6 wavelengths from red to violet, each refracted a little differently, blur growing with the bend */
+ vec3 acc=vec3(0.),wsum=vec3(0.);float br=.012*amt,lod=lod0+1.6*amt;
+ for(int i=0;i<6;i++){float t=float(i)/5.;float disp=mix(-1.,1.,t);
+  vec3 w=clamp(vec3(1.5-abs(t*4.-.2)*1.,1.5-abs(t*4.-2.)*1.,1.5-abs(t*4.-3.8)*1.),0.,1.);
+  for(int k=0;k<3;k++){float an=float(i*3+k)*2.39996;vec2 o=vec2(cos(an),sin(an))*br*sqrt((float(k)+.5)/3.);
+   acc+=tex(bend(q+o,amt,disp),id,lod)*w;wsum+=w;}}
+ vec3 c=acc/wsum;c=mix(c,c*1.08,amt);float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,1.+.2*amt);
+ gl_FragColor=vec4(clamp(c,0.,1.),1.)*cov;}`;
+  const sh=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x};
+  let pr;try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw gl.getProgramInfoLog(pr)}catch(e){console.warn("carousel gl",e);return null}
+  gl.useProgram(pr);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const pl=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,2,gl.FLOAT,false,0,0);
+  const U={};['uRes','uDpr','uR','uCw','uA','uStep','uP','uTex','uFov'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+  const tex=gl.createTexture();let dpr=1,W=0,H=0;
+  const R={ok:false,cv,
+   size(){W=car.clientWidth;H=car.clientHeight;dpr=Math.min(devicePixelRatio||1,W<700?2:1.5);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);if(R.ok)R.draw()},
+   draw(){gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uDpr,dpr);gl.uniform1f(U.uR,Rr);gl.uniform1f(U.uCw,cw);gl.uniform1f(U.uA,a*Math.PI/180);
+    gl.uniform1f(U.uStep,step*Math.PI/180);gl.uniform1f(U.uP,P);gl.uniform1f(U.uFov,Math.atan(W/2/Rr));gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3)}};
+  const ims=base.map(c=>c.querySelector('img'));
+  Promise.all(ims.map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve())).then(()=>{
+   const T=512,at=document.createElement('canvas');at.width=T*4;at.height=T*2;const g=at.getContext('2d');
+   ims.forEach((im,i)=>g.drawImage(im,(i%4)*T,Math.floor(i/4)*T,T,T));
+   try{gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,at)}catch(e){return}
+   gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.uniform1i(U.uTex,0);
+   car.appendChild(cv);car.classList.add('gl');R.ok=true;R.size()});
+  return R})();
+ let vis=true,raf=0;const loop=t=>{tick(t)};
+ new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&!raf){last=performance.now();raf=requestAnimationFrame(tick)}},{rootMargin:'200px'}).observe(car);
+ new ResizeObserver(()=>{layout();paint()}).observe(car);layout();paint();raf=requestAnimationFrame(tick)})();
 </script>
 <script>
 (function(){const boxes=[...document.querySelectorAll('.box')];
@@ -616,6 +795,75 @@ new ResizeObserver(placeMetrics).observe(document.querySelector('.gfig'));docume
   new MutationObserver(()=>place(b,true)).observe(b,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
   new ResizeObserver(()=>place(b,false)).observe(b)});
  document.fonts&&document.fonts.ready.then(()=>boxes.forEach(b=>b._k&&place(b,false)))})();
+</script>
+<script>addEventListener('keydown',e=>{if((e.key==='g'||e.key==='G')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))document.getElementById('gridov').classList.toggle('on')})</script>
+<script>
+(()=>{const b=document.querySelector('.top .buy'),h=document.querySelector('.hero');if(!b||!h)return;
+new IntersectionObserver(([e])=>b.classList.toggle('solid',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(h)})();
+</script>
+<script>
+/* Spherical-lens edges: barrel magnification + chromatic split (R/G/B displaced by different amounts). Chromium supports url() in backdrop-filter; elsewhere the blur fallback stays. */
+(()=>{const car=document.getElementById('car'),defs=document.getElementById('lensdefs');if(!car||!defs)return;
+ if(!(CSS.supports('backdrop-filter','url(#x)')||CSS.supports('-webkit-backdrop-filter','url(#x)'))||!/Chrom/.test(navigator.userAgent))return;
+ function map(w,h,right){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),im=g.createImageData(w,h),d=im.data;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let u=x/w;if(right)u=1-u;const t=1-u,k=t*t*(3-2*t);/* 1 at outer edge, 0 inside */
+   const yy=(y-h/2)/(h/2);let dx=k*.3;if(right)dx=-dx;const dy=0;
+   const i=(y*w+x)*4;d[i]=128+dx*127;d[i+1]=128+dy*127;d[i+2]=128;d[i+3]=255}
+  g.putImageData(im,0,0);return c.toDataURL()}
+ function filt(id,w,h,right,S){const ch=(n,sc,m)=>`<feDisplacementMap in="SourceGraphic" in2="m" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="d${n}"/><feColorMatrix in="d${n}" type="matrix" values="${m}" result="c${n}"/>`;
+  return `<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+  <feImage href="${map(w,h,right)}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/>
+  ${ch('r',S*1.07,'1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0')}${ch('g',S,'0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0')}${ch('b',S*.93,'0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0')}
+  <feComposite in="cr" in2="cg" operator="arithmetic" k2="1" k3="1" result="rg"/><feComposite in="rg" in2="cb" operator="arithmetic" k2="1" k3="1" result="rgb"/>
+  <feGaussianBlur in="rgb" stdDeviation="1.1" result="bl"/>
+  <feComponentTransfer in="bl"><feFuncR type="linear" slope="1.08" intercept=".02"/><feFuncG type="linear" slope="1.08" intercept=".02"/><feFuncB type="linear" slope="1.08" intercept=".02"/><feFuncA type="linear" slope="1"/></feComponentTransfer></filter>`}
+ function build(){const W=car.clientWidth,H=car.clientHeight,w=Math.round(W*.15);if(!w||!H)return;const S=Math.round(w*.9);
+  defs.innerHTML=filt('lensL',w,H,false,S)+filt('lensR',w,H,true,S);car.classList.add('lens')}
+ /* live lens filter retired for performance: blur is a pre-rendered layer per card (see .bl) */})();
+</script>
+<script>
+(()=>{const h=document.querySelector('.top'),b=h.querySelector('.mbtn'),n=h.querySelector('nav');
+ const set=o=>{h.classList.toggle('open',o);document.body.classList.toggle('mopen',o&&innerWidth<=800);b.setAttribute('aria-expanded',o)};
+ b.addEventListener('click',()=>{if(hov.matches&&h.classList.contains('open')&&Date.now()-opened<400)return;set(!h.classList.contains('open'))});
+ let opened=0;new MutationObserver(()=>{if(h.classList.contains('open'))opened=Date.now()}).observe(h,{attributes:true,attributeFilter:['class']});
+ n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&h.classList.contains('open')){set(false);b.focus()}});
+ /* hover opens the list on desktop; click still toggles (touch, keyboard) */
+ const hov=matchMedia('(hover:hover) and (min-width:801px)');let tm;
+ const enter=()=>{if(!hov.matches)return;clearTimeout(tm);set(true)},leave=()=>{if(!hov.matches)return;clearTimeout(tm);tm=setTimeout(()=>set(false),180)};
+ [b,n].forEach(el=>{el.addEventListener('mouseenter',enter);el.addEventListener('mouseleave',leave)});
+})();
+</script>
+<script>
+/* current chapter in the header */
+(()=>{const n=document.getElementById('cur-n'),t=document.getElementById('cur-t'),c=n.parentElement;
+const secs=[...document.querySelectorAll('main section[aria-labelledby]')];
+const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const s=e.target,h=document.getElementById(s.getAttribute('aria-labelledby'));
+ n.textContent=String(secs.indexOf(s)+1).padStart(2,'0');t.textContent=h?h.textContent:'';c.classList.add('on')}},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>io.observe(s));
+new IntersectionObserver(([e])=>{if(e.isIntersecting)c.classList.remove('on')},{rootMargin:'-45% 0px -50% 0px'}).observe(document.querySelector('.hero'));})();
+</script>
+<script>
+/* reveal + progress + hero drift */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const R=document.documentElement;R.classList.add('rv-on');
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -12% 0px'});
+const watch=(sel,step=0)=>document.querySelectorAll(sel).forEach((el,i)=>{if(step)el.style.setProperty('--d0',(i%8)*step+'s');io.observe(el)});
+watch('.sh');
+const up=(sel,step)=>{document.querySelectorAll(sel).forEach(e=>e.classList.add('up'));watch(sel,step)};
+up('.fam .f',.15);up('.ltext',0);up('.lnum',0);up('.lic li',.1);up('.lmeta',0);up('.lic .acts',0);up('details',.06);
+const ls=[...document.querySelectorAll('.word span span')];
+let tk=0,lk=-1;const tick=()=>{tk=0;const y=scrollY,h=R.scrollHeight-innerHeight;
+ const k=Math.min(1,y/(innerHeight*.9));if(k===lk)return;lk=k;ls.forEach((l,i)=>{l.style.transform=k?`translateY(${-k*(i%2?.05:.12)}em)`:'';l.style.opacity=k?1-k*.8:''})};
+addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:true});tick();})();
+</script>
+<script>
+/* checkout: Gumroad overlay. Paste the product's link (Share → e.g. https://dizai.gumroad.com/l/zends) into GR_URL.
+   Empty → the Buy button stays an e-mail to hello@dizai.studio. gumroad.js opens the checkout over the page;
+   without JS the link still goes to the Gumroad product page. */
+(()=>{const GR_URL='';if(!GR_URL)return;
+ const b=document.getElementById('buylic');b.href=GR_URL;b.dataset.gumroadOverlayCheckout='true';   /* no .gumroad-button class: it would restyle the button */
+ const s=document.createElement('script');s.src='https://gumroad.com/js/gumroad.js';s.async=true;document.head.appendChild(s)})();
 </script>
 </body>
 </html>
