@@ -861,7 +861,7 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
 /* checkout: Gumroad overlay. Paste the product's link (Share → e.g. https://dizai.gumroad.com/l/zends) into GR_URL.
    Empty → the Buy button stays an e-mail to hello@dizai.studio. gumroad.js opens the checkout over the page;
    without JS the link still goes to the Gumroad product page. */
-(()=>{const GR_URL='';if(!GR_URL)return;
+(()=>{const GR_URL='https://dizai4.gumroad.com/l/zendstypeface';if(!GR_URL)return;
  const b=document.getElementById('buylic');b.href=GR_URL;b.dataset.gumroadOverlayCheckout='true';   /* no .gumroad-button class: it would restyle the button */
  const s=document.createElement('script');s.src='https://gumroad.com/js/gumroad.js';s.async=true;document.head.appendChild(s)})();
 </script>
