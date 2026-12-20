@@ -862,7 +862,7 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
    Empty → the Buy button stays an e-mail to hello@dizai.studio. gumroad.js opens the checkout over the page;
    without JS the link still goes to the Gumroad product page. */
 (()=>{const GR_URL='https://dizai4.gumroad.com/l/zendstypeface';if(!GR_URL)return;
- const b=document.getElementById('buylic');b.href=GR_URL;b.dataset.gumroadOverlayCheckout='true';   /* no .gumroad-button class: it would restyle the button */
+ for(const b of document.querySelectorAll('#buylic,.top .buy')){b.href=GR_URL;b.dataset.gumroadOverlayCheckout='true'}   /* no .gumroad-button class: it would restyle the button */
  const s=document.createElement('script');s.src='https://gumroad.com/js/gumroad.js';s.async=true;document.head.appendChild(s)})();
 </script>
 </body>
