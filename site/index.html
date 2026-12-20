@@ -136,8 +136,11 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 .ctrls>.box{flex:none}
 .ctrls .box>*{flex:none}
 @media(max-width:900px){.ctrls>.box{flex:1 1 auto;min-width:min(100%,240px)}.ctrls .box>*{flex:1 1 auto}.ctrls .box>span{flex:0 0 auto}}
-.ctrls>.sl{flex:1 1 150px;min-width:min(100%,150px)}
-@media(max-width:900px){.ctrls>.sl{flex-basis:220px;min-width:min(100%,220px)}}
+.ctrls>.sls{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 680px;min-width:min(100%,680px)}  /* the four sliders wrap as one group */
+.sls>.sl{flex:1 1 150px;min-width:min(100%,150px)}
+@media(max-width:900px){.ctrls>.sls{flex-basis:100%;min-width:100%}}
+@media(max-width:640px){.sls>.sl{flex-basis:calc(50% - 4px)}}
+@media(max-width:420px){.sls>.sl{flex-basis:100%}}
 .ctrls .sl input{flex:1 1 0;width:auto;min-width:40px}
 .sl output{flex:none}
 .sl{display:flex;align-items:center;gap:10px;background:var(--tint);padding:0 12px;min-height:46px}
@@ -375,6 +378,12 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 #languages .sh,#languages .sh h2{letter-spacing:.06em}
 #languages .ltext{letter-spacing:.01em}
 .lic .amt{text-align:center;font-size:clamp(140px,28.6vw,520px)}
+.fam .f .L{font-size:clamp(100px,28.6vw,520px)}  /* same size as the $119 in License (phones: smaller so ROUNDED fits at 700) */
+/* SCROLL TYPE: big words breathe through the weight axis (400 at the screen edges → 700 at its centre)
+   and lean on the slant axis with scroll speed, then settle upright. */
+.scrub{font-weight:400;font-variation-settings:'wght' var(--w,600),'slnt' var(--sk,0)}
+.fam.pin .f .L>span{transform:none}
+.fam.pin .f .L .lt{display:inline-block;transform:translateY(calc(var(--o,0)*112%));will-change:transform}
 .lic .lmeta{display:flex;flex-direction:column;align-items:center;gap:4px;line-height:24px;margin:32px 0 40px;font-feature-settings:"case" 1}
 .lic .lmeta span{text-box:trim-both cap alphabetic;font-feature-settings:"case" 1}
 .lic ul{display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -423,10 +432,12 @@ footer .base{display:flex;flex-direction:column;align-items:center;gap:0;margin-
   <div class="box" role="group" aria-label="Family"><span>Family:</span><button id="f-d" aria-pressed="true"><i>Default</i></button><button id="f-r" aria-pressed="false"><i>Rounded</i></button></div>
   <div class="box" role="group" aria-label="Tucked capital accents"><span>Tucked accent:</span><button id="ss-on" aria-pressed="false"><i>On</i></button><button id="ss-off" aria-pressed="true"><i>Off</i></button></div>
   <div class="box" role="group" aria-label="Case"><span>Case:</span><button id="c-u" aria-pressed="false"><i>Caps</i></button><button id="c-n" aria-pressed="true"><i>As typed</i></button></div>
+  <div class="sls">
   <div class="sl"><label for="wg">Weight</label><input id="wg" type="range" min="400" max="700" step="1" value="700"><output id="wg-o">700</output></div>
   <div class="sl"><label for="sl">Slant</label><input id="sl" type="range" min="0" max="10" step="0.5" value="0"><output id="sl-o">0°</output></div>
   <div class="sl"><label for="sz">Size</label><input id="sz" type="range" min="24" max="260" step="1" value="140"><output id="sz-o">140</output></div>
   <div class="sl"><label for="lh" title="Line height">L. height</label><input id="lh" type="range" min="0.8" max="1.6" step="0.01" value="1.12"><output id="lh-o">1.12</output></div>
+  </div>
  </div>
  <div class="presets" id="presets"></div>
  <textarea id="tt" spellcheck="false" aria-label="Type tester text" rows="2">MỘT SÁNG
@@ -462,8 +473,8 @@ TRỜI TRONG XANH</textarea>
 <section class="fam" id="families" aria-label="Families">
  <div class="fstage">
  <div class="g">
-  <div class="f"><span class="mute">Family 01 · ZenDS</span><div class="L rule" style="font-family:var(--d)"><span>Default</span></div><p class="say">Square cuts. Straight talk. Built for signs, tickets and timetables.</p></div>
-  <div class="f"><span class="mute">Family 02 · ZenDS Rounded</span><div class="L rule" style="font-family:var(--r)"><span>Rounded</span></div><p class="say" style="font-family:var(--r)">Soft corners on the same bones. Friendly on packaging, menus and screens.</p></div>
+  <div class="f"><span class="mute">Family 01 · ZenDS</span><div class="L rule" style="font-family:var(--d)"><span class="scrub"><span class="lt">D</span><span class="lt">e</span><span class="lt">f</span><span class="lt">a</span><span class="lt">u</span><span class="lt">l</span><span class="lt">t</span></span></div><p class="say">Square cuts. Straight talk. Built for signs, tickets and timetables.</p></div>
+  <div class="f"><span class="mute">Family 02 · ZenDS Rounded</span><div class="L rule" style="font-family:var(--r)"><span class="scrub"><span class="lt">R</span><span class="lt">o</span><span class="lt">u</span><span class="lt">n</span><span class="lt">d</span><span class="lt">e</span><span class="lt">d</span></span></div><p class="say" style="font-family:var(--r)">Soft corners on the same bones. Friendly on packaging, menus and screens.</p></div>
  </div>
  <div class="fidx" aria-hidden="true"><span id="fi">01</span> / 02</div>
  </div>
@@ -472,7 +483,7 @@ TRỜI TRONG XANH</textarea>
 <section id="languages" aria-labelledby="lg-h">
  <div class="sh c"><span class="ds">Latin, Vietnamese, Cyrillic</span><h2 id="lg-h">Languages</h2></div>
  <div class="g">
-  <div class="lnum">01—09</div>
+  <div class="lnum scrub">01—09</div>
   <p class="ltext"><span lang="vi"><b>Tiếng Việt</b><sup>VI</sup>Tất cả mọi người sinh ra đều được tự do và bình đẳng về nhân phẩm và quyền. </span><span lang="en"><b>English</b><sup>EN</sup>All human beings are born free and equal in dignity and rights. </span><span lang="fr"><b>Français</b><sup>FR</sup>Tous les êtres humains naissent libres et égaux en dignité et en droits. </span><span lang="de"><b>Deutsch</b><sup>DE</sup>Alle Menschen sind frei und gleich an Würde und Rechten geboren. </span><span lang="es"><b>Español</b><sup>ES</sup>Todos los seres humanos nacen libres e iguales en dignidad y derechos. </span><span lang="pl"><b>Polski</b><sup>PL</sup>Wszyscy ludzie rodzą się wolni i równi pod względem swej godności i swych praw. </span><span lang="tr"><b>Türkçe</b><sup>TR</sup>Bütün insanlar hür, haysiyet ve haklar bakımından eşit doğarlar. </span><span lang="ru"><b>Русский</b><sup>RU</sup>Все люди рождаются свободными и равными в своем достоинстве и правах. </span><span lang="bg"><b>Български</b><sup>BG</sup>Всички хора се раждат свободни и равни по достойнство и права. </span></p>
   <p class="lsrc">Article 1, Universal Declaration of Human Rights</p>
  </div>
@@ -481,7 +492,7 @@ TRỜI TRONG XANH</textarea>
 <section class="lic" id="license" aria-labelledby="lc-h">
  <div class="sh"><h2 id="lc-h">License</h2></div>
  <div class="g">
-  <div class="amt rule"><span>$119</span></div>
+  <div class="amt rule"><span class="scrub">$119</span></div>
   <div class="lmeta"><span>USD, one - time</span><span>Both families · 16 styles</span><span>OTF, TTF, WOFF2, variable</span></div>
   <ul>
    <li>Print, packaging, logos</li><li>Web, apps, video</li><li>Unlimited users</li><li>Free updates forever</li>
@@ -649,7 +660,10 @@ new ResizeObserver(placeMetrics).observe(document.querySelector('.gfig'));docume
   const p=Math.min(1,Math.max(0,-r.top/Math.max(1,span)))*(n-1);           /* 0 … n−1 */
   fs.forEach((f,i)=>{const d=p-i;                                             /* <0 coming, >0 gone */
    const o=d<=0?ss(Math.min(1,(-d-.3)/.4))*1:-ss(Math.min(1,(d-.3)/.4));      /* hold ±.3 around its own step, slide in .4 */
-   f.style.setProperty('--o',o.toFixed(4));f.classList.toggle('on',Math.abs(o)<.5)});
+   f.style.setProperty('--o',o.toFixed(4));f.classList.toggle('on',Math.abs(o)<.5);
+   const L=f._lt||(f._lt=[...f.querySelectorAll('.lt')]),m=L.length;                /* letters flip one after another, like a departures board */
+   L.forEach((l,j)=>{const e=d-(j-(m-1)/2)*.045,
+    q=e<=0?ss(Math.min(1,(-e-.3)/.4)):-ss(Math.min(1,(e-.3)/.4));l.style.setProperty('--o',q.toFixed(4))})});
   fi.textContent=String(Math.min(n,Math.round(p)+1)).padStart(2,'0')}
  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()})();
 
@@ -789,7 +803,7 @@ void main(){vec2 s=vec2(gl_FragCoord.x/uDpr-uRes.x*.5,uRes.y*.5-gl_FragCoord.y/u
 <script>
 (function(){const boxes=[...document.querySelectorAll('.box')];
  function place(b,anim){const on=b.querySelector('[aria-pressed=true]'),k=b._k;if(!on||!on.offsetWidth){k.style.opacity=0;return}
-  if(!anim){k.style.transition='none'}k.style.opacity=1;k.style.width=on.offsetWidth+'px';k.style.transform=`translateX(${on.offsetLeft}px)`;
+  if(!anim){k.style.transition='none'}k.style.opacity=1;const br=b.getBoundingClientRect(),or=on.getBoundingClientRect();k.style.width=or.width+'px';k.style.transform=`translateX(${or.left-br.left-b.clientLeft}px)`;
   if(!anim){k.offsetWidth;k.style.transition=''}}
  boxes.forEach(b=>{if(!b.querySelector('button'))return;const k=document.createElement('b');k.className='knob';k.setAttribute('aria-hidden','true');b.prepend(k);b._k=k;b.classList.add('k');place(b,false);
   new MutationObserver(()=>place(b,true)).observe(b,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
@@ -864,6 +878,24 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
 (()=>{const GR_URL='https://dizai4.gumroad.com/l/zendstypeface';if(!GR_URL)return;
  for(const b of document.querySelectorAll('#buylic,.top .buy')){b.href=GR_URL;b.dataset.gumroadOverlayCheckout='true'}   /* no .gumroad-button class: it would restyle the button */
  const s=document.createElement('script');s.src='https://gumroad.com/js/gumroad.js';s.async=true;document.head.appendChild(s)})();
+</script>
+<script>
+/* scroll type: weight follows the word's distance from the screen centre; slant follows scroll speed */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const W=[...document.querySelectorAll('.scrub')],R=document.documentElement;if(!W.length)return;
+ let y=scrollY,t=performance.now(),sk=0,bump=0,raf=0;
+ const ss=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+ function frame(now){raf=0;const dt=Math.max(8,now-t),v=(scrollY-y)/dt;y=scrollY;t=now;
+  const tk=-Math.min(10,Math.abs(v)*4),tb=Math.min(60,Math.abs(v)*30);
+  sk+=(tk-sk)*(tk<sk?.35:.08);bump+=(tb-bump)*(tb>bump?.35:.08);   /* lean in fast, settle slowly */
+  R.style.setProperty('--sk',sk.toFixed(2));
+  const h=innerHeight;
+  for(const e of W){const r=e.getBoundingClientRect();if(r.bottom<-50||r.top>h+50)continue;
+   const c=Math.abs((r.top+r.bottom)/2-h/2)/(h*.55);
+   e.style.setProperty('--w',Math.min(700,400+300*(1-ss(c))+bump).toFixed(1))}
+  if(Math.abs(sk)>.02||bump>.5||Math.abs(v)>.001)raf=requestAnimationFrame(frame)}
+ const go=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+ addEventListener('scroll',go,{passive:true});addEventListener('resize',go);document.fonts&&document.fonts.ready.then(go);go()})();
 </script>
 </body>
 </html>
