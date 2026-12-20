@@ -161,9 +161,9 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:clamp(90px,9vw,150px);height:28px;background:none;margin:0;cursor:pointer;color:inherit}
 input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--hair)}
 input[type=range]::-moz-range-track{height:1px;background:var(--hair)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-14px;background:linear-gradient(var(--ink),var(--ink)) center/3px 11px no-repeat;border:0}
-input[type=range]::-moz-range-thumb{width:28px;height:28px;background:linear-gradient(var(--ink),var(--ink)) center/3px 11px no-repeat;border:0;border-radius:0}
-input[type=range]{touch-action:pan-y}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-14px;background:linear-gradient(var(--ink),var(--ink)) center/3px 11px no-repeat;background-color:transparent;border:0;border-radius:0;box-shadow:none;outline:0}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;background:linear-gradient(var(--ink),var(--ink)) center/3px 11px no-repeat;background-color:transparent;border:0;border-radius:0;box-shadow:none}
+input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent;box-shadow:none}
 @media(max-width:600px){.ctrls>*{width:100%}}
 .presets{grid-column:1/13;display:flex;flex-wrap:wrap;gap:0 14px;margin-top:10px}
 .presets button{background:none;border:0;min-height:40px;padding:0;cursor:pointer;color:var(--mute)}
@@ -454,6 +454,19 @@ html.cc #cur.sw span{opacity:1;transform:none;transition-delay:.08s}
 html.cc #cur.dn{scale:.85}
 html.cc #cur.tx{opacity:0}
 }
+
+/* floating section jumps while inside the long glyph set: back up to the tester, on to the families */
+.skips{position:fixed;right:calc(var(--m) + 4px);bottom:calc(var(--m) + 4px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;gap:0;opacity:0;translate:0 14px;pointer-events:none;transition:opacity .3s,translate .3s cubic-bezier(.2,.8,.2,1)}
+.skips.on{opacity:1;translate:0 0;pointer-events:auto}
+.skips a{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px;border:1.5px solid var(--ink);background:var(--paper) linear-gradient(var(--ink),var(--ink)) no-repeat 0 0/0% 100%;color:var(--ink);text-decoration:none;font-weight:600;font-size:var(--S);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;box-shadow:4px 4px 0 var(--ink);transition:background-size .45s cubic-bezier(.65,0,.35,1),color .3s .08s,translate .12s,box-shadow .12s}
+.skips a:active{translate:4px 4px;box-shadow:0 0 0 var(--ink)}/* hard diagonal shadow; pressing sinks the button onto it */
+.skips a>span{text-box:trim-both cap alphabetic;line-height:1}
+.skips .ar{font-weight:400;transition:transform .25s}
+/* one button: it points the way you are scrolling */
+.skips:not(.back) .jup,.skips.back .jdn{display:none}
+.skips a:hover,.skips a:focus-visible{background-size:100% 100%;color:var(--paper);box-shadow:4px 4px 0 #5c2a20}
+.skips .jup:hover .ar{transform:translateY(-3px)}.skips .jdn:hover .ar{transform:translateY(3px)}
+@media(prefers-reduced-motion:reduce){.skips{transition:opacity .2s}}
 </style>
 </head>
 <body>
@@ -523,6 +536,7 @@ TRỜI TRONG XANH</textarea>
  </div>
 </section>
 
+<nav class="skips" id="gskip" aria-label="Jump from glyphs"><a class="jup" href="#tester" tabindex="-1"><span class="ar" aria-hidden="true">↑</span><span>Tester</span></a><a class="jdn" href="#families" tabindex="-1"><span>Families</span><span class="ar" aria-hidden="true">↓</span></a></nav>
 <section class="fam" id="families" aria-label="Families">
  <div class="fstage">
  <div class="g">
@@ -805,7 +819,8 @@ new ResizeObserver(placeMetrics).observe(document.querySelector('.gfig'));docume
  glr=(()=>{const cv=document.createElement('canvas');cv.className='glc';cv.setAttribute('aria-hidden','true');
   const gl=cv.getContext('webgl',{premultipliedAlpha:true,antialias:false,alpha:true});if(!gl)return null;const LODX=!!gl.getExtension('EXT_shader_texture_lod');
   const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  const FS=(LODX?'#extension GL_EXT_shader_texture_lod : enable\n#define TL(a,b,c) texture2DLodEXT(a,b,c)\n':'#define TL(a,b,c) texture2D(a,b,c-gLod0)\n')+`precision highp float;
+  const LITE=car.clientWidth<700||matchMedia('(pointer: coarse)').matches;/* phones: far fewer samples, lower resolution — keeps the GPU and memory light so the browser never kills the tab */
+  const FS=(LITE?'#define NI 4\n#define NK 1\n':'#define NI 6\n#define NK 3\n')+(LODX?'#extension GL_EXT_shader_texture_lod : enable\n#define TL(a,b,c) texture2DLodEXT(a,b,c)\n':'#define TL(a,b,c) texture2D(a,b,c-gLod0)\n')+`precision highp float;
 uniform vec2 uRes;uniform float uDpr,uR,uCw,uA,uStep,uP,uFov;uniform sampler2D uTex;float gLod0=0.;
 /* which card a screen ray hits, where on it (q 0..1) and at what angle (th) */
 bool hit(vec2 s,out vec2 q,out float id,out float th){vec3 d=vec3(s.x,s.y,-uR);float phi=atan(s.x,uR);float k=floor((phi+uA)/uStep+.5);
@@ -827,9 +842,9 @@ void main(){vec2 s=vec2(gl_FragCoord.x/uDpr-uRes.x*.5,uRes.y*.5-gl_FragCoord.y/u
  float amt=smoothstep(.56,1.,abs(s.x)/(uRes.x*.5));amt*=amt*(3.-2.*amt);
   /* spectral sampling: 6 wavelengths from red to violet, each refracted a little differently, blur growing with the bend */
  vec3 acc=vec3(0.),wsum=vec3(0.);float br=.012*amt,lod=lod0+1.6*amt;
- for(int i=0;i<6;i++){float t=float(i)/5.;float disp=mix(-1.,1.,t);
+ for(int i=0;i<NI;i++){float t=float(i)/float(NI-1);float disp=mix(-1.,1.,t);
   vec3 w=clamp(vec3(1.5-abs(t*4.-.2)*1.,1.5-abs(t*4.-2.)*1.,1.5-abs(t*4.-3.8)*1.),0.,1.);
-  for(int k=0;k<3;k++){float an=float(i*3+k)*2.39996;vec2 o=vec2(cos(an),sin(an))*br*sqrt((float(k)+.5)/3.);
+  for(int k=0;k<NK;k++){float an=float(i*NK+k)*2.39996;vec2 o=vec2(cos(an),sin(an))*br*sqrt((float(k)+.5)/float(NK));
    acc+=tex(bend(q+o,amt,disp),id,lod)*w;wsum+=w;}}
  vec3 c=acc/wsum;c=mix(c,c*1.08,amt);float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,1.+.2*amt);
  gl_FragColor=vec4(clamp(c,0.,1.),1.)*cov;}`;
@@ -839,8 +854,9 @@ void main(){vec2 s=vec2(gl_FragCoord.x/uDpr-uRes.x*.5,uRes.y*.5-gl_FragCoord.y/u
   const pl=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,2,gl.FLOAT,false,0,0);
   const U={};['uRes','uDpr','uR','uCw','uA','uStep','uP','uTex','uFov'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
   const tex=gl.createTexture();let dpr=1,W=0,H=0;
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();R.ok=false;car.classList.remove('gl');cv.remove()});
   const R={ok:false,cv,
-   size(){W=car.clientWidth;H=car.clientHeight;dpr=Math.min(devicePixelRatio||1,W<700?2:1.5);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);if(R.ok)R.draw()},
+   size(){W=car.clientWidth;H=car.clientHeight;dpr=Math.min(devicePixelRatio||1,LITE?1.25:1.5);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);if(R.ok)R.draw()},
    draw(){gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uDpr,dpr);gl.uniform1f(U.uR,Rr);gl.uniform1f(U.uCw,cw);gl.uniform1f(U.uA,a*Math.PI/180);
     gl.uniform1f(U.uStep,step*Math.PI/180);gl.uniform1f(U.uP,P);gl.uniform1f(U.uFov,Math.atan(W/2/Rr));gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3)}};
   const ims=base.map(c=>c.querySelector('img'));
@@ -874,6 +890,7 @@ new IntersectionObserver(([e])=>b.classList.toggle('solid',!e.isIntersecting&&e.
 <script>
 /* Spherical-lens edges: barrel magnification + chromatic split (R/G/B displaced by different amounts). Chromium supports url() in backdrop-filter; elsewhere the blur fallback stays. */
 (()=>{const car=document.getElementById('car'),defs=document.getElementById('lensdefs');if(!car||!defs)return;
+ if(car.clientWidth<700||matchMedia('(pointer: coarse)').matches)return;/* too heavy for phones */
  if(!(CSS.supports('backdrop-filter','url(#x)')||CSS.supports('-webkit-backdrop-filter','url(#x)'))||!/Chrom/.test(navigator.userAgent))return;
  function map(w,h,right){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),im=g.createImageData(w,h),d=im.data;
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){let u=x/w;if(right)u=1-u;const t=1-u,k=t*t*(3-2*t);/* 1 at outer edge, 0 inside */
@@ -1052,6 +1069,14 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
  r.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;if(!go){if(Math.abs(e.clientX-x0)>6&&Math.abs(e.clientX-x0)>Math.abs(e.clientY-y0)){go=true;try{r.setPointerCapture(id)}catch(_){}}else return}e.preventDefault();set(e)});
  r.addEventListener('pointerup',e=>{if(e.pointerId!==id)return;if(!go&&Math.abs(e.clientY-y0)<8)set(e);id=null;go=false});
  r.addEventListener('pointercancel',()=>{id=null;go=false})}})();
+</script>
+<script>
+/* the jump button shows only while the glyph set fills the middle of the screen; scrolling down it offers Families, scrolling up the Tester */
+(()=>{const n=document.getElementById('gskip'),g=document.getElementById('glyphs');if(!n||!g)return;const as=[...n.querySelectorAll('a')];
+ let r=0,ly=scrollY;const upd=()=>{r=0;const y=scrollY;if(Math.abs(y-ly)>4){n.classList.toggle('back',y<ly);ly=y}const q=g.getBoundingClientRect(),on=q.top<innerHeight*.5&&q.bottom>innerHeight*.75;n.classList.toggle('on',on);as.forEach(a=>a.tabIndex=on?0:-1)};
+ addEventListener('scroll',()=>{if(!r)r=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();
+ as.forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1),t=document.getElementById(id);if(!t)return;e.preventDefault();
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:t.getBoundingClientRect().top+scrollY,behavior:red?'auto':'smooth'});history.replaceState(null,'','#'+id)}))})();
 </script>
 </body>
 </html>
