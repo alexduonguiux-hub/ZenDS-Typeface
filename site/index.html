@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZenDS Typeface</title>
+<script>/* intro: decide before first paint (skipped for deep links and reduced motion) */
+(()=>{if(location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.classList.add('ob-on')})();</script>
 <meta name="description" content="ZenDS and ZenDS Rounded — a condensed display typeface family by Đìzai Studio. Variable weight 400–700 and italic, full Vietnamese, Latin and Cyrillic. One license for every use.">
 <style>
 @font-face{font-family:"ZenDS";src:url("fonts/ZenDS-VF-1000.woff2") format("woff2");font-weight:400 700;font-display:block}
@@ -406,9 +408,30 @@ footer .base{display:flex;flex-direction:column;align-items:center;gap:0;margin-
 @media(max-width:600px){.lic .acts .btn{width:100%}.hero{padding-top:28px}.hmeta{margin-top:18px}}
 /* reveal for the label heads: a simple lift */
 .rv-on .sh{background:none}
+
+/* ── intro (in place of a loader): ZENDS drawn as outlines — on-curve points, handles — straight from the font data,
+   so it shows before the font has loaded. The points travel from the 400 master to the 700, the outlines fill,
+   and each letter flies into its place in the hero by itself. Scroll, tap or a key speeds it up. ── */
+html{scrollbar-gutter:stable}
+#ob{display:none}
+html.ob-on{overflow:hidden}
+.ob-on #ob{display:block;position:fixed;inset:0;z-index:50;color:var(--ink)}
+#ob svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#ob .sh{fill:var(--ink);fill-opacity:0;stroke:var(--ink);stroke-width:1.25;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:obd .9s cubic-bezier(.5,0,.2,1) forwards}
+#ob .hd{fill:none;stroke:var(--ink);stroke-opacity:.7;stroke-width:1}
+#ob .pt{fill:var(--paper);stroke:var(--ink);stroke-width:1.25;opacity:0;animation:obf .25s forwards}
+@keyframes obd{to{stroke-dashoffset:0}}
+@keyframes obf{to{opacity:1}}
+#obax{position:absolute;left:var(--m);bottom:20px;font-size:var(--S);font-variant-numeric:tabular-nums;opacity:var(--q,1)}
+.ob-on .top{opacity:var(--t,0)}
+.ob-on .word span span{opacity:var(--a,0)}
+.ob-on main>:not(.hero):not(#playground),.ob-on footer{visibility:hidden}
+.ob-on .hmeta{opacity:var(--hm,0)}
+.ob-on #playground{opacity:var(--c,0);translate:0 calc((1 - var(--c,0)) * 24vh)}
 </style>
 </head>
 <body>
+<div id="ob" aria-hidden="true"><svg id="obsvg"></svg><span id="obax">wght 400</span></div>
 <header class="top g">
  <a class="logo" href="#top" aria-label="ZenDS Type">ZenDS<span class="zen" aria-hidden="true">&#xE001;</span><small>Type</small></a>
  <nav id="snav" aria-label="Sections"><a href="#playground">Playground</a><a href="#tester">Tester</a><a href="#glyphs">Glyphs</a><a href="#families">Families</a><a href="#languages">Languages</a><a href="#license">License</a><a href="#faq">FAQ</a></nav>
@@ -624,7 +647,7 @@ word.addEventListener('pointerleave',()=>{last=performance.now();rest()});
 /* idle sweep so touch screens and first visits see the axis move */
 /* runs only while the hero is on screen, and holds still while the page is being scrolled */
 let seen=true,sraf=0,scrollT=0;
-function sweep(t){sraf=0;if(!seen)return;if(performance.now()-scrollT>500&&(auto||performance.now()-last>4000)){if(!geo)measure();aim(geo.l+geo.w*(.5+.62*Math.sin(t/1400)))}sraf=requestAnimationFrame(sweep)}
+function sweep(t){sraf=0;if(!seen)return;if(!document.documentElement.classList.contains('ob-on')&&performance.now()-scrollT>500&&(auto||performance.now()-last>4000)){if(!geo)measure();aim(geo.l+geo.w*(.5+.62*Math.sin(t/1400)))}sraf=requestAnimationFrame(sweep)}
 addEventListener('scroll',()=>{scrollT=performance.now();geo=null},{passive:true});
 new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen&&!sraf&&!red)sraf=requestAnimationFrame(sweep)}).observe(word);
 if(!red)sraf=requestAnimationFrame(sweep);
@@ -900,6 +923,64 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
   if(Math.abs(sk)>.02||bump>.5||Math.abs(v)>.001)raf=requestAnimationFrame(frame)}
  const go=()=>{if(!raf)raf=requestAnimationFrame(frame)};
  addEventListener('scroll',go,{passive:true});addEventListener('resize',go);document.fonts&&document.fonts.ready.then(go);go()})();
+</script>
+<script>
+/* intro timeline (seconds, ×4 faster once hurried):
+   0–1.0 outlines draw in at wght 400, points appear · 1.0–2.6 every point travels to its 700 position (letters a beat apart)
+   2.6–3.1 outlines fill, points and handles fade · then, once the font is in, 1.4 s flight into the hero letters. */
+(()=>{const R=document.documentElement,ob=document.getElementById('ob');
+ if(!ob||matchMedia('(prefers-reduced-motion: reduce)').matches){R.classList.remove('ob-on');return}
+ if(!R.classList.contains('ob-on'))return;
+ const NS='http://www.w3.org/2000/svg',G=[{"c":"Z","a":[293,350],"p":[[[10,690,0,10,613,0,190,613,0,10,77,0,10,0,0,283,0,0,283,77,0,103,77,0,283,613,0,283,690,0]],[[10,690,0,10,570,0,190,570,0,10,120,0,10,0,0,340,0,0,340,120,0,160,120,0,340,570,0,340,690,0]]]},{"c":"E","a":[295,348],"p":[[[25,690,0,25,0,0,277,0,0,277,77,0,112,77,0,112,321,0,277,321,0,277,399,0,112,399,0,112,613,0,277,613,0,277,690,0]],[[25,690,0,25,0,0,330,0,0,330,120,0,165,120,0,165,300,0,330,300,0,330,420,0,165,420,0,165,570,0,330,570,0,330,690,0]]]},{"c":"N","a":[380,432],"p":[[[268,690,0,268,218,0,112,690,0,25,690,0,25,0,0,112,0,0,112,472,0,268,0,0,354,0,0,354,690,0]],[[268,690,0,268,353,0,165,690,0,25,690,0,25,0,0,165,0,0,165,337,0,268,0,0,408,0,0,408,690,0]]]},{"c":"D","a":[365,418],"p":[[[112,690,1,25,690,0,25,0,0,112,0,1,340,0,2,347,186,2,347,345,1,347,504,2,340,690,2],[112,77,0,112,613,0,202,613,2,260,554,2,260,465,1,260,225,1,260,136,2,202,77,2]],[[165,690,1,25,690,0,25,0,0,165,0,1,376,0,2,400,154,2,400,345,1,400,536,2,376,690,2],[165,120,0,165,570,0,222,570,2,260,532,2,260,475,1,260,215,1,260,158,2,222,120,2]]]},{"c":"S","a":[352,405],"p":[[[176,698,1,74,698,2,15,656,2,15,465,1,15,395,2,60,334,2,124,320,1,188,306,1,220,299,2,250,272,2,250,240,1,250,144,1,250,103,2,217,70,2,176,70,1,135,70,2,102,103,2,102,144,1,102,225,0,15,225,0,15,34,2,96,-8,2,176,-8,1,278,-8,2,337,34,2,337,225,1,337,295,2,292,356,2,228,370,1,164,384,1,132,391,2,102,418,2,102,450,1,102,546,1,102,587,2,135,620,2,176,620,1,217,620,2,250,587,2,250,546,1,250,465,0,337,465,0,337,656,2,256,698,2]],[[202,698,1,84,698,2,15,656,2,15,465,1,15,386,2,66,320,2,147,302,1,210,288,1,233.75,282.72,2,250,263,2,250,240,1,250,160,1,250,134,2,229,112,2,202,112,1,176,112,2,155,134,2,155,160,1,155,225,0,15,225,0,15,34,2,109,-8,2,202,-8,1,321,-8,2,390,34,2,390,225,1,390,304,2,336,371,2,258,388,1,194,402,1,171.19,406.99,2,155,427,2,155,450,1,155,530,1,155,556,2,176,578,2,202,578,1,229,578,2,250,556,2,250,530,1,250,465,0,390,465,0,390,656,2,296,698,2]]]}],svg=document.getElementById('obsvg'),ax=document.getElementById('obax');
+ const L=[...document.querySelectorAll('#word span span')],H=L.slice(0,G.length),rest=L.slice(G.length);
+ const cl=x=>x<0?0:x>1?1:x,ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,lerp=(a,b,t)=>a+(b-a)*t;
+ /* baseline probes in the hero letters: their left edge is the pen origin, their top the baseline */
+ const P=H.map(h=>{const i=document.createElement('i');i.style.cssText='display:inline-block;width:0;height:0';h.prepend(i);return i});
+ let npt=0;const DG=document.createElementNS(NS,'g');
+ const E=G.map((g,k)=>{const sh=document.createElementNS(NS,'path'),hd=document.createElementNS(NS,'path');sh.setAttribute('class','sh');sh.setAttribute('pathLength',1);hd.setAttribute('class','hd');
+  sh.style.animationDelay=k*.08+'s';svg.append(sh);DG.append(hd);
+  const pts=[];g.p[0].forEach((c,ci)=>{for(let i=0;i<c.length;i+=3){const m=document.createElementNS(NS,c[i+2]===0?'rect':'circle');m.setAttribute('class','pt');
+   m.style.animationDelay=(.35+k*.08+i/3*.012)+'s';DG.append(m);pts.push({m,ci,i,t:c[i+2]});npt++}});
+  return {g,sh,hd,pts}});svg.append(DG);
+ ax.textContent='wght 400 · '+npt+' points';
+ /* geometry: w = weight mix 0…1 per letter; returns letter origins/scale for the centred intro word */
+ const track=()=>{const hf=parseFloat(getComputedStyle(H[0]).fontSize);return (parseFloat(getComputedStyle(H[0]).letterSpacing)||0)/hf*1000};
+ function introGeo(ws){const tr=track(),adv=G.map((g,k)=>lerp(g.a[0],g.a[1],ws[k])+tr),tot=adv.reduce((a,b)=>a+b,0)-tr;
+  const s=Math.min(innerWidth*.84/tot,innerHeight*.42/700),x0=(innerWidth-tot*s)/2,y=innerHeight*.5+350*s;let x=x0;
+  return adv.map(a=>{const o={x,y,s};x+=a*s;return o})}
+ function heroGeo(){const s=parseFloat(getComputedStyle(H[0]).fontSize)/1000;return P.map(p=>{const r=p.getBoundingClientRect();return {x:r.left,y:r.top,s}})}
+ function render(ws,geo,fill,dots){DG.style.opacity=dots;DG.style.visibility=dots>0?'':'hidden';E.forEach((e,k)=>{const w=ws[k],o=geo[k],X=x=>o.x+x*o.s,Y=y=>o.y-y*o.s;
+   const C=e.g.p[0].map((c,ci)=>{const d=e.g.p[1][ci],a=[];for(let i=0;i<c.length;i+=3)a.push([lerp(c[i],d[i],w),lerp(c[i+1],d[i+1],w),c[i+2]]);return a});
+   let path='',hd='';for(const c of C){const n=c.length;path+=`M${X(c[0][0])} ${Y(c[0][1])}`;
+    for(let i=1;i<=n;){const q=c[i%n];if(q[2]===2){const c2=c[(i+1)%n],t=c[(i+2)%n],a=c[i-1];path+=`C${X(q[0])} ${Y(q[1])} ${X(c2[0])} ${Y(c2[1])} ${X(t[0])} ${Y(t[1])}`;
+      hd+=`M${X(a[0])} ${Y(a[1])}L${X(q[0])} ${Y(q[1])}M${X(c2[0])} ${Y(c2[1])}L${X(t[0])} ${Y(t[1])}`;i+=3}else{if(i<n)path+=`L${X(q[0])} ${Y(q[1])}`;i++}}path+='Z'}
+   e.sh.setAttribute('d',path);e.sh.style.fillOpacity=fill;e.sh.style.strokeOpacity=1-cl((fill-.6)/.4);
+   e.hd.setAttribute('d',dots>0?hd:'');
+   const r=Math.max(2,Math.min(4.2,o.s*8)),q=r*1.8;
+   e.pts.forEach(pt=>{const v=C[pt.ci][pt.i/3],x=X(v[0]),y=Y(v[1]),m=pt.m;
+    if(pt.t===0){m.setAttribute('x',x-q/2);m.setAttribute('y',y-q/2);m.setAttribute('width',q);m.setAttribute('height',q)}else{m.setAttribute('cx',x);m.setAttribute('cy',y);m.setAttribute('r',pt.t===2?r*.8:r)}})})}
+ let fonts=false,hurry=false,done=false,t=0,last=performance.now(),flyT=null;
+ function out(){if(done)return;done=true;R.classList.remove('ob-on');rest.forEach(l=>l.style.removeProperty('--a'));['--q','--hm','--t','--c'].forEach(v=>R.style.removeProperty(v));P.forEach(p=>p.remove())}
+ function frame(now){if(done)return;t+=Math.min(.05,(now-last)/1000)*(hurry?4:1);last=now;
+  const ws=G.map((g,k)=>ez(cl((t-1-k*.12)/1.1))),fill=ez(cl((t-2.6)/.5)),dots=1-cl((t-2.6)/.4);
+  const wr=Math.round(400+300*ws[2]);ax.textContent=t<2.7?`wght ${wr} · ${npt} points`:'wght 400 → 700 · one variable file';
+  const A=introGeo(ws);
+  if(t>=3.1&&fonts&&flyT===null)flyT=t;
+  if(flyT===null){render(ws,A,fill,dots)}
+  else{const p=cl((t-flyT)/1.4),e=ez(cl(p/.8)),B=heroGeo();
+   render(ws,A.map((a,k)=>({x:lerp(a.x,B[k].x,e),y:lerp(a.y,B[k].y,e),s:lerp(a.s,B[k].s,e)})),1,0);
+   rest.forEach((l,i)=>l.style.setProperty('--a',ez(cl((p-.5-i*.03)/.25)).toFixed(3)));
+   R.style.setProperty('--q',(1-cl(p/.2)).toFixed(3));R.style.setProperty('--hm',cl((p-.62)/.25).toFixed(3));
+   R.style.setProperty('--t',cl((p-.7)/.25).toFixed(3));R.style.setProperty('--c',ez(cl((p-.45)/.55)).toFixed(3));
+   if(p>=1){out();return}}
+  requestAnimationFrame(frame)}
+ const go=e=>{if(done)return;if(e&&e.cancelable)e.preventDefault();hurry=true};
+ addEventListener('wheel',go,{passive:false});addEventListener('touchmove',go,{passive:false});ob.addEventListener('pointerdown',()=>go());
+ addEventListener('keydown',e=>{if(!done&&['ArrowDown','PageDown',' ','End','Enter','Escape'].includes(e.key))go(e)});
+ /* never hold the page hostage: without the font after 8 s, let the page through */
+ setTimeout(()=>{if(!fonts)out()},8000);
+ (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{fonts=true})));
+ requestAnimationFrame(frame)})();
 </script>
 </body>
 </html>
