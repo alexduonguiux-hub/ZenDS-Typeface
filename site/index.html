@@ -161,8 +161,9 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:clamp(90px,9vw,150px);height:28px;background:none;margin:0;cursor:pointer;color:inherit}
 input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--hair)}
 input[type=range]::-moz-range-track{height:1px;background:var(--hair)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:3px;height:11px;margin-top:-5px;background:var(--ink);border:0}
-input[type=range]::-moz-range-thumb{width:3px;height:11px;background:var(--ink);border:0;border-radius:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-14px;background:linear-gradient(var(--ink),var(--ink)) center/3px 11px no-repeat;border:0}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;background:linear-gradient(var(--ink),var(--ink)) center/3px 11px no-repeat;border:0;border-radius:0}
+input[type=range]{touch-action:pan-y}
 @media(max-width:600px){.ctrls>*{width:100%}}
 .presets{grid-column:1/13;display:flex;flex-wrap:wrap;gap:0 14px;margin-top:10px}
 .presets button{background:none;border:0;min-height:40px;padding:0;cursor:pointer;color:var(--mute)}
@@ -581,9 +582,9 @@ const pr=(a,b,v)=>{$(a).setAttribute('aria-pressed',v);$(b).setAttribute('aria-p
 function fit(){for(const el of document.querySelectorAll('.fit')){const p=el.parentElement,cs=getComputedStyle(p);const w=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);el.style.animation='none';const v=el.style.fontVariationSettings;if(el.classList.contains('b'))el.style.fontVariationSettings="'wght' 700";el.style.fontSize='100px';el.style.fontSize=(100*w/el.getBoundingClientRect().width*0.995)+'px';el.style.animation='';el.style.fontVariationSettings=v}capHero()}
 /* the hero never grows past one screen: shrink ZENDS until everything fits */
 /* the hero takes the first screen less a peek of the carousel: its top 40% shows on every device */
-function heroPeek(){const h=document.querySelector('.hero'),car=$('car'),pg=$('playground');if(!h||!car||!pg)return 0;const peek=car.getBoundingClientRect().top-h.getBoundingClientRect().bottom+car.offsetHeight*.4;h.style.minHeight=Math.max(0,innerHeight-48-peek)+'px';return peek}
+function heroPeek(){const h=document.querySelector('.hero'),car=$('car'),pg=$('playground');if(!h||!car||!pg)return 0;const peek=car.getBoundingClientRect().top-h.getBoundingClientRect().bottom+car.offsetHeight*.4;h.style.minHeight=`max(0px,calc(100svh - ${(48+peek).toFixed(1)}px))`;return peek}
 function capHero(){const h=document.querySelector('.hero'),wf=$('wfit');if(!h||!wf)return;const hb=()=>h.style.setProperty('--hb',parseFloat(wf.style.fontSize)*.4+'px');hb();const peek=heroPeek();if(innerWidth<=600)return;const avail=innerHeight-48-peek;for(let i=0;i<3;i++){const last=h.lastElementChild.getBoundingClientRect(),top=h.getBoundingClientRect().top;const need=last.bottom-top+parseFloat(getComputedStyle(h).paddingBottom);const over=need-avail;if(over<=0)break;const fs=parseFloat(wf.style.fontSize);wf.style.fontSize=Math.max(60,fs-over/(0.84+.4*.8)-1)+'px';hb()}}
-const fro=new ResizeObserver(fit);fro.observe(document.body);heroPeek();addEventListener('resize',heroPeek);if($('car'))new ResizeObserver(()=>{heroPeek();capHero()}).observe($('car'));document.fonts.ready.then(fit);
+const fro=new ResizeObserver(fit);fro.observe(document.body);heroPeek();{let pw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==pw){pw=innerWidth;heroPeek()}})}/* the mobile address bar changes the height on scroll: ignore that */if($('car'))new ResizeObserver(()=>{heroPeek();capHero()}).observe($('car'));document.fonts.ready.then(fit);
 
 /* section index follows scroll */
 const links=[...document.querySelectorAll('.top nav a')];
@@ -1041,6 +1042,16 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
  R.addEventListener('mouseleave',()=>c.classList.remove('on'));R.addEventListener('mouseenter',()=>c.classList.add('on'));
  addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')c.classList.add('dn')});addEventListener('pointerup',()=>c.classList.remove('dn'));
  addEventListener('blur',()=>c.classList.remove('on'))})();
+</script>
+<script>
+/* touch: a range follows the finger wherever it lands on the track (iOS only drags from the thumb); vertical swipes still scroll */
+(()=>{for(const r of document.querySelectorAll('input[type=range]')){let id=null,x0=0,y0=0,go=false;
+ const set=e=>{const b=r.getBoundingClientRect(),t=Math.min(1,Math.max(0,(e.clientX-b.left-14)/(b.width-28))),mn=+r.min||0,mx=+r.max||100,st=+r.step||1;
+  const v=Math.round((mn+t*(mx-mn))/st)*st;if(+r.value!==v){r.value=v;r.dispatchEvent(new Event('input',{bubbles:true}));r.dispatchEvent(new Event('change',{bubbles:true}))}};
+ r.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;id=e.pointerId;x0=e.clientX;y0=e.clientY;go=false});
+ r.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;if(!go){if(Math.abs(e.clientX-x0)>6&&Math.abs(e.clientX-x0)>Math.abs(e.clientY-y0)){go=true;try{r.setPointerCapture(id)}catch(_){}}else return}e.preventDefault();set(e)});
+ r.addEventListener('pointerup',e=>{if(e.pointerId!==id)return;if(!go&&Math.abs(e.clientY-y0)<8)set(e);id=null;go=false});
+ r.addEventListener('pointercancel',()=>{id=null;go=false})}})();
 </script>
 </body>
 </html>
