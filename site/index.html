@@ -214,7 +214,7 @@ input[type=range]::-moz-range-thumb{width:3px;height:11px;background:var(--ink);
 .grp button{width:100%;aspect-ratio:1;background:none;border:0;cursor:pointer;color:var(--ink);font-size:28px;line-height:1;font-family:var(--gf);font-variation-settings:'wght' var(--gw);text-transform:none;letter-spacing:0;transition:transform .12s}
 .grp button:hover{background:rgba(156,66,52,.07);transform:scale(1.12)}
 .grp button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-@media(max-width:780px){.gx{grid-template-columns:minmax(0,1fr)}.gl{position:sticky;top:48px;z-index:2;background:var(--paper);padding:8px 0 4px;align-self:start}.gstick{position:static}.gfig{--fs:110px}.gctl{margin-bottom:6px}.gctl .box>*{padding:0 10px;min-height:38px;min-width:0}.ginfo{padding-top:6px}}
+@media(max-width:780px){.gx{grid-template-columns:minmax(0,1fr)}.gl{position:sticky;top:48px;z-index:2;background:var(--paper);padding:8px 0 4px;align-self:start}.gstick{position:static}.gfig{--fs:110px}.gctl{margin-bottom:6px}.gctl .box>*{padding:0 10px;min-height:38px;min-width:0}@media(max-width:600px){.gctl #gw{flex:1 1 0}.gctl #gw>button{flex:1 1 0;justify-content:center}}.ginfo{padding-top:6px}}
 
 /* ── families: two columns, like the two-column foot of a gallery poster ── */
 .fam .f{grid-column:span 6;display:flex;flex-direction:column;gap:calc(var(--u)*2)}
@@ -305,7 +305,6 @@ details p{display:grid;margin:0 0 18px;padding-left:calc((100% - 11*var(--gut))/
 details[open] p{animation:fd .3s ease}
 @keyframes fd{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 summary:hover .t{padding-left:6px;transition:padding .2s}
-@media(max-width:900px){summary .n{grid-column:1/7}summary .t{grid-column:7/12}details p{padding-left:calc(50% + var(--gut)/2);max-width:none}}
 @media(max-width:600px){summary .n{grid-column:1/13;margin-bottom:6px}summary .t{grid-column:1/12}summary::after{grid-row:2}details p{padding-left:0}}
 
 /* ── footer: two text columns, then the wordmark across the full grid ── */
@@ -354,12 +353,16 @@ footer .base>:last-child{grid-column:7/13}
 
 /* ═════ v3 — centred layout (Figma 2767:3178) ═════ */
 .top .logo .zen{font-weight:400;margin:0 .08em;letter-spacing:0}
+@media(max-width:1024px){.top .logo{font-size:calc(var(--S)*1.5)}}/* phones + tablets: logo 1.5× */
 .top .cur{display:none}
 section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 .sh{display:block;border-top:0;padding-top:0;margin:0 var(--m) calc(var(--u)*5)}
 .sh h2{margin:0;font:inherit;font-size:var(--S);font-weight:400;line-height:1.08;letter-spacing:.05em}
 .sh.c{text-align:center}.sh.c .ds{display:block}
 .hero{min-height:0;display:block;padding:38px var(--m) 0;text-align:center}
+.hero{display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+/* phones and portrait tablets: ZENDS and TYPEFACE share one size, TYPEFACE spans ~96% of the width (ink; 3027 u advance at 700) */
+@media (max-width:600px),(max-width:1024px) and (orientation:portrait){.hero{container-type:inline-size}.hero .word{font-size:32.5cqi}}
 .word{margin:0;padding:0;font-weight:700;font-size:19.84vw;letter-spacing:0;line-height:1}
 .word .ln{display:block;line-height:1;margin:-.155em 0}
 .word{display:flex;flex-direction:column;align-items:center;gap:.08em}
@@ -561,8 +564,10 @@ const $=id=>document.getElementById(id);
 const pr=(a,b,v)=>{$(a).setAttribute('aria-pressed',v);$(b).setAttribute('aria-pressed',!v)};
 function fit(){for(const el of document.querySelectorAll('.fit')){const p=el.parentElement,cs=getComputedStyle(p);const w=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);el.style.animation='none';const v=el.style.fontVariationSettings;if(el.classList.contains('b'))el.style.fontVariationSettings="'wght' 700";el.style.fontSize='100px';el.style.fontSize=(100*w/el.getBoundingClientRect().width*0.995)+'px';el.style.animation='';el.style.fontVariationSettings=v}capHero()}
 /* the hero never grows past one screen: shrink ZENDS until everything fits */
-function capHero(){const h=document.querySelector('.hero'),wf=$('wfit');if(!h||!wf)return;const hb=()=>h.style.setProperty('--hb',parseFloat(wf.style.fontSize)*.4+'px');hb();if(innerWidth<=600)return;const avail=innerHeight-48;for(let i=0;i<3;i++){const last=h.lastElementChild.getBoundingClientRect(),top=h.getBoundingClientRect().top;const need=last.bottom-top+parseFloat(getComputedStyle(h).paddingBottom);const over=need-avail;if(over<=0)break;const fs=parseFloat(wf.style.fontSize);wf.style.fontSize=Math.max(60,fs-over/(0.84+.4*.8)-1)+'px';hb()}}
-const fro=new ResizeObserver(fit);fro.observe(document.body);document.fonts.ready.then(fit);
+/* the hero takes the first screen less a peek of the carousel: its top 40% shows on every device */
+function heroPeek(){const h=document.querySelector('.hero'),car=$('car'),pg=$('playground');if(!h||!car||!pg)return 0;const peek=car.getBoundingClientRect().top-h.getBoundingClientRect().bottom+car.offsetHeight*.4;h.style.minHeight=Math.max(0,innerHeight-48-peek)+'px';return peek}
+function capHero(){const h=document.querySelector('.hero'),wf=$('wfit');if(!h||!wf)return;const hb=()=>h.style.setProperty('--hb',parseFloat(wf.style.fontSize)*.4+'px');hb();const peek=heroPeek();if(innerWidth<=600)return;const avail=innerHeight-48-peek;for(let i=0;i<3;i++){const last=h.lastElementChild.getBoundingClientRect(),top=h.getBoundingClientRect().top;const need=last.bottom-top+parseFloat(getComputedStyle(h).paddingBottom);const over=need-avail;if(over<=0)break;const fs=parseFloat(wf.style.fontSize);wf.style.fontSize=Math.max(60,fs-over/(0.84+.4*.8)-1)+'px';hb()}}
+const fro=new ResizeObserver(fit);fro.observe(document.body);heroPeek();addEventListener('resize',heroPeek);if($('car'))new ResizeObserver(()=>{heroPeek();capHero()}).observe($('car'));document.fonts.ready.then(fit);
 
 /* section index follows scroll */
 const links=[...document.querySelectorAll('.top nav a')];
@@ -705,7 +710,8 @@ new ResizeObserver(placeMetrics).observe(document.querySelector('.gfig'));docume
 (function(){const fig=document.querySelector('.gfig'),gx=document.querySelector('.gx'),svg=document.getElementById('gol'),
   gtx=document.getElementById('gtx'),bl=document.querySelector('#gch .bl'),pts=document.getElementById('gpts'),hint=document.getElementById('ghint');
  if(!fig||!svg)return;const cache={},NS='http://www.w3.org/2000/svg';let on=false,tok=0;
- if(matchMedia('(hover: none)').matches)hint.textContent='Tap for outline';
+ /* touch screens: tap toggles the outline, so say so (also once a finger is seen, for hybrids) */
+ {const tq=matchMedia('(hover: none),(pointer: coarse)'),tap=()=>{hint.textContent='Tap for outline'};if(tq.matches)tap();tq.addEventListener('change',()=>{hint.textContent=tq.matches?'Tap for outline':'Hover for outline'});addEventListener('pointerdown',e=>{if(e.pointerType==='touch')tap()},{passive:true})}
  const key=()=>(document.getElementById('gf-r').getAttribute('aria-pressed')==='true'?'ZenDSRounded':'ZenDS')+'-'+((document.querySelector('#gw [aria-pressed=true]')||{dataset:{w:700}}).dataset.w);
  const load=k=>cache[k]||(cache[k]=fetch('fonts/outline/'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete cache[k];return null}));
  async function draw(){if(!on)return;const t=++tok,d=await load(key());if(t!==tok||!on)return;
@@ -987,6 +993,21 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
  setTimeout(()=>{if(!fonts)out()},8000);
  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{fonts=true})));
  requestAnimationFrame(frame)})();
+</script>
+<script>
+/* phones and portrait tablets: the big display words take the hero's size (ZENDS), capped so they never pass 96% of the width.
+   Sizes come from a hidden copy set at wght 700, slant 0 (the widest state the scroll scrub reaches),
+   so nothing overflows mid-animation. DEFAULT and ROUNDED share one size. */
+(()=>{const mq=matchMedia('(max-width:600px),(max-width:1024px) and (orientation:portrait)');
+ const groups=[['.fam .f .L'],['.lic .amt'],['#languages .lnum']],mult={'.lic .amt':28.6/19.84};/* the price keeps its desktop ratio to ZENDS (28.6vw : 19.84vw) */
+ function w700(el){const c=el.cloneNode(true);c.removeAttribute('id');c.style.cssText+=';position:absolute;left:-9999px;top:0;visibility:hidden;width:max-content;white-space:nowrap;font-size:100px;margin:0';
+  for(const e of [c,...c.querySelectorAll('*')]){e.style.setProperty('--w','700');e.style.setProperty('--sk','0');e.style.setProperty('--o','0');e.style.transform='none';e.style.fontVariationSettings="'wght' 700,'slnt' 0"}
+  document.body.appendChild(c);const r=c.getBoundingClientRect().width;c.remove();return r/100}
+ function run(){for(const g of groups){const els=g.flatMap(q=>[...document.querySelectorAll(q)]);if(!els.length)continue;
+   if(!mq.matches){els.forEach(e=>e.style.fontSize='');continue}
+   const box=els[0].parentElement,cs=getComputedStyle(box),cw=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+   const hw=parseFloat(getComputedStyle(document.getElementById('word')).fontSize);const fs=Math.min(hw*(mult[g[0]]||1),...els.map(e=>cw*.96/w700(e)));els.forEach(e=>e.style.fontSize=fs.toFixed(1)+'px')}}
+ document.fonts.ready.then(run);addEventListener('resize',run);mq.addEventListener('change',run)})();
 </script>
 </body>
 </html>
