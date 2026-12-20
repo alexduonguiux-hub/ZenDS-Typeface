@@ -133,10 +133,11 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 /* ── tester ── */
 .ctrls{grid-column:1/13;display:flex;flex-wrap:wrap;gap:8px}
 /* the bar fills the full width; each group has a floor, so they wrap as the screen narrows */
-.ctrls>.box{flex:none}
+.ctrls>.box{flex:1 1 auto}  /* boxes take the row the sliders leave; while the sliders share it they take ~all the slack (grow 999) */
 .ctrls .box>*{flex:none}
-@media(max-width:900px){.ctrls>.box{flex:1 1 auto;min-width:min(100%,240px)}.ctrls .box>*{flex:1 1 auto}.ctrls .box>span{flex:0 0 auto}}
-.ctrls>.sls{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 680px;min-width:min(100%,680px)}  /* the four sliders wrap as one group */
+.ctrls .box>span{margin-right:auto}  /* label left, buttons keep their size on the right */
+@media(max-width:900px){.ctrls>.box{min-width:min(100%,240px)}}
+.ctrls>.sls{display:flex;flex-wrap:wrap;gap:8px;flex:999 1 680px;min-width:min(100%,680px)}  /* the four sliders wrap as one group */
 .sls>.sl{flex:1 1 150px;min-width:min(100%,150px)}
 @media(max-width:900px){.ctrls>.sls{flex-basis:100%;min-width:100%}}
 @media(max-width:640px){.sls>.sl{flex-basis:calc(50% - 4px)}}
