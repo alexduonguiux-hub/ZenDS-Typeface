@@ -33,7 +33,7 @@
 @property --paper{syntax:'<color>';inherits:true;initial-value:#fffef9}
 html.inv{--ink:#fffef9;--paper:#9c4234;--shade:color-mix(in srgb,var(--ink) 86%,#000)}
 .swp{position:fixed;inset:0;z-index:65;pointer-events:none;display:none;background:radial-gradient(circle at var(--x) var(--y),var(--c) calc(var(--r) - var(--f)),transparent var(--r))}
-html.dot .swp{display:block}html.dot .car{position:relative;z-index:66}   /* posters are photos: keep them above the dot so it doesn't recolour them */
+html.dot .swp{display:block}html.dot .car{position:relative;z-index:66;background:radial-gradient(circle at var(--dx) var(--dy),var(--np) calc(var(--r) - var(--f)),transparent var(--r))}   /* the carousel sits above the dot, so it paints the dot itself (new paper) behind its posters; Safari doesn't show the blend under a 3D layer */   /* posters are photos: keep them above the dot so it doesn't recolour them */
 .swp.a{--c:#fff;mix-blend-mode:difference}.swp.b{--c:rgb(156 65 46);mix-blend-mode:plus-lighter}   /* two separate layers: a wrapper would isolate the blend */
 html.tr.nt{transition:none}   /* the ASCII wipe does the change; the colour fade is only the fallback */
 html.tr{transition:--ink .9s cubic-bezier(.45,0,.2,1),--paper .9s cubic-bezier(.45,0,.2,1)}
@@ -171,6 +171,7 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 .ctrls .box>*{flex:none}
 .ctrls .box>span{margin-right:auto}  /* label left, buttons keep their size on the right */
 .ctrls>.sls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(min-width:1280px){.ctrls{flex-direction:row}.ctrls .segs{flex:3 1 0;min-width:0}.ctrls>.sls{flex:2.4 1 0;min-width:0}}   /* big screens: one row */
 @media(max-width:600px){.ctrls>.sls{grid-template-columns:1fr}.ctrls .sl.sz{display:none}.ctrls .segs{gap:4px}
  .ctrls .segs>.box>button{padding:0 4px;font-size:14px}#tester .presets{display:none}}
 #tt.sl{transition:font-variation-settings .45s cubic-bezier(.3,0,.2,1)}   /* only the Italic switch eases; the weight slider follows the hand */
@@ -1234,12 +1235,13 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
    and the dot goes away. Without blend support or with reduced motion the colours simply fade. */
 (()=>{const R=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches||!CSS.supports('mix-blend-mode','plus-lighter'))return;
  const L=['a','b'].map(k=>{const d=document.createElement('div');d.className='swp '+k;d.setAttribute('aria-hidden','true');document.body.appendChild(d);return d}),
-  set=(k,v)=>L.forEach(d=>d.style.setProperty(k,v));   /* on the layers only, so the page isn't restyled every frame */
+  car=document.querySelector('.car'),set=(k,v)=>{L.forEach(d=>d.style.setProperty(k,v));if(car&&(k==='--r'||k==='--f'))car.style.setProperty(k,v)};   /* on the layers only, so the page isn't restyled every frame */
  const T=1100,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let busy=false,want=false;
  function run(){if(want===R.classList.contains('inv')){busy=false;window.ZBUSY=false;dispatchEvent(new Event('zswap-done'));return}
   busy=true;window.ZBUSY=true;const W=innerWidth,H=innerHeight,F=Math.max(40,Math.min(W,H)*.12),far=Math.hypot(W,H)/2+F,t0=performance.now(),to=want;
-  set('--x',W/2+'px');set('--y',H/2+'px');set('--r','0px');R.classList.add('dot');
+  set('--x',W/2+'px');set('--y',H/2+'px');set('--r','0px');R.classList.add('dot');if(car)car.style.setProperty('--np',to?'#9c4234':'#fffef9');
   const f=now=>{const p=Math.min(1,(now-t0)/T),r=6+ease(p)*(far-6);set('--r',r.toFixed(1)+'px');set('--f',Math.min(F,r*.3).toFixed(1)+'px');   /* the edge softens as the dot grows */
+   if(car){const b=car.getBoundingClientRect();if(b.bottom>0&&b.top<H){car.style.setProperty('--dx',(W/2-b.left).toFixed(1)+'px');car.style.setProperty('--dy',(H/2-b.top).toFixed(1)+'px')}}
    if(p<1)return requestAnimationFrame(f);
    R.classList.toggle('inv',to);R.classList.remove('dot');busy=false;
    if(want!==R.classList.contains('inv'))run();else{window.ZBUSY=false;dispatchEvent(new Event('zswap-done'))}};
