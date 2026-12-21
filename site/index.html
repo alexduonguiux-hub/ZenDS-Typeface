@@ -172,7 +172,7 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 .ctrls>.sls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(max-width:600px){.ctrls>.sls{grid-template-columns:1fr}.ctrls .sl.sz{display:none}.ctrls .segs{gap:4px}
  .ctrls .segs>.box>button{padding:0 4px;font-size:14px}#tester .presets{display:none}}
-#tt{transition:font-variation-settings .45s cubic-bezier(.3,0,.2,1)}
+#tt.sl{transition:font-variation-settings .45s cubic-bezier(.3,0,.2,1)}   /* only the Italic switch eases; the weight slider follows the hand */
 .ctrls .sl input{flex:1 1 0;width:auto;min-width:40px}
 .sl output{flex:none}
 .sl{display:flex;align-items:center;gap:10px;background:var(--tint);padding:0 12px;min-height:46px}
@@ -657,13 +657,14 @@ function paint(){
  $('wg-o').textContent=st.w;$('sz-o').textContent=st.z;
  pr('f-d','f-r',st.fam==='d');pr('ss-on','ss-off',st.ss);pr('it-on','it-off',st.s>0);grow();
 }
-$('wg').addEventListener('input',e=>{st.w=+e.target.value;paint()});
+$('wg').addEventListener('input',e=>{tt.classList.remove('sl');st.w=+e.target.value;paint()});
 $('sz').addEventListener('input',e=>{st.z=+e.target.value;st.zt=true;paint()});
 addEventListener('resize',()=>{if(!st.zt&&st.z!==autoZ()){st.z=autoZ();$('sz').value=st.z;paint()}else grow()});
 tt.addEventListener('transitionend',grow);document.fonts&&document.fonts.ready.then(grow);
 $('f-d').onclick=()=>{st.fam='d';paint()};$('f-r').onclick=()=>{st.fam='r';paint()};
 $('ss-on').onclick=()=>{st.ss=true;paint()};$('ss-off').onclick=()=>{st.ss=false;paint()};
-$('it-on').onclick=()=>{st.s=10;paint()};$('it-off').onclick=()=>{st.s=0;paint()};
+let slT=0;const ease=()=>{tt.classList.add('sl');clearTimeout(slT);slT=setTimeout(()=>tt.classList.remove('sl'),500)};
+$('it-on').onclick=()=>{ease();st.s=10;paint()};$('it-off').onclick=()=>{ease();st.s=0;paint()};
 tt.addEventListener('input',grow);
 const presets=[
  ['Morning','MỘT SÁNG\nTRỜI TRONG XANH'],
