@@ -328,8 +328,8 @@ summary .t{font-variation-settings:'slnt' 0;transition:font-variation-settings .
 summary::after{content:"";grid-column:12/13;justify-self:end;align-self:center;font-size:var(--M);width:.56em;height:.56em;background:linear-gradient(currentColor,currentColor) center/100% .09em no-repeat,linear-gradient(currentColor,currentColor) center/.09em 100% no-repeat;transition:transform .25s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{display:grid;margin:0 0 18px;padding-left:calc((100% - 11*var(--gut))/4 + 3*var(--gut));max-width:calc((100% - 11*var(--gut))/4 + 3*var(--gut) + 30em);text-transform:none;letter-spacing:0;font-size:var(--P);line-height:1.2;font-weight:400}
-details[open] p{animation:fd .3s ease}
-@keyframes fd{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+details{overflow:hidden}details[open] p{animation:fd .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes fd{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 
 @media(max-width:600px){summary .n{grid-column:1/13;margin-bottom:6px}summary .t{grid-column:1/12}summary::after{grid-row:2}details p{padding-left:0}}
 
@@ -378,7 +378,7 @@ footer .base>:last-child{grid-column:7/13}
 .rv-on .q span.in{clip-path:inset(-.3em -.1em -.3em 0)}
 
 /* ═════ v3 — centred layout (Figma 2767:3178) ═════ */
-.top .logo .zen{font-weight:400;margin:0 .08em;letter-spacing:0}
+.top .logo .zen,.flogo .zen{font-weight:400;margin:0 .08em;letter-spacing:0}
 .top .logo{font-size:calc(var(--S)*1.5)}/* logo 1.5× on every screen */
 .top .cur{display:none}
 section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
@@ -431,10 +431,10 @@ html.dot #playground.pin>.g{z-index:66}   /* sticky makes its own stacking layer
 #languages .ltext{letter-spacing:.01em;text-align:center;text-wrap:balance}
 .lic .amt{text-align:center;font-size:clamp(140px,28.6vw,520px)}
 /* SLOT PRICE: each digit of the price is a reel that spins and stops left to right; the window is the band between the rules */
-.amt .rl{display:inline-block;position:relative;margin:0;vertical-align:top;clip-path:inset(.14em -.4em)}
-.amt .rl .rz{display:inline;margin:0;visibility:hidden}
-.amt .rl.rs{clip-path:none}
-.amt .rl .rc{position:absolute;left:50%;top:0;margin:0;display:flex;flex-direction:column;align-items:center;translate:-50% calc(var(--y,0) * -1em)}
+.amt .rl{display:inline-block;position:relative;vertical-align:top;overflow:hidden;height:.72em;margin:.14em -.4em;padding:0 .4em}   /* window by overflow, not clip-path: Safari does not clip the moving reel with clip-path */
+.amt .rl .rz{display:inline;position:relative;top:-.14em;margin:0;visibility:hidden}
+.amt .rl.rs{overflow:visible;height:auto;margin:0;padding:0}
+.amt .rl .rc{position:absolute;left:50%;top:-.14em;margin:0;display:flex;flex-direction:column;align-items:center;translate:-50% calc(var(--y,0) * -1em)}
 .amt .rl .rc>span{display:block;margin:0;line-height:1}
 .amt .rl .rc.go{transition:translate var(--t,1.2s) cubic-bezier(.12,.62,.24,1.035)}
 .fam .f .L{font-size:clamp(100px,28.6vw,520px)}  /* same size as the $229 in License (phones: smaller so ROUNDED fits at 700) */
@@ -551,7 +551,7 @@ html.cc #cur.tx{opacity:0}
   </div>
   <div class="sls">
   <div class="sl"><label for="wg">Weight</label><input id="wg" type="range" min="400" max="700" step="1" value="700"><output id="wg-o">700</output></div>
-  <div class="sl sz"><label for="sz">Size</label><input id="sz" type="range" min="24" max="260" step="1" value="140"><output id="sz-o">140</output></div>
+  <div class="sl sz"><label for="sz">Size</label><input id="sz" type="range" min="24" max="286" step="1" value="140"><output id="sz-o">140</output></div>
   </div>
  </div>
  <div class="presets" id="presets"></div>
@@ -631,7 +631,7 @@ TRỜI TRONG XANH</textarea>
 
 <footer>
  <div class="two"><a href="mailto:hello@dizai.studio">hello@dizai.studio</a></div>
- <div class="wm"><span class="fit flogo" aria-label="ZenDS Type">ZenDS<small>Type</small></span></div>
+ <div class="wm"><span class="fit flogo" aria-label="ZenDS Type">ZenDS<span class="zen" aria-hidden="true">&#xE001;</span><small>Type</small></span></div>
  <div class="base"><span>© 2026 Đìzai Studio</span><span>Version 1.000</span></div>
 </footer>
 </main>
@@ -654,7 +654,8 @@ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)lin
 links.forEach(a=>{const t=document.querySelector(a.hash);if(t)io.observe(t)});
 
 /* tester */
-const autoZ=()=>Math.round(Math.min(140,Math.max(44,innerWidth*.12)));   /* type size follows the screen until the slider is touched */
+const heroZ=()=>{const w=document.getElementById('word');const z=w&&Math.round(parseFloat(getComputedStyle(w).fontSize));if(z>24)document.getElementById('sz').max=z;return +document.getElementById('sz').max};   /* the Size slider tops out at the hero ZENDS TYPEFACE size */
+const autoZ=()=>(heroZ(),innerWidth>600)?+document.getElementById('sz').max:Math.round(Math.min(140,Math.max(44,innerWidth*.12)));   /* wherever the Size slider shows, it starts at full (max); phones, which have no slider, size to the screen */
 const st={fam:'d',w:700,s:0,z:autoZ(),ss:false,up:false,zt:false};
 $('sz').value=st.z;
 const tt=$('tt');
@@ -669,7 +670,8 @@ function paint(){
 }
 $('wg').addEventListener('input',e=>{tt.classList.remove('sl');st.w=+e.target.value;paint()});
 $('sz').addEventListener('input',e=>{st.z=+e.target.value;st.zt=true;paint()});
-addEventListener('resize',()=>{if(!st.zt&&st.z!==autoZ()){st.z=autoZ();$('sz').value=st.z;paint()}else grow()});
+function reZ(){const z=autoZ();if(!st.zt&&st.z!==z){st.z=z;$('sz').value=st.z;paint()}else if(st.z>+$('sz').max){st.z=+$('sz').max;$('sz').value=st.z;paint()}else{$('sz').value=st.z;grow()}}
+addEventListener('resize',reZ);if($('word'))new ResizeObserver(reZ).observe($('word'));document.fonts&&document.fonts.ready.then(reZ);
 tt.addEventListener('transitionend',grow);document.fonts&&document.fonts.ready.then(grow);
 $('f-d').onclick=()=>{st.fam='d';paint()};$('f-r').onclick=()=>{st.fam='r';paint()};
 $('ss-on').onclick=()=>{st.ss=true;paint()};$('ss-off').onclick=()=>{st.ss=false;paint()};
@@ -1317,6 +1319,17 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
    if(want!==R.classList.contains('inv'))run();else{window.ZBUSY=false;dispatchEvent(new Event('zswap-done'))}};
   requestAnimationFrame(f)}
  R.classList.add('nt');window.ZSWAP=on=>{want=on;if(!busy)run();return true}})();
+</script>
+<script>
+/* FAQ: the answer slides open and closed (height eased), instead of jumping */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const E='cubic-bezier(.2,.8,.2,1)';
+ for(const d of document.querySelectorAll('details')){const s=d.querySelector('summary');let an=null;
+  s.addEventListener('click',e=>{e.preventDefault();const h0=d.offsetHeight;if(an)an.cancel();
+   const open=!d.open||d.dataset.closing==='1';delete d.dataset.closing;
+   if(open){d.open=true;const q=d.querySelector('p');q&&q.getAnimations().forEach(a=>{if(!(window.CSSAnimation&&a instanceof CSSAnimation))a.cancel()});   /* drop a half-done fade-out */const h1=d.offsetHeight;an=d.animate({height:[h0+'px',h1+'px']},{duration:420,easing:E});an.onfinish=()=>{an=null}}
+   else{d.dataset.closing='1';const h1=s.offsetHeight+(parseFloat(getComputedStyle(d).borderTopWidth)||0)+(d.matches(':last-child')?parseFloat(getComputedStyle(d).borderBottomWidth)||0:0);
+    const p=d.querySelector('p');p&&p.animate({opacity:[1,0]},{duration:200,easing:'ease-out',fill:'forwards'});
+    an=d.animate({height:[h0+'px',h1+'px']},{duration:360,easing:E});an.onfinish=()=>{an=null;d.open=false;delete d.dataset.closing;p&&p.getAnimations().forEach(a=>a.cancel())}}})}})();
 </script>
 </body>
 </html>
