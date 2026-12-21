@@ -420,7 +420,6 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 .fam.pin .fidx{display:block;position:absolute;left:var(--m);bottom:calc(var(--u)*4);font-size:var(--S)}
 #languages .lnum{text-align:center}
 #languages .lsrc{grid-column:1/13;text-align:center}
-#languages .sh,#languages .sh h2{letter-spacing:.06em}
 #languages .ltext{letter-spacing:.01em;text-align:center;text-wrap:balance}
 .lic .amt{text-align:center;font-size:clamp(140px,28.6vw,520px)}
 /* SLOT PRICE: each digit of the price is a reel that spins and stops left to right; the window is the band between the rules */
@@ -452,8 +451,8 @@ footer .wm{margin-top:48px;padding:0 calc(var(--m) + 3.1vw)}
 footer .wm .fit{margin:0 auto}
 footer .base{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:12px;font-size:var(--S);line-height:.9;letter-spacing:.05em;text-transform:uppercase}
 @media(max-width:600px){.lic .acts .btn{width:100%}.hero{padding-top:28px}.hmeta{margin-top:18px}}
-/* running text at the paragraph size (--P): +0.02em tracking on top of each element's own value */
-.fam .f .say{letter-spacing:.04em}.vnote,details p,.lic li,footer .two,footer .two>div{letter-spacing:.02em}#languages .ltext{letter-spacing:.03em}
+/* running text at the paragraph size (--P): one tracking for all of it, 0.03em */
+.fam .f .say,.vnote,details p,.lic li,footer .two,footer .two>div,#languages .ltext{letter-spacing:.03em}
 /* reveal for the label heads: a simple lift */
 .rv-on .sh{background:none}
 
