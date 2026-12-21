@@ -31,7 +31,8 @@
  --S:clamp(15px,1.2vw,18px);--M:clamp(28px,3.4vw,52px);--L:clamp(64px,10vw,170px);--P:clamp(20px,1.9vw,28px);
  --side-bg:#fffef9;--paper2:#fffef9;--brick:var(--ink);--coral:var(--ink);--cream:var(--paper);--tone:rgba(156,66,52,.055)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:56px}
+html{scroll-padding-top:56px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;font-kerning:normal;font-synthesis:none;font-optical-sizing:auto;-webkit-text-size-adjust:100%;text-size-adjust:100%}/* crisp type: grayscale AA (no colour fringes), exact unhinted outlines at fractional sizes, real kerning, never faux bold/italic */
+svg path{shape-rendering:geometricPrecision}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--S)/1.08 var(--d);text-transform:uppercase;letter-spacing:.05em;overflow-x:clip}
 a{color:inherit}
 button{font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit}
@@ -362,7 +363,7 @@ footer .base>:last-child{grid-column:7/13}
 
 /* ═════ v3 — centred layout (Figma 2767:3178) ═════ */
 .top .logo .zen{font-weight:400;margin:0 .08em;letter-spacing:0}
-@media(max-width:1024px){.top .logo{font-size:calc(var(--S)*1.5)}}/* phones + tablets: logo 1.5× */
+.top .logo{font-size:calc(var(--S)*1.5)}/* logo 1.5× on every screen */
 .top .cur{display:none}
 section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 .sh{display:block;border-top:0;padding-top:0;margin:0 var(--m) calc(var(--u)*5)}
@@ -385,6 +386,11 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 .fam .f .L{align-self:stretch}
 .fam .f .say{max-width:none}
 /* families: one viewport each, pinned; scrolling slides one name out through the rules and the next one in */
+/* families: ASCII field set in ZenDS behind the big words */
+.fam .fstage{position:relative}
+.fam .asc{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.fam .fstage>.g,.fam .fstage>.fidx{position:relative;z-index:1}
+.fam.pin .fstage>.fidx{position:absolute}
 .fam.pin{height:calc(var(--n,2)*100svh + 20svh);position:relative;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0}
 .fam.pin .fstage{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
 .fam.pin .g{width:100%;row-gap:0}
@@ -400,7 +406,7 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 #languages .lnum{text-align:center}
 #languages .lsrc{grid-column:1/13;text-align:center}
 #languages .sh,#languages .sh h2{letter-spacing:.06em}
-#languages .ltext{letter-spacing:.01em}
+#languages .ltext{letter-spacing:.01em;text-align:center;text-wrap:balance}
 .lic .amt{text-align:center;font-size:clamp(140px,28.6vw,520px)}
 .fam .f .L{font-size:clamp(100px,28.6vw,520px)}  /* same size as the $119 in License (phones: smaller so ROUNDED fits at 700) */
 /* SCROLL TYPE: big words breathe through the weight axis (400 at the screen edges → 700 at its centre)
@@ -547,6 +553,7 @@ TRỜI TRONG XANH</textarea>
 <nav class="skips" id="gskip" aria-label="Jump from glyphs"><a class="jup" href="#tester" tabindex="-1"><span class="ar" aria-hidden="true">↑</span><span>Tester</span></a><a class="jdn" href="#families" tabindex="-1"><span>Families</span><span class="ar" aria-hidden="true">↓</span></a></nav>
 <section class="fam" id="families" aria-label="Families">
  <div class="fstage">
+ <canvas class="asc" aria-hidden="true"></canvas>
  <div class="g">
   <div class="f"><span class="mute">Family 01 · ZenDS</span><div class="L rule" style="font-family:var(--d)"><span class="scrub"><span class="lt">D</span><span class="lt">e</span><span class="lt">f</span><span class="lt">a</span><span class="lt">u</span><span class="lt">l</span><span class="lt">t</span></span></div><p class="say">Square cuts. Straight talk. Built for signs, tickets and timetables.</p></div>
   <div class="f"><span class="mute">Family 02 · ZenDS Rounded</span><div class="L rule" style="font-family:var(--r)"><span class="scrub"><span class="lt">R</span><span class="lt">o</span><span class="lt">u</span><span class="lt">n</span><span class="lt">d</span><span class="lt">e</span><span class="lt">d</span></span></div><p class="say" style="font-family:var(--r)">Soft corners on the same bones. Friendly on packaging, menus and screens.</p></div>
@@ -985,7 +992,7 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
 (()=>{const R=document.documentElement,ob=document.getElementById('ob');
  if(!ob||matchMedia('(prefers-reduced-motion: reduce)').matches){R.classList.remove('ob-on');return}
  if(!R.classList.contains('ob-on'))return;
- const NS='http://www.w3.org/2000/svg',G=[{"c":"Z","a":[293,350],"p":[[[10,690,0,10,613,0,190,613,0,10,77,0,10,0,0,283,0,0,283,77,0,103,77,0,283,613,0,283,690,0]],[[10,690,0,10,570,0,190,570,0,10,120,0,10,0,0,340,0,0,340,120,0,160,120,0,340,570,0,340,690,0]]]},{"c":"E","a":[295,348],"p":[[[25,690,0,25,0,0,277,0,0,277,77,0,112,77,0,112,321,0,277,321,0,277,399,0,112,399,0,112,613,0,277,613,0,277,690,0]],[[25,690,0,25,0,0,330,0,0,330,120,0,165,120,0,165,300,0,330,300,0,330,420,0,165,420,0,165,570,0,330,570,0,330,690,0]]]},{"c":"N","a":[380,432],"p":[[[268,690,0,268,218,0,112,690,0,25,690,0,25,0,0,112,0,0,112,472,0,268,0,0,354,0,0,354,690,0]],[[25,690,0,25,0,0,165,0,0,165,349,0,268,0,0,408,0,0,408,690,0,268,690,0,268,341,0,165,690,0]]]},{"c":"D","a":[365,418],"p":[[[112,690,1,25,690,0,25,0,0,112,0,1,340,0,2,347,186,2,347,345,1,347,504,2,340,690,2],[112,77,0,112,613,0,202,613,2,260,554,2,260,465,1,260,225,1,260,136,2,202,77,2]],[[165,690,1,25,690,0,25,0,0,165,0,1,376,0,2,400,154,2,400,345,1,400,536,2,376,690,2],[165,120,0,165,570,0,222,570,2,260,532,2,260,475,1,260,215,1,260,158,2,222,120,2]]]},{"c":"S","a":[352,405],"p":[[[176,698,1,74,698,2,15,656,2,15,465,1,15,394,2,61,332,2,124,318,1,187,304,1,223,296,2,250,271,2,250,240,1,250,144,1,250,103,2,217,70,2,176,70,1,135,70,2,102,103,2,102,144,1,102,225,0,15,225,0,15,34,2,96,-8,2,176,-8,1,278,-8,2,337,34,2,337,225,1,337,296,2,291,358,2,228,372,1,165,386,1,129,394,2,102,419,2,102,450,1,102,546,1,102,587,2,135,620,2,176,620,1,217,620,2,250,587,2,250,546,1,250,465,0,337,465,0,337,656,2,256,698,2]],[[202,698,1,84,698,2,15,656,2,15,465,1,15,384,2,72,313,2,146,298,1,210,285,1,233.07,280.31,2,250,261,2,250,240,1,250,160,1,250,134,2,229,112,2,202,112,1,176,112,2,155,134,2,155,160,1,155,225,0,15,225,0,15,34,2,109,-8,2,202,-8,1,321,-8,2,390,34,2,390,225,1,390,306,2,333,377,2,259,392,1,195,405,1,171.93,409.69,2,155,429,2,155,450,1,155,530,1,155,556,2,176,578,2,202,578,1,229,578,2,250,556,2,250,530,1,250,465,0,390,465,0,390,656,2,296,698,2]]]}],svg=document.getElementById('obsvg'),ax=document.getElementById('obax');
+ const NS='http://www.w3.org/2000/svg',G=[{"c":"Z","a":[293,350],"p":[[[10,690,0,10,613,0,190,613,0,10,77,0,10,0,0,283,0,0,283,77,0,103,77,0,283,613,0,283,690,0]],[[10,690,0,10,570,0,190,570,0,10,120,0,10,0,0,340,0,0,340,120,0,160,120,0,340,570,0,340,690,0]]]},{"c":"E","a":[295,348],"p":[[[25,690,0,25,0,0,277,0,0,277,77,0,112,77,0,112,321,0,277,321,0,277,399,0,112,399,0,112,613,0,277,613,0,277,690,0]],[[25,690,0,25,0,0,330,0,0,330,120,0,165,120,0,165,300,0,330,300,0,330,420,0,165,420,0,165,570,0,330,570,0,330,690,0]]]},{"c":"N","a":[380,432],"p":[[[268,690,0,268,218,0,112,690,0,25,690,0,25,0,0,112,0,0,112,472,0,268,0,0,354,0,0,354,690,0]],[[268,690,0,268,341,0,165,690,0,25,690,0,25,0,0,165,0,0,165,349,0,268,0,0,408,0,0,408,690,0]]]},{"c":"D","a":[365,418],"p":[[[112,690,1,25,690,0,25,0,0,112,0,1,340,0,2,347,186,2,347,345,1,347,504,2,340,690,2],[112,77,0,112,613,0,202,613,2,260,554,2,260,465,1,260,225,1,260,136,2,202,77,2]],[[165,690,1,25,690,0,25,0,0,165,0,1,376,0,2,400,154,2,400,345,1,400,536,2,376,690,2],[165,120,0,165,570,0,222,570,2,260,532,2,260,475,1,260,215,1,260,158,2,222,120,2]]]},{"c":"S","a":[352,405],"p":[[[176,698,1,74,698,2,15,656,2,15,465,1,15,394,2,61,332,2,124,318,1,187,304,1,223,296,2,250,271,2,250,240,1,250,144,1,250,103,2,217,70,2,176,70,1,135,70,2,102,103,2,102,144,1,102,225,0,15,225,0,15,34,2,96,-8,2,176,-8,1,278,-8,2,337,34,2,337,225,1,337,296,2,291,358,2,228,372,1,165,386,1,129,394,2,102,419,2,102,450,1,102,546,1,102,587,2,135,620,2,176,620,1,217,620,2,250,587,2,250,546,1,250,465,0,337,465,0,337,656,2,256,698,2]],[[202,698,1,84,698,2,15,656,2,15,465,1,15,384,2,72,313,2,146,298,1,210,285,1,233.07,280.31,2,250,261,2,250,240,1,250,160,1,250,134,2,229,112,2,202,112,1,176,112,2,155,134,2,155,160,1,155,225,0,15,225,0,15,34,2,109,-8,2,202,-8,1,321,-8,2,390,34,2,390,225,1,390,306,2,333,377,2,259,392,1,195,405,1,171.93,409.69,2,155,429,2,155,450,1,155,530,1,155,556,2,176,578,2,202,578,1,229,578,2,250,556,2,250,530,1,250,465,0,390,465,0,390,656,2,296,698,2]]]}],svg=document.getElementById('obsvg'),ax=document.getElementById('obax');
  const L=[...document.querySelectorAll('#word span span')],H=L.slice(0,G.length),rest=L.slice(G.length);
  const cl=x=>x<0?0:x>1?1:x,ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,lerp=(a,b,t)=>a+(b-a)*t;
  /* baseline probes in the hero letters: their left edge is the pen origin, their top the baseline */
@@ -1087,5 +1094,50 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
   const red=matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:t.getBoundingClientRect().top+scrollY,behavior:red?'auto':'smooth'})}))})();
 </script>
 <script>addEventListener('hashchange',()=>{if(location.hash)setTimeout(()=>history.replaceState(null,'',location.pathname+location.search),50)})</script>
+<script>
+/* families background: an ASCII field typeset in ZenDS. The ramp is measured from the font itself — characters × weight
+   400–700, sorted by ink — so denser cells are literally heavier glyphs. Default family in ZenDS, Rounded in ZenDS Rounded
+   (a diagonal wipe swaps them as the section scrolls); the pointer thickens the field around it. Runs only while visible. */
+(()=>{const sec=document.getElementById('families'),cv=sec&&sec.querySelector('.asc');if(!cv||!cv.getContext)return;
+ const ctx=cv.getContext('2d'),R=document.documentElement,cs=getComputedStyle(R),
+  FAM=[cs.getPropertyValue('--d').split(',')[0].trim(),cs.getPropertyValue('--r').split(',')[0].trim()],
+  red=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover:none)').matches,
+  CH='.,:;-~=+*/!|?<>^%#&@0258ZENDSMWAzendsmw',WT=[400,550,700],LV=14;
+ let W=0,H=0,dpr=1,cell=14,cols=0,rows=0,atl=[],mx=-1e4,my=-1e4,pm=0,on=false,raf=0,t0=performance.now(),ink='#9c4234';
+ function measure(f){/* ink coverage of every (char, weight) in family f → LV evenly spaced levels, lightest first */
+  const S=48,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d',{willReadFrequently:true}),out=[];
+  for(const w of WT)for(const ch of CH){x.clearRect(0,0,S,S);x.font=`${w} ${S*.8}px ${f}`;x.textAlign='center';x.textBaseline='middle';x.fillText(ch,S/2,S/2);
+   const d=x.getImageData(0,0,S,S).data;let a=0;for(let i=3;i<d.length;i+=4)a+=d[i];out.push({ch,w,a})}
+  out.sort((p,q)=>p.a-q.a);const lv=[];for(let i=0;i<LV;i++)lv.push(out[Math.round(i*(out.length-1)/(LV-1))]);return lv}
+ function atlas(f,lv){/* one strip per family: LV cells, ink colour baked in */
+  const s=Math.ceil(cell*dpr),c=document.createElement('canvas');c.width=s*LV;c.height=s;const x=c.getContext('2d');
+  x.fillStyle=ink;x.textAlign='center';x.textBaseline='middle';
+  lv.forEach((g,i)=>{x.font=`${g.w} ${s*.92}px ${f}`;x.fillText(g.ch,i*s+s/2,s*.54)});return c}
+ let LVS=null;
+ function setup(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);
+  cell=W<600?13:W<1100?14:16;cols=Math.ceil(W/cell)+1;rows=Math.ceil(H/cell)+1;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  ink=getComputedStyle(sec).color;if(!LVS)LVS=FAM.map(measure);atl=FAM.map((f,i)=>atlas(f,LVS[i]));draw(performance.now())}
+ function famMix(){/* 0 = Default, 1 = Rounded, following the pinned scroll (or which panel is on screen when not pinned) */
+  const r=sec.getBoundingClientRect(),span=r.height-innerHeight;if(span<=1){const f=sec.querySelectorAll('.f');if(f[1]){const b=f[1].getBoundingClientRect();return b.top<innerHeight*.5?1:0}return 0}
+  const p=Math.min(1,Math.max(0,-r.top/span));const q=Math.min(1,Math.max(0,(p-.3)/.4));return q*q*(3-2*q)}
+ function draw(now){const t=red?0:(now-t0)/1000,s=Math.ceil(cell*dpr),m=famMix(),z=cell*dpr;
+  ctx.clearRect(0,0,cv.width,cv.height);ctx.globalAlpha=.16;
+  const r2=Math.pow(Math.min(W,H)*.22,2);
+  for(let j=0;j<rows;j++){const y=j*cell;for(let i=0;i<cols;i++){const x=i*cell;
+   let v=.5+.28*Math.sin(x*.011+t*.35+Math.sin(y*.013-t*.22)*1.6)+.22*Math.cos(y*.017-t*.28+Math.cos(x*.007+t*.17)*1.3);   /* slow interfering swells */
+   const dx=x-mx,dy=y-my,d2=dx*dx+dy*dy;if(d2<r2*4)v+=.75*Math.exp(-d2/r2);
+   v=(v-.42)/.75;if(v<=0)continue;const k=Math.min(LV-1,Math.floor(v*LV));
+   const f=((i/cols)*.6+(j/rows)*.4+.06*Math.sin(i*.9+j*.7))<m*1.12-.06?1:0;                             /* diagonal wipe Default → Rounded */
+   ctx.drawImage(atl[f],k*s,0,s,s,Math.round(x*dpr-z/2),Math.round(y*dpr-z/2),s,s)}}
+  ctx.globalAlpha=1}
+ function loop(now){raf=0;if(!on)return;draw(now);if(!red)raf=requestAnimationFrame(loop)}
+ const kick=()=>{if(on&&!raf)raf=requestAnimationFrame(loop)};
+ new IntersectionObserver(es=>{on=es[0].isIntersecting&&!document.hidden;kick()}).observe(sec);
+ document.addEventListener('visibilitychange',()=>{on=!document.hidden&&sec.getBoundingClientRect().bottom>0&&sec.getBoundingClientRect().top<innerHeight;kick()});
+ if(!touch)addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;if(red)kick()},{passive:true});
+ if(red)addEventListener('scroll',kick,{passive:true});
+ let rs=0;new ResizeObserver(()=>{clearTimeout(rs);rs=setTimeout(setup,120)}).observe(cv);
+ Promise.all(FAM.flatMap(f=>WT.map(w=>document.fonts.load(`${w} 40px ${f}`)))).then(()=>document.fonts.ready).then(setup)})();
+</script>
 </body>
 </html>
