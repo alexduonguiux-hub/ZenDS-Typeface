@@ -33,7 +33,7 @@
 @property --paper{syntax:'<color>';inherits:true;initial-value:#fffef9}
 html.inv{--ink:#fffef9;--paper:#9c4234;--shade:color-mix(in srgb,var(--ink) 86%,#000)}
 .swp{position:fixed;inset:0;z-index:65;pointer-events:none;display:none;background:radial-gradient(circle at var(--x) var(--y),var(--c) calc(var(--r) - var(--f)),transparent var(--r))}
-html.dot .swp{display:block}html.dot .car{position:relative;z-index:66;background:radial-gradient(circle at var(--dx) var(--dy),var(--np) calc(var(--r) - var(--f)),transparent var(--r))}   /* the carousel sits above the dot, so it paints the dot itself (new paper) behind its posters; Safari doesn't show the blend under a 3D layer */   /* posters are photos: keep them above the dot so it doesn't recolour them */
+html.dot .swp{display:block}html.dot .car{position:relative;z-index:66;background:radial-gradient(circle at var(--dx) var(--dy),var(--np) calc(var(--r) - var(--f)),var(--op) var(--r))}html.dot .car::before,html.dot .car::after{background:none}   /* the carousel sits above the dot, so it paints the dot itself behind its posters, opaque (new paper → old paper), so it is the same whether or not the browser blends under it (Safari doesn't under a 3D layer) */   /* posters are photos: keep them above the dot so it doesn't recolour them */
 .swp.a{--c:#fff;mix-blend-mode:difference}.swp.b{--c:rgb(156 65 46);mix-blend-mode:plus-lighter}   /* two separate layers: a wrapper would isolate the blend */
 html.tr.nt{transition:none}   /* the ASCII wipe does the change; the colour fade is only the fallback */
 html.tr{transition:--ink .9s cubic-bezier(.45,0,.2,1),--paper .9s cubic-bezier(.45,0,.2,1)}
@@ -1239,7 +1239,7 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
  const T=1100,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let busy=false,want=false;
  function run(){if(want===R.classList.contains('inv')){busy=false;window.ZBUSY=false;dispatchEvent(new Event('zswap-done'));return}
   busy=true;window.ZBUSY=true;const W=innerWidth,H=innerHeight,F=Math.max(40,Math.min(W,H)*.12),far=Math.hypot(W,H)/2+F,t0=performance.now(),to=want;
-  set('--x',W/2+'px');set('--y',H/2+'px');set('--r','0px');R.classList.add('dot');if(car)car.style.setProperty('--np',to?'#9c4234':'#fffef9');
+  set('--x',W/2+'px');set('--y',H/2+'px');set('--r','0px');R.classList.add('dot');if(car){car.style.setProperty('--np',to?'#9c4234':'#fffef9');car.style.setProperty('--op',to?'#fffef9':'#9c4234')}
   const f=now=>{const p=Math.min(1,(now-t0)/T),r=6+ease(p)*(far-6);set('--r',r.toFixed(1)+'px');set('--f',Math.min(F,r*.3).toFixed(1)+'px');   /* the edge softens as the dot grows */
    if(car){const b=car.getBoundingClientRect();if(b.bottom>0&&b.top<H){car.style.setProperty('--dx',(W/2-b.left).toFixed(1)+'px');car.style.setProperty('--dy',(H/2-b.top).toFixed(1)+'px')}}
    if(p<1)return requestAnimationFrame(f);
