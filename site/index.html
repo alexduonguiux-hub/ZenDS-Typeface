@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZenDS Typeface</title>
+<script>/* a reload starts over at the top (no restored scroll, no #section left by the menu or jump button); shared #links still deep-link */
+(()=>{if('scrollRestoration' in history)history.scrollRestoration='manual';
+ const n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload'&&location.hash)history.replaceState(null,'',location.pathname+location.search);
+ if(location.hash)return;const top=()=>scrollTo(0,0);top();document.addEventListener('DOMContentLoaded',top);
+ addEventListener('load',()=>{top();requestAnimationFrame(top);setTimeout(top,120)});
+ addEventListener('pageshow',e=>{if(!e.persisted)top()});document.fonts&&document.fonts.ready.then(()=>{if(scrollY<innerHeight*.5)top()})})();</script>
 <script>/* intro: decide before first paint (skipped for deep links and reduced motion) */
 (()=>{if(location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.classList.add('ob-on')})();</script>
 <meta name="description" content="ZenDS and ZenDS Rounded — a condensed display typeface family by Đìzai Studio. Variable weight 400–700 and italic, full Vietnamese, Latin and Cyrillic. One license for every use.">
@@ -1076,7 +1082,8 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
  let r=0,ly=scrollY;const upd=()=>{r=0;const y=scrollY;if(Math.abs(y-ly)>4){n.classList.toggle('back',y<ly);ly=y}const q=g.getBoundingClientRect(),on=q.top<innerHeight*.5&&q.bottom>innerHeight*.75;n.classList.toggle('on',on);as.forEach(a=>a.tabIndex=on?0:-1)};
  addEventListener('scroll',()=>{if(!r)r=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();
  as.forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1),t=document.getElementById(id);if(!t)return;e.preventDefault();
-  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:t.getBoundingClientRect().top+scrollY,behavior:red?'auto':'smooth'});history.replaceState(null,'','#'+id)}))})();
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:t.getBoundingClientRect().top+scrollY,behavior:red?'auto':'smooth'})}))})();
 </script>
+<script>addEventListener('hashchange',()=>{if(location.hash)setTimeout(()=>history.replaceState(null,'',location.pathname+location.search),50)})</script>
 </body>
 </html>
