@@ -214,7 +214,7 @@ input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent;box
 .gfig{--fs:clamp(180px,22vw,330px);position:relative;margin:0;height:calc(var(--fs)*1.3);display:flex;justify-content:center;overflow:hidden}
 .ml{position:absolute;left:0;right:0;top:calc(var(--fs)*(var(--y) + .02));border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
 .ml span{position:absolute;left:0;bottom:3px;font:400 var(--S)/1 var(--d);text-transform:uppercase;letter-spacing:.05em}
-#gch{position:relative;display:inline-block;font-size:var(--fs);line-height:1.12;margin-top:calc(var(--fs)*.12);font-family:var(--gf);font-variation-settings:'wght' var(--gw);color:var(--ink);border-inline:1px dashed color-mix(in srgb,var(--ink) 45%,transparent);height:calc(var(--fs)*1.12)}
+#gch{position:relative;display:inline-block;font-size:var(--fs);line-height:1.12;margin-top:calc(var(--fs)*.12);font-family:var(--gf);font-variation-settings:'wght' var(--gw);color:var(--ink);height:calc(var(--fs)*1.12)}
 #gch .bl{display:inline-block;width:0;height:0;vertical-align:baseline}
 .ginfo{display:flex;justify-content:space-between;padding-top:10px;text-transform:uppercase;letter-spacing:.05em}
 /* outline on hover: the font's real drawing points (OTF, after R58) over the glyph */
@@ -429,7 +429,7 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 .amt .rl .rc{position:absolute;left:50%;top:0;margin:0;display:flex;flex-direction:column;align-items:center;translate:-50% calc(var(--y,0) * -1em)}
 .amt .rl .rc>span{display:block;margin:0;line-height:1}
 .amt .rl .rc.go{transition:translate var(--t,1.2s) cubic-bezier(.12,.62,.24,1.035)}
-.fam .f .L{font-size:clamp(100px,28.6vw,520px)}  /* same size as the $129 in License (phones: smaller so ROUNDED fits at 700) */
+.fam .f .L{font-size:clamp(100px,28.6vw,520px)}  /* same size as the $229 in License (phones: smaller so ROUNDED fits at 700) */
 /* SCROLL TYPE: big words breathe through the weight axis (400 at the screen edges → 700 at its centre)
    and lean on the slant axis with scroll speed, then settle upright. */
 .scrub{font-weight:400;font-variation-settings:'wght' var(--w,600),'slnt' var(--sk,0)}
@@ -514,7 +514,7 @@ html.cc #cur.tx{opacity:0}
  <a class="logo" href="#top" aria-label="ZenDS Type">ZenDS<span class="zen" aria-hidden="true">&#xE001;</span><small>Type</small></a>
  <nav id="snav" aria-label="Sections"><a href="#playground">Playground</a><a href="#tester">Tester</a><a href="#glyphs">Glyphs</a><a href="#families">Families</a><a href="#languages">Languages</a><a href="#license">License</a><a href="#faq">FAQ</a></nav>
  <button class="mbtn" type="button" aria-expanded="false" aria-controls="snav"><span>Menu</span><span>Close</span></button>
- <a class="buy" href="#license"><span>Buy · <i class="pr">$129</i></span></a>
+ <a class="buy" href="#license"><span>Buy · <i class="pr">$229</i></span></a>
  <span class="cur" aria-hidden="true"><b id="cur-n"></b><span id="cur-t"></span></span>
 </header>
 <main>
@@ -598,12 +598,12 @@ TRỜI TRONG XANH</textarea>
 <section class="lic" id="license" aria-labelledby="lc-h">
  <div class="sh"><h2 id="lc-h">License</h2></div>
  <div class="g">
-  <div class="amt rule"><span class="scrub">$129</span></div>
+  <div class="amt rule"><span class="scrub">$229</span></div>
   <div class="lmeta"><span>USD, one - time</span><span>Both families · 16 styles</span><span>OTF, TTF, WOFF2, variable</span></div>
   <ul>
    <li>Print, packaging, logos</li><li>Web, apps, video</li><li>Unlimited users</li><li>Free updates forever</li>
   </ul>
-  <div class="acts"><a class="btn solid" id="buylic" href="mailto:hello@dizai.studio?subject=ZenDS%20license"><span>Buy license</span><span class="v">$129</span></a><a class="btn" id="trial" href="ZenDS-v1.000-Trial.zip"><span>Free trial · Regular</span><span class="v">297 KB</span></a></div>
+  <div class="acts"><a class="btn solid" id="buylic" href="mailto:hello@dizai.studio?subject=ZenDS%20license"><span>Buy license</span><span class="v">$229</span></a><a class="btn" id="trial" href="ZenDS-v1.000-Trial.zip"><span>Free trial · Regular</span><span class="v">297 KB</span></a></div>
   <p class="note">Trial: personal, non-commercial use.</p>
  </div>
 </section>
@@ -1047,7 +1047,8 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
    e.pts.forEach(pt=>{const v=C[pt.ci][pt.i/3],x=X(v[0]),y=Y(v[1]),m=pt.m;
     if(pt.t===0){m.setAttribute('x',x-q/2);m.setAttribute('y',y-q/2);m.setAttribute('width',q);m.setAttribute('height',q)}else{m.setAttribute('cx',x);m.setAttribute('cy',y);m.setAttribute('r',pt.t===2?r*.8:r)}})})}
  let fonts=false,hurry=false,done=false,t=0,last=performance.now(),flyT=null;
- function out(){if(done)return;done=true;R.classList.remove('ob-on');dispatchEvent(new Event('ob-out'));rest.forEach(l=>l.style.removeProperty('--a'));['--q','--hm','--t','--c'].forEach(v=>R.style.removeProperty(v));P.forEach(p=>p.remove())}
+ function out(){if(done)return;done=true;try{removeEventListener('wheel',go);removeEventListener('touchmove',go)}catch(e){}   /* a non-passive wheel listener left on the window makes every later scroll wait for the main thread */
+ R.classList.remove('ob-on');dispatchEvent(new Event('ob-out'));rest.forEach(l=>l.style.removeProperty('--a'));['--q','--hm','--t','--c'].forEach(v=>R.style.removeProperty(v));P.forEach(p=>p.remove())}
  function frame(now){if(done)return;t+=Math.min(.05,(now-last)/1000)*(hurry?4:1);last=now;
   const ws=G.map((g,k)=>ez(cl((t-1-k*.12)/1.1))),fill=ez(cl((t-2.6)/.5)),dots=1-cl((t-2.6)/.4);
   const wr=Math.round(400+300*ws[2]);ax.textContent=t<2.7?`wght ${wr} · ${npt} points`:'wght 400 → 700 · one variable file';
