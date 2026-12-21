@@ -408,11 +408,11 @@ html.dot #playground.pin>.g{z-index:66}   /* sticky makes its own stacking layer
 /* families: one viewport each, pinned; scrolling slides one name out through the rules and the next one in */
 /* families: ASCII field set in ZenDS behind the big words */
 .fam .fstage{position:relative}
-.asc{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.asc{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block;opacity:var(--al,.3)}
 .asc.fly{position:fixed;z-index:-1}   /* the ZEN logo that travels from Families to the end of License: above the page colour, under all content */
 .fam .fstage>.g,.fam .fstage>.fidx{position:relative;z-index:1}
 .fam.pin .fstage>.fidx{position:absolute}
-#ob .asc{z-index:0;opacity:calc(1 - var(--c,0))}#ob svg,#obax{z-index:1}
+#ob .asc{z-index:0;opacity:calc((1 - var(--c,0))*var(--al,.42))}#ob svg,#obax{z-index:1}
 .fam.pin{height:calc(var(--n,2)*100svh + 20svh);position:relative;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0}
 .fam.pin .fstage{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
 .fam.pin .g{width:100%;row-gap:0}
@@ -1208,7 +1208,8 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
      let lx=-1.5-u0,ly=-1.7-v0,lz=-2.4-hit;const ll=Math.hypot(lx,ly,lz);lx/=ll;ly/=ll;lz/=ll;   /* a point light up-left of the viewer: faces shade across, not flat */
      const lam=Math.max(0,vx*lx+ry*ly+vz*lz),v=.34+.7*lam,k=Math.min(LV-1,Math.floor(v*LV));
      ctx.drawImage(atl[f],k*s,0,s,s,Math.round(i*cell*dpr-z/2),Math.round(j*cell*dpr-z/2),s,s)}}
-   ctx.globalCompositeOperation='source-in';ctx.globalAlpha=(o.alpha||.5)*(o.vis?o.vis():1);ctx.fillStyle=getComputedStyle(host).color;ctx.fillRect(0,0,cv.width,cv.height);
+   ctx.globalCompositeOperation='source-in';const al=(o.alpha||.5)*(o.vis?o.vis():1);   /* tint at full strength, fade with CSS opacity: Safari ignores globalAlpha under source-in */
+   ctx.globalAlpha=1;ctx.fillStyle=getComputedStyle(host).color;ctx.fillRect(0,0,cv.width,cv.height);cv.style.setProperty('--al',al.toFixed(3));
    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1}
   function loop(now){raf=0;if(!on)return;draw(now);if(!red)raf=requestAnimationFrame(loop)}
   const kick=()=>{if(on&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
@@ -1278,7 +1279,7 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
  if(cc){cc.className='ccv';cc.setAttribute('aria-hidden','true');car.prepend(cc)}
  function carPaint(np,op){if(!cc)return;const b=car.getBoundingClientRect();if(b.bottom<=0||b.top>=innerHeight)return;
   const w=Math.round(b.width*dpr),h=Math.round(b.height*dpr);if(cc.width!==w||cc.height!==h){cc.width=w;cc.height=h;tmp.width=w;tmp.height=h}
-  tx.globalCompositeOperation='source-over';tx.clearRect(0,0,w,h);tx.drawImage(L[0],Math.round(b.left*dpr),Math.round(b.top*dpr),w,h,0,0,w,h);tx.globalCompositeOperation='source-in';tx.fillStyle=np;tx.fillRect(0,0,w,h);
+  tx.globalCompositeOperation='source-over';tx.clearRect(0,0,w,h);{const sx=Math.round(b.left*dpr),sy=Math.round(b.top*dpr),x0=Math.max(0,sx),y0=Math.max(0,sy),x1=Math.min(L[0].width,sx+w),y1=Math.min(L[0].height,sy+h);if(x1>x0&&y1>y0)tx.drawImage(L[0],x0,y0,x1-x0,y1-y0,x0-sx,y0-sy,x1-x0,y1-y0)}   /* Safari draws nothing if the source rect leaves the canvas: copy only the on-screen part */tx.globalCompositeOperation='source-in';tx.fillStyle=np;tx.fillRect(0,0,w,h);
   cx2.fillStyle=op;cx2.fillRect(0,0,w,h);cx2.drawImage(tmp,0,0)}
  /* the dot's rim is ASCII instead of a blur: across the rim band each grid cell holds a character, heavy ones on the inner side
     thinning to dots on the outer side. Both blend layers draw the very same shapes, so inside every character the swap is exact. */
@@ -1302,7 +1303,7 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
     if(v>=1){if(run<0)run=i;continue}
     if(run>=0){ca.fillRect(D(run),Y0,D(i)-D(run),Yh);run=-1}
     if(v>0){const k=Math.min(n-1,Math.max(0,Math.floor((1-v)*n+(hash(i*7+tk,j*13)-.5)*2.2)));ca.drawImage(GL[k],D(i),Y0,D(i+1)-D(i),Yh)}}}
-  cb.setTransform(1,0,0,1,0,0);cb.globalCompositeOperation='copy';cb.drawImage(L[0],0,0);cb.globalCompositeOperation='source-in';cb.fillStyle='rgb(156 65 46)';cb.fillRect(0,0,w,h);cb.globalCompositeOperation='source-over'}
+  cb.setTransform(1,0,0,1,0,0);cb.globalCompositeOperation='copy';cb.drawImage(L[0],0,0);cb.globalCompositeOperation='source-in';cb.fillStyle='#9c412e';cb.fillRect(0,0,w,h);cb.globalCompositeOperation='source-over'}
  const T=1100,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let busy=false,want=false;
  function run(){if(want===R.classList.contains('inv')){busy=false;window.ZBUSY=false;dispatchEvent(new Event('zswap-done'));return}
   busy=true;window.ZBUSY=true;const W=innerWidth,H=innerHeight,F=Math.max(48,Math.min(W,H)*.16),far=Math.hypot(W,H)/2+F*2.3+40,t0=performance.now(),to=want;
