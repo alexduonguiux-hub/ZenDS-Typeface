@@ -430,13 +430,14 @@ html.dot #playground.pin>.g{z-index:66}   /* sticky makes its own stacking layer
 #languages .lsrc{grid-column:1/13;text-align:center}
 #languages .ltext{letter-spacing:.01em;text-align:center;text-wrap:balance}
 .lic .amt{text-align:center;font-size:clamp(140px,28.6vw,520px)}
-/* SLOT PRICE: each digit of the price is a reel that spins and stops left to right; the window is the band between the rules */
-.amt .rl{display:inline-block;position:relative;vertical-align:top;overflow:hidden;height:.72em;margin:.14em -.4em;padding:0 .4em}   /* window by overflow, not clip-path: Safari does not clip the moving reel with clip-path */
-.amt .rl .rz{display:inline;position:relative;top:-.14em;margin:0;visibility:hidden}
-.amt .rl.rs{overflow:visible;height:auto;margin:0;padding:0}
-.amt .rl .rc{position:absolute;left:50%;top:-.14em;margin:0;display:flex;flex-direction:column;align-items:center;translate:-50% calc(var(--y,0) * -1em)}
-.amt .rl .rc>span{display:block;margin:0;line-height:1}
-.amt .rl .rc.go{transition:translate var(--t,1.2s) cubic-bezier(.12,.62,.24,1.035)}
+/* SLOT DIGITS (price, 340+ languages): each digit is a reel that spins and stops left to right; the window is the band between the rules */
+:is(.amt,.lnum) .rl{display:inline-block;line-height:1;position:relative;vertical-align:top;overflow:hidden;height:.72em;margin:.14em -.4em;padding:0 .4em}   /* window by overflow, not clip-path: Safari does not clip the moving reel with clip-path */
+.rl .rz{display:inline;position:relative;top:-.14em;margin:0;visibility:hidden}
+.rl.rs{overflow:visible;height:auto;margin:0;padding:0}
+.rl .rc{position:absolute;left:50%;top:-.14em;margin:0;display:flex;flex-direction:column;align-items:center;translate:-50% calc(var(--y,0) * -1em)}
+.rl .rc>span{display:block;margin:0;line-height:1}
+.rl .rc.go{transition:translate var(--t,1.2s) cubic-bezier(.12,.62,.24,1.035)}
+.lnum .rl{margin-top:.07em;margin-bottom:.07em}.lnum .rl.rs{line-height:inherit;margin:0}   /* 340+ rolls like the price: its .86 line keeps the price's window, .07em in from each side */
 .fam .f .L{font-size:clamp(100px,28.6vw,520px)}  /* same size as the $229 in License (phones: smaller so ROUNDED fits at 700) */
 /* SCROLL TYPE: big words breathe through the weight axis (400 at the screen edges → 700 at its centre)
    and lean on the slant axis with scroll speed, then settle upright. */
@@ -598,9 +599,9 @@ TRỜI TRONG XANH</textarea>
 <section id="languages" aria-labelledby="lg-h">
  <div class="sh c"><span class="ds">Latin, Vietnamese, Cyrillic</span><h2 id="lg-h">Languages</h2></div>
  <div class="g">
-  <div class="lnum scrub">01—09</div>
+  <div class="lnum scrub">340+</div>
   <p class="ltext"><span lang="vi"><b>Tiếng Việt</b><sup>VI</sup>Tất cả mọi người sinh ra đều được tự do và bình đẳng về nhân phẩm và quyền. </span><span lang="en"><b>English</b><sup>EN</sup>All human beings are born free and equal in dignity and rights. </span><span lang="fr"><b>Français</b><sup>FR</sup>Tous les êtres humains naissent libres et égaux en dignité et en droits. </span><span lang="de"><b>Deutsch</b><sup>DE</sup>Alle Menschen sind frei und gleich an Würde und Rechten geboren. </span><span lang="es"><b>Español</b><sup>ES</sup>Todos los seres humanos nacen libres e iguales en dignidad y derechos. </span><span lang="pl"><b>Polski</b><sup>PL</sup>Wszyscy ludzie rodzą się wolni i równi pod względem swej godności i swych praw. </span><span lang="tr"><b>Türkçe</b><sup>TR</sup>Bütün insanlar hür, haysiyet ve haklar bakımından eşit doğarlar. </span><span lang="ru"><b>Русский</b><sup>RU</sup>Все люди рождаются свободными и равными в своем достоинстве и правах. </span><span lang="bg"><b>Български</b><sup>BG</sup>Всички хора се раждат свободни и равни по достойнство и права. </span></p>
-  <p class="lsrc">Article 1, Universal Declaration of Human Rights</p>
+  <p class="lsrc">Sample: Article 1 of the Universal Declaration of Human Rights, in 9 of them</p>
  </div>
 </section>
 
@@ -1253,8 +1254,8 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
  requestAnimationFrame(()=>{upd();requestAnimationFrame(()=>R.classList.add('tr'))})})();
 </script>
 <script>
-/* license price as a slot machine: the reels roll each time the price comes into view, stopping left to right. */
-(()=>{const amt=document.querySelector('.lic .amt>span');if(!amt||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+/* license price and the 340+ language count as slot machines: the reels roll each time the price comes into view, stopping left to right. */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(const amt of document.querySelectorAll('.lic .amt>span,#languages .lnum')){
  const txt=amt.textContent.trim();amt.setAttribute('aria-label',txt);amt.textContent='';const reels=[];
  for(const ch of txt){if(!/\d/.test(ch)){const s=document.createElement('span');s.className='rl';s.setAttribute('aria-hidden','true');s.className='rl rs';s.textContent=ch;amt.append(s);continue}
   const s=document.createElement('span');s.className='rl';s.setAttribute('aria-hidden','true');s.innerHTML=`<span class="rz">${ch}</span><span class="rc"><span>${ch}</span></span>`;amt.append(s);
@@ -1265,7 +1266,7 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
    r.c.classList.remove('go');r.c.style.setProperty('--y',0);r.c.innerHTML=col.map(d=>`<span>${d}</span>`).join('');r.c.offsetHeight;
    r.c.style.setProperty('--t',dur+'s');r.c.classList.add('go');r.c.style.setProperty('--y',n+1);end=Math.max(end,dur)});
   setTimeout(()=>{reels.forEach(r=>{r.c.classList.remove('go');r.c.style.setProperty('--y',0);r.c.innerHTML=`<span>${r.d}</span>`});busy=false},end*1000+150)}
- let armed=true;new IntersectionObserver(([e])=>{if(e.intersectionRatio>=.6&&armed){armed=false;window.ZDEFER?ZDEFER(amt,spin):spin()}else if(!e.isIntersecting)armed=true},{threshold:[0,.6]}).observe(amt)})();
+ let armed=true;new IntersectionObserver(([e])=>{if(e.intersectionRatio>=.6&&armed){armed=false;window.ZDEFER?ZDEFER(amt,spin):spin()}else if(!e.isIntersecting)armed=true},{threshold:[0,.6]}).observe(amt)}})();
 </script>
 <script>
 /* Ink-dot switch for the page inverse: a dot opens in the middle of the screen and spreads until it fills it.
