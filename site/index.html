@@ -1315,8 +1315,9 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
   const f=now=>{const p=Math.min(1,(now-t0)/T),r=6+ease(p)*(far-6),fb=Math.min(F,r*.5+8);draw(W/2,H/2,r,fb,now-t0);
    carPaint(np,op);
    if(p<1)return requestAnimationFrame(f);
-   R.classList.add('sw');R.classList.toggle('inv',to);R.classList.remove('dot');requestAnimationFrame(()=>requestAnimationFrame(()=>R.classList.remove('sw')));busy=false;   /* buttons and switches have their own colour transitions: without .sw they would fade from the old palette after the dot has already shown the new one */
-   if(want!==R.classList.contains('inv'))run();else{window.ZBUSY=false;dispatchEvent(new Event('zswap-done'))}};
+   R.classList.add('sw');R.classList.toggle('inv',to);R.classList.remove('dot');   /* buttons and switches have their own colour transitions: without .sw they would fade from the old palette after the dot has already shown the new one */
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{R.classList.remove('sw');getComputedStyle(R).color;   /* transitions back on (and applied) before any entrance starts */busy=false;
+    if(want!==R.classList.contains('inv'))run();else{window.ZBUSY=false;dispatchEvent(new Event('zswap-done'))}}))};
   requestAnimationFrame(f)}
  R.classList.add('nt');window.ZSWAP=on=>{want=on;if(!busy)run();return true}})();
 </script>
