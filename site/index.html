@@ -11,7 +11,8 @@
  addEventListener('load',()=>{top();requestAnimationFrame(top);setTimeout(top,120)});
  addEventListener('pageshow',e=>{if(!e.persisted)top()});document.fonts&&document.fonts.ready.then(()=>{if(scrollY<innerHeight*.5)top()})})();</script>
 <script>/* intro: decide before first paint (skipped for deep links and reduced motion) */
-(()=>{if(location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.classList.add('ob-on')})();</script>
+(()=>{if(location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.classList.add('ob-on')})();
+(()=>{const R=document.documentElement;if(!R.classList.contains('ob-on')&&(!location.hash||/^#(top|playground|languages|license)$/.test(location.hash)))R.classList.add('inv')})();   /* the intro itself stays on paper */</script>
 <meta name="description" content="ZenDS and ZenDS Rounded — a condensed display typeface family by Đìzai Studio. Variable weight 400–700 and italic, full Vietnamese, Latin and Cyrillic. One license for every use.">
 <style>
 @font-face{font-family:"ZenDS";src:url("fonts/ZenDS-VF-1000.woff2") format("woff2");font-weight:400 700;font-display:block}
@@ -25,11 +26,23 @@
    XL fit     the line fills the 12 columns (hero, footer)
    KEYLINES: everything starts on one of four edges — K1 col 1 · K2 col 4 · K3 col 7 · K4 col 10.
    Press G to show the grid.                                                     */
-:root{color-scheme:light;--ink:#9c4234;--paper:#fffef9;--mute:var(--ink);--hair:rgba(156,66,52,.28);--tint:rgba(156,66,52,.12);
+/* PAGE INVERSE: hero + playground and license turn the whole page ink-on-paper → paper-on-ink. The two colours are
+   registered so the browser can interpolate them; every colour on the page derives from them, so the page fades as one. */
+@property --ink{syntax:'<color>';inherits:true;initial-value:#9c4234}
+@property --paper{syntax:'<color>';inherits:true;initial-value:#fffef9}
+html.inv{--ink:#fffef9;--paper:#9c4234;--shade:color-mix(in srgb,var(--ink) 86%,#000)}
+.swp{position:fixed;inset:0;z-index:65;pointer-events:none;display:none;background:radial-gradient(circle at var(--x) var(--y),var(--c) calc(var(--r) - var(--f)),transparent var(--r))}
+html.dot .swp{display:block}html.dot .car{position:relative;z-index:66}   /* posters are photos: keep them above the dot so it doesn't recolour them */
+.swp.a{--c:#fff;mix-blend-mode:difference}.swp.b{--c:rgb(156 65 46);mix-blend-mode:plus-lighter}   /* two separate layers: a wrapper would isolate the blend */
+html.tr.nt{transition:none}   /* the ASCII wipe does the change; the colour fade is only the fallback */
+html.tr{transition:--ink .9s cubic-bezier(.45,0,.2,1),--paper .9s cubic-bezier(.45,0,.2,1)}
+html.inv.cc #cur{background:var(--ink);mix-blend-mode:normal}
+html.inv.cc #cur span{color:var(--paper)}
+:root{color-scheme:light;--ink:#9c4234;--paper:#fffef9;--mute:var(--ink);--hair:color-mix(in srgb,var(--ink) 28%,transparent);--tint:color-mix(in srgb,var(--ink) 12%,transparent);
  --d:"ZenDS",Impact,"Arial Narrow",sans-serif;--r:"ZenDS Rounded","ZenDS",Impact,sans-serif;
  --m:clamp(16px,2.5vw,40px);--gut:clamp(12px,1.4vw,24px);--u:8px;
  --S:clamp(15px,1.2vw,18px);--M:clamp(28px,3.4vw,52px);--L:clamp(64px,10vw,170px);--P:clamp(20px,1.9vw,28px);
- --side-bg:#fffef9;--paper2:#fffef9;--brick:var(--ink);--coral:var(--ink);--cream:var(--paper);--tone:rgba(156,66,52,.055)}
+ --side-bg:var(--paper);--paper2:var(--paper);--shade:color-mix(in srgb,var(--ink) 59%,#000);--brick:var(--ink);--coral:var(--ink);--cream:var(--paper);--tone:color-mix(in srgb,var(--ink) 5.5%,transparent)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:56px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;font-kerning:normal;font-synthesis:none;font-optical-sizing:auto;-webkit-text-size-adjust:100%;text-size-adjust:100%}/* crisp type: grayscale AA (no colour fringes), exact unhinted outlines at fractional sizes, real kerning, never faux bold/italic */
 svg path{shape-rendering:geometricPrecision}
@@ -102,16 +115,16 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 .box>b.knob{position:absolute;top:3px;bottom:3px;left:0;width:0;padding:0;margin:0;min-height:0;flex:none;background:var(--side-bg);z-index:0;pointer-events:none;transition:transform .38s cubic-bezier(.3,1.25,.4,1),width .38s cubic-bezier(.3,1.25,.4,1)}
 .box.k [aria-pressed=true]{background:none}
 .box.k button:active i{transform:scale(.94)}
-.box button:not([aria-pressed=true]):hover{background:rgba(156,66,52,.1)}
+.box button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
 .btn{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 16px;border:1.5px solid var(--ink);font-weight:600;font-size:var(--S);text-decoration:none;transition:background .2s,transform .12s}
 .btn>span,.top .buy>span{text-box:trim-both cap alphabetic;line-height:1}
 .btn.solid{background:var(--ink);color:var(--paper)}
 /* hover: ink fills in from the left; outline buttons end up as the primary (solid) button */
 .btn,.top .buy{--fill:var(--ink);background-image:linear-gradient(var(--fill),var(--fill));background-repeat:no-repeat;background-position:0 0;background-size:0% 100%;transition:background-size .45s cubic-bezier(.65,0,.35,1),color .3s .08s,border-color .3s,transform .12s}
-.btn.solid,.top .buy.solid{--fill:#5c2a20;background-image:linear-gradient(var(--fill),var(--fill));background-repeat:no-repeat;background-position:0 0;background-size:0% 100%}
+.btn.solid,.top .buy.solid{--fill:var(--shade);background-image:linear-gradient(var(--fill),var(--fill));background-repeat:no-repeat;background-position:0 0;background-size:0% 100%}
 .btn.solid:hover,.top .buy.solid:hover,.btn.solid:focus-visible,.top .buy.solid:focus-visible{background-size:100% 100%}
 .btn:hover,.top .buy:hover,.btn:focus-visible,.top .buy:focus-visible{background-size:100% 100%;color:var(--paper)}
-.btn.solid:hover,.top .buy.solid:hover{border-color:#5c2a20}
+.btn.solid:hover,.top .buy.solid:hover{border-color:var(--shade)}
 @media(prefers-reduced-motion:reduce){.btn,.top .buy{transition:none}}
 
 .btn:active{transform:scale(.98)}
@@ -149,17 +162,17 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 @media(max-width:600px){.hero{min-height:0}.cols>div,.cols>.cbuy{grid-column:1/13}}
 
 /* ── tester ── */
-.ctrls{grid-column:1/13;display:flex;flex-wrap:wrap;gap:8px}
-/* the bar fills the full width; each group has a floor, so they wrap as the screen narrows */
-.ctrls>.box{flex:1 1 auto}  /* boxes take the row the sliders leave; while the sliders share it they take ~all the slack (grow 999) */
+.ctrls{grid-column:1/13;display:flex;flex-direction:column;gap:8px}
+/* TESTER: three label-free switches (family · tucked · italic; text stays as typed) in one row on every screen;
+   two sliders under them (weight · size). Line height follows Tucked (on 0.8 · off 0.95); phones drop Size. */
+.ctrls .segs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ctrls .segs>.box{display:flex}.ctrls .segs>.box>button{flex:1 1 0;min-width:0}   /* no labels: two equal halves, three switches fit one row even on phones */
 .ctrls .box>*{flex:none}
 .ctrls .box>span{margin-right:auto}  /* label left, buttons keep their size on the right */
-@media(max-width:900px){.ctrls>.box{min-width:min(100%,240px)}}
-.ctrls>.sls{display:flex;flex-wrap:wrap;gap:8px;flex:999 1 680px;min-width:min(100%,680px)}  /* the four sliders wrap as one group */
-.sls>.sl{flex:1 1 150px;min-width:min(100%,150px)}
-@media(max-width:900px){.ctrls>.sls{flex-basis:100%;min-width:100%}}
-@media(max-width:640px){.sls>.sl{flex-basis:calc(50% - 4px)}}
-@media(max-width:420px){.sls>.sl{flex-basis:100%}}
+.ctrls>.sls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:600px){.ctrls>.sls{grid-template-columns:1fr}.ctrls .sl.sz{display:none}.ctrls .segs{gap:4px}
+ .ctrls .segs>.box>button{padding:0 4px;font-size:14px}#tester .presets{display:none}}
+#tt{transition:font-variation-settings .45s cubic-bezier(.3,0,.2,1)}
 .ctrls .sl input{flex:1 1 0;width:auto;min-width:40px}
 .sl output{flex:none}
 .sl{display:flex;align-items:center;gap:10px;background:var(--tint);padding:0 12px;min-height:46px}
@@ -173,9 +186,8 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}
 input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--ink);border:0;border-radius:50%;box-shadow:none;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
 input[type=range]:active::-moz-range-thumb{transform:scale(1.25)}
 input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent;box-shadow:none}
-@media(max-width:600px){.ctrls>*{width:100%}}
-.presets{grid-column:1/13;display:flex;flex-wrap:wrap;gap:0 14px;margin-top:10px}
-.presets button{background:none;border:0;min-height:40px;padding:0;cursor:pointer;color:var(--mute)}
+.presets{grid-column:1/13;display:flex;flex-wrap:wrap;gap:0 14px;margin-top:20px;line-height:1.0}   /* wrapped rows sit as close as the hero meta */
+.presets button{background:none;border:0;min-height:0;padding:0;line-height:1.0;cursor:pointer;color:var(--mute)}
 .presets button:hover{color:var(--ink)}
 .presets span{display:flex;align-items:center;font-feature-settings:"case" 1}
 #tt{grid-column:1/13;display:block;width:100%;background:none;border:0;color:var(--ink);resize:none;overflow:hidden;padding:.3em 0 .2em;margin-top:calc(var(--u)*3);line-height:1.12;font-family:var(--d);letter-spacing:0;text-transform:none}
@@ -199,9 +211,9 @@ input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent;box
 .gstick{position:sticky;top:64px}
 .gctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em}
 .gfig{--fs:clamp(180px,22vw,330px);position:relative;margin:0;height:calc(var(--fs)*1.3);display:flex;justify-content:center;overflow:hidden}
-.ml{position:absolute;left:0;right:0;top:calc(var(--fs)*(var(--y) + .02));border-top:1px solid rgba(156,66,52,.2)}
+.ml{position:absolute;left:0;right:0;top:calc(var(--fs)*(var(--y) + .02));border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
 .ml span{position:absolute;left:0;bottom:3px;font:400 var(--S)/1 var(--d);text-transform:uppercase;letter-spacing:.05em}
-#gch{position:relative;display:inline-block;font-size:var(--fs);line-height:1.12;margin-top:calc(var(--fs)*.12);font-family:var(--gf);font-variation-settings:'wght' var(--gw);color:var(--ink);border-inline:1px dashed rgba(156,66,52,.45);height:calc(var(--fs)*1.12)}
+#gch{position:relative;display:inline-block;font-size:var(--fs);line-height:1.12;margin-top:calc(var(--fs)*.12);font-family:var(--gf);font-variation-settings:'wght' var(--gw);color:var(--ink);border-inline:1px dashed color-mix(in srgb,var(--ink) 45%,transparent);height:calc(var(--fs)*1.12)}
 #gch .bl{display:inline-block;width:0;height:0;vertical-align:baseline}
 .ginfo{display:flex;justify-content:space-between;padding-top:10px;text-transform:uppercase;letter-spacing:.05em}
 /* outline on hover: the font's real drawing points (OTF, after R58) over the glyph */
@@ -211,10 +223,10 @@ input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent;box
 .gfig.ol #gch{color:transparent}
 .gol{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .2s;overflow:visible}
 .gfig.ol .gol{opacity:1}
-.gol .sh{fill:rgba(156,66,52,.08);fill:color-mix(in srgb,var(--ink) 9%,transparent);stroke:var(--ink);stroke-width:1.25;stroke-linejoin:round}
-.gol .hd{stroke:rgba(156,66,52,.75);stroke-width:1;fill:none}
+.gol .sh{fill:color-mix(in srgb,var(--ink) 8%,transparent);fill:color-mix(in srgb,var(--ink) 9%,transparent);stroke:var(--ink);stroke-width:1.25;stroke-linejoin:round}
+.gol .hd{stroke:color-mix(in srgb,var(--ink) 75%,transparent);stroke-width:1;fill:none}
 .gol .on{fill:var(--ink)}
-.gol .of{fill:var(--paper);stroke:rgba(156,66,52,.95);stroke-width:1.25}
+.gol .of{fill:var(--paper);stroke:color-mix(in srgb,var(--ink) 95%,transparent);stroke-width:1.25}
 .ghint{position:absolute;right:0;top:4px;font:400 var(--S)/1 var(--d);text-transform:uppercase;letter-spacing:.05em;color:var(--mute);pointer-events:none}
 #gpts{display:none}
 .gx.ol #gpts{display:inline}.gx.ol #ggrp{display:none}
@@ -222,7 +234,7 @@ input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent;box
 .grp h3{display:flex;justify-content:space-between;font:400 var(--S)/1 var(--d);text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding-bottom:6px;margin:0 0 4px;border-bottom:1px solid var(--hair)}
 .grp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}
 .grp button{width:100%;aspect-ratio:1;background:none;border:0;cursor:pointer;color:var(--ink);font-size:28px;line-height:1;font-family:var(--gf);font-variation-settings:'wght' var(--gw);text-transform:none;letter-spacing:0;transition:transform .12s}
-.grp button:hover{background:rgba(156,66,52,.07);transform:scale(1.12)}
+.grp button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent);transform:scale(1.12)}
 .grp button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 @media(max-width:780px){.gx{grid-template-columns:minmax(0,1fr)}.gl{position:sticky;top:48px;z-index:2;background:var(--paper);padding:8px 0 4px;align-self:start}.gstick{position:static}.gfig{--fs:110px}.gctl{margin-bottom:6px}.gctl .box>*{padding:0 10px;min-height:38px;min-width:0}@media(max-width:600px){.gctl #gw{flex:1 1 0}.gctl #gw>button{flex:1 1 0;justify-content:center}}.ginfo{padding-top:6px}}
 
@@ -286,8 +298,8 @@ input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent;box
  }
 .car.lens::before{-webkit-backdrop-filter:url(#lensL);backdrop-filter:url(#lensL);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
 .car.lens::after{-webkit-backdrop-filter:url(#lensR);backdrop-filter:url(#lensR);-webkit-mask-image:linear-gradient(270deg,#000 85%,transparent);mask-image:linear-gradient(270deg,#000 85%,transparent)}
-.car::before{left:0;-webkit-mask-image:linear-gradient(90deg,#000 20%,transparent);mask-image:linear-gradient(90deg,#000 20%,transparent);background:linear-gradient(90deg,rgba(255,254,249,.35),transparent)}
-.car::after{right:0;-webkit-mask-image:linear-gradient(270deg,#000 20%,transparent);mask-image:linear-gradient(270deg,#000 20%,transparent);background:linear-gradient(270deg,rgba(255,254,249,.35),transparent)}
+.car::before{left:0;-webkit-mask-image:linear-gradient(90deg,#000 20%,transparent);mask-image:linear-gradient(90deg,#000 20%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--paper) 35%,transparent),transparent)}
+.car::after{right:0;-webkit-mask-image:linear-gradient(270deg,#000 20%,transparent);mask-image:linear-gradient(270deg,#000 20%,transparent);background:linear-gradient(270deg,color-mix(in srgb,var(--paper) 35%,transparent),transparent)}
 
 /* ── license: the price as the headline number, rules at cap and base ── */
 .amt{grid-column:1/13;font-weight:600;font-size:clamp(160px,30vw,520px);letter-spacing:-.01em}
@@ -331,9 +343,9 @@ footer .base>:last-child{grid-column:7/13}
 
 .gridov{position:fixed;inset:0;z-index:20;pointer-events:none;display:none}
 .gridov.on{display:grid}
-.gridov i{background:rgba(156,66,52,.06);border-left:1px solid rgba(156,66,52,.18)}
-.gridov i:nth-child(3n+1){border-left:1px solid rgba(156,66,52,.7)}
-@media(max-width:900px){.gridov i:nth-child(3n+1){border-left-color:rgba(156,66,52,.18)}.gridov i:nth-child(6n+1){border-left-color:rgba(156,66,52,.7)}}
+.gridov i{background:color-mix(in srgb,var(--ink) 6%,transparent);border-left:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.gridov i:nth-child(3n+1){border-left:1px solid color-mix(in srgb,var(--ink) 70%,transparent)}
+@media(max-width:900px){.gridov i:nth-child(3n+1){border-left-color:color-mix(in srgb,var(--ink) 18%,transparent)}.gridov i:nth-child(6n+1){border-left-color:color-mix(in srgb,var(--ink) 70%,transparent)}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 16px;font-weight:600;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -349,7 +361,7 @@ footer .base>:last-child{grid-column:7/13}
 /* Reveal runs on IntersectionObserver + transitions, so it works in every browser. */
 .rv-on .sh{border-top-color:transparent;background:linear-gradient(currentColor,currentColor) 0 0/0% 1px no-repeat;transition:background-size 1s cubic-bezier(.2,.7,.2,1)}
 .rv-on .sh.in{background-size:100% 1px}
-.rv-on .sh>*{opacity:0;transform:translateY(.7em);transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv-on #faq .sh,.rv-on #faq .sh>*{transition:none}.rv-on .sh>*{opacity:0;transform:translateY(.7em);transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv-on .sh.in>*{opacity:1;transform:none}
 .rv-on .sh.in .ht{transition-delay:.12s}.rv-on .sh.in .ds,.rv-on .sh.in .box,.rv-on .sh.in .meta{transition-delay:.28s}
 .rv-on .up{opacity:0;transform:translateY(40px);transition:opacity .8s,transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d0,0s)}
@@ -388,9 +400,10 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 /* families: one viewport each, pinned; scrolling slides one name out through the rules and the next one in */
 /* families: ASCII field set in ZenDS behind the big words */
 .fam .fstage{position:relative}
-.fam .asc{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.asc{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
 .fam .fstage>.g,.fam .fstage>.fidx{position:relative;z-index:1}
 .fam.pin .fstage>.fidx{position:absolute}
+#ob .asc{z-index:0;opacity:calc(1 - var(--c,0))}#ob svg,#obax{z-index:1}
 .fam.pin{height:calc(var(--n,2)*100svh + 20svh);position:relative;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0}
 .fam.pin .fstage{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
 .fam.pin .g{width:100%;row-gap:0}
@@ -408,6 +421,13 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 #languages .sh,#languages .sh h2{letter-spacing:.06em}
 #languages .ltext{letter-spacing:.01em;text-align:center;text-wrap:balance}
 .lic .amt{text-align:center;font-size:clamp(140px,28.6vw,520px)}
+/* SLOT PRICE: each digit of the price is a reel that spins and stops left to right; the window is the band between the rules */
+.amt .rl{display:inline-block;position:relative;margin:0;vertical-align:top;clip-path:inset(.14em -.4em)}
+.amt .rl .rz{display:inline;margin:0;visibility:hidden}
+.amt .rl.rs{clip-path:none}
+.amt .rl .rc{position:absolute;left:50%;top:0;margin:0;display:flex;flex-direction:column;align-items:center;translate:-50% calc(var(--y,0) * -1em)}
+.amt .rl .rc>span{display:block;margin:0;line-height:1}
+.amt .rl .rc.go{transition:translate var(--t,1.2s) cubic-bezier(.12,.62,.24,1.035)}
 .fam .f .L{font-size:clamp(100px,28.6vw,520px)}  /* same size as the $119 in License (phones: smaller so ROUNDED fits at 700) */
 /* SCROLL TYPE: big words breathe through the weight axis (400 at the screen edges → 700 at its centre)
    and lean on the slant axis with scroll speed, then settle upright. */
@@ -442,13 +462,16 @@ html.ob-on{overflow:hidden}
 .ob-on #ob{display:block;position:fixed;inset:0;z-index:50;color:var(--ink)}
 #ob svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #ob .sh{fill:var(--ink);fill-opacity:0;stroke:var(--ink);stroke-width:1.25;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:obd .9s cubic-bezier(.5,0,.2,1) forwards}
+#ob .bk{fill:var(--paper);stroke:none;opacity:0;animation:obf .6s forwards}   /* paper inside the outlines: the ASCII logo never shows through the letters */
 #ob .hd{fill:none;stroke:var(--ink);stroke-opacity:.7;stroke-width:1}
 #ob .pt{fill:var(--paper);stroke:var(--ink);stroke-width:1.25;opacity:0;animation:obf .25s forwards}
 @keyframes obd{to{stroke-dashoffset:0}}
 @keyframes obf{to{opacity:1}}
 #obax{position:absolute;left:var(--m);bottom:20px;font-size:var(--S);font-variant-numeric:tabular-nums;opacity:var(--q,1)}
 .ob-on .top{opacity:var(--t,0)}
-.ob-on .word span span{opacity:var(--a,0)}
+.ob-on .word .ln:first-child span{opacity:var(--a,0)}
+.ob-on .word .ln+.ln{clip-path:inset(0 -100vw)}
+.ob-on .word .ln+.ln span{translate:0 calc((1 - var(--a,0))*112%)}   /* TYPEFACE flips up letter by letter, as in Families */
 .ob-on main>:not(.hero):not(#playground),.ob-on footer{visibility:hidden}
 .ob-on .hmeta{opacity:var(--hm,0)}
 .ob-on #playground{opacity:var(--c,0);translate:0 calc((1 - var(--c,0)) * 24vh)}
@@ -473,13 +496,14 @@ html.cc #cur.tx{opacity:0}
 .skips{position:fixed;right:calc(var(--m) + 4px);bottom:calc(var(--m) + 4px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;gap:0;opacity:0;translate:0 14px;pointer-events:none;transition:opacity .3s,translate .3s cubic-bezier(.2,.8,.2,1)}
 .skips.on{opacity:1;translate:0 0;pointer-events:auto}
 .skips a{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px;border:1.5px solid var(--ink);background:var(--paper) linear-gradient(var(--ink),var(--ink)) no-repeat 0 0/0% 100%;color:var(--ink);text-decoration:none;font-weight:600;font-size:var(--S);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;box-shadow:4px 4px 0 var(--ink);transition:background-size .45s cubic-bezier(.65,0,.35,1),color .3s .08s,translate .12s,box-shadow .12s}
-.skips a:active{translate:4px 4px;box-shadow:0 0 0 var(--ink)}/* hard diagonal shadow; pressing sinks the button onto it */
+.skips a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.skips a:active{translate:4px 4px;box-shadow:0 0 0 var(--ink)}/* hard diagonal shadow; pressing sinks the button onto it */
 .skips a>span{text-box:trim-both cap alphabetic;line-height:1}
 .skips .ar{font-weight:400;transition:transform .25s}
 /* one button: it points the way you are scrolling */
 .skips:not(.back) .jup,.skips.back .jdn{display:none}
-.skips a:hover,.skips a:focus-visible{background-size:100% 100%;color:var(--paper);box-shadow:4px 4px 0 #5c2a20}
-.skips .jup:hover .ar{transform:translateY(-3px)}.skips .jdn:hover .ar{transform:translateY(3px)}
+.skips a:focus-visible{background-size:100% 100%;color:var(--paper);box-shadow:4px 4px 0 var(--shade)}
+@media(hover:hover){.skips a:hover{background-size:100% 100%;color:var(--paper);box-shadow:4px 4px 0 var(--shade)}}   /* no sticky hover on touch */
+@media(hover:hover){.skips .jup:hover .ar{transform:translateY(-3px)}.skips .jdn:hover .ar{transform:translateY(3px)}}
 @media(prefers-reduced-motion:reduce){.skips{transition:opacity .2s}}
 </style>
 </head>
@@ -509,14 +533,14 @@ html.cc #cur.tx{opacity:0}
  <div class="sh"><h2 id="tt-h">Type tester</h2></div>
  <div class="g">
  <div class="ctrls">
-  <div class="box" role="group" aria-label="Family"><span>Family:</span><button id="f-d" aria-pressed="true"><i>Default</i></button><button id="f-r" aria-pressed="false"><i>Rounded</i></button></div>
-  <div class="box" role="group" aria-label="Tucked capital accents"><span>Tucked accent:</span><button id="ss-on" aria-pressed="false"><i>On</i></button><button id="ss-off" aria-pressed="true"><i>Off</i></button></div>
-  <div class="box" role="group" aria-label="Case"><span>Case:</span><button id="c-u" aria-pressed="false"><i>Caps</i></button><button id="c-n" aria-pressed="true"><i>As typed</i></button></div>
+  <div class="segs">
+  <div class="box" role="group" aria-label="Family"><button id="f-d" aria-pressed="true"><i>Default</i></button><button id="f-r" aria-pressed="false"><i>Rounded</i></button></div>
+  <div class="box" role="group" aria-label="Tucked capital accents"><button id="ss-off" aria-pressed="true"><i>Default</i></button><button id="ss-on" aria-pressed="false" title="Tucked capital accents"><i>Tucked</i></button></div>
+  <div class="box" role="group" aria-label="Italic"><button id="it-off" aria-pressed="true"><i>Default</i></button><button id="it-on" aria-pressed="false"><i>Italic</i></button></div>
+  </div>
   <div class="sls">
   <div class="sl"><label for="wg">Weight</label><input id="wg" type="range" min="400" max="700" step="1" value="700"><output id="wg-o">700</output></div>
-  <div class="sl"><label for="sl">Slant</label><input id="sl" type="range" min="0" max="10" step="0.5" value="0"><output id="sl-o">0°</output></div>
-  <div class="sl"><label for="sz">Size</label><input id="sz" type="range" min="24" max="260" step="1" value="140"><output id="sz-o">140</output></div>
-  <div class="sl"><label for="lh" title="Line height">L. height</label><input id="lh" type="range" min="0.8" max="1.6" step="0.01" value="1.12"><output id="lh-o">1.12</output></div>
+  <div class="sl sz"><label for="sz">Size</label><input id="sz" type="range" min="24" max="260" step="1" value="140"><output id="sz-o">140</output></div>
   </div>
  </div>
  <div class="presets" id="presets"></div>
@@ -553,7 +577,6 @@ TRỜI TRONG XANH</textarea>
 <nav class="skips" id="gskip" aria-label="Jump from glyphs"><a class="jup" href="#tester" tabindex="-1"><span class="ar" aria-hidden="true">↑</span><span>Tester</span></a><a class="jdn" href="#families" tabindex="-1"><span>Families</span><span class="ar" aria-hidden="true">↓</span></a></nav>
 <section class="fam" id="families" aria-label="Families">
  <div class="fstage">
- <canvas class="asc" aria-hidden="true"></canvas>
  <div class="g">
   <div class="f"><span class="mute">Family 01 · ZenDS</span><div class="L rule" style="font-family:var(--d)"><span class="scrub"><span class="lt">D</span><span class="lt">e</span><span class="lt">f</span><span class="lt">a</span><span class="lt">u</span><span class="lt">l</span><span class="lt">t</span></span></div><p class="say">Square cuts. Straight talk. Built for signs, tickets and timetables.</p></div>
   <div class="f"><span class="mute">Family 02 · ZenDS Rounded</span><div class="L rule" style="font-family:var(--r)"><span class="scrub"><span class="lt">R</span><span class="lt">o</span><span class="lt">u</span><span class="lt">n</span><span class="lt">d</span><span class="lt">e</span><span class="lt">d</span></span></div><p class="say" style="font-family:var(--r)">Soft corners on the same bones. Friendly on packaging, menus and screens.</p></div>
@@ -579,7 +602,7 @@ TRỜI TRONG XANH</textarea>
   <ul>
    <li>Print, packaging, logos</li><li>Web, apps, video</li><li>Unlimited users</li><li>Free updates forever</li>
   </ul>
-  <div class="acts"><a class="btn solid" id="buylic" href="mailto:hello@dizai.studio?subject=ZenDS%20license"><span>Buy license</span><span class="v">$119</span></a><a class="btn" id="trial" href="ZenDS-v1.000-Trial.zip"><span>Free trial · Regular</span><span class="v">296 KB</span></a></div>
+  <div class="acts"><a class="btn solid" id="buylic" href="mailto:hello@dizai.studio?subject=ZenDS%20license"><span>Buy license</span><span class="v">$119</span></a><a class="btn" id="trial" href="ZenDS-v1.000-Trial.zip"><span>Free trial · Regular</span><span class="v">297 KB</span></a></div>
   <p class="note">Trial: personal, non-commercial use.</p>
  </div>
 </section>
@@ -621,25 +644,26 @@ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)lin
 links.forEach(a=>{const t=document.querySelector(a.hash);if(t)io.observe(t)});
 
 /* tester */
-const st={fam:'d',w:700,s:0,z:innerWidth<640?64:140,lh:1.12,ss:false,up:false};
+const autoZ=()=>Math.round(Math.min(140,Math.max(44,innerWidth*.12)));   /* type size follows the screen until the slider is touched */
+const st={fam:'d',w:700,s:0,z:autoZ(),ss:false,up:false,zt:false};
 $('sz').value=st.z;
 const tt=$('tt');
 const famVar=f=>f==='d'?'var(--d)':'var(--r)';
-function grow(){tt.style.height='auto';tt.style.height=tt.scrollHeight+'px'}
+function grow(){tt.style.height='auto';tt.style.height=Math.ceil(tt.scrollHeight+st.z*.12)+'px'}   /* room below the last line for tight line heights and stacked accents */
 function paint(){
- tt.style.fontFamily=famVar(st.fam);tt.style.fontSize=st.z+'px';tt.style.lineHeight=st.lh;$('lh-o').textContent=st.lh.toFixed(2);
+ tt.style.fontFamily=famVar(st.fam);tt.style.fontSize=st.z+'px';tt.style.lineHeight=st.ss?.8:.95;   /* tucked accents sit inside the cap height, so the lines can close up */
  tt.style.fontVariationSettings=`'wght' ${st.w},'slnt' ${-st.s}`;tt.style.fontWeight=st.w;
- tt.style.fontFeatureSettings=st.ss?"'ss01'":'normal';tt.style.textTransform=st.up?'uppercase':'none';
- $('wg-o').textContent=st.w;$('sl-o').textContent=st.s+'°';$('sz-o').textContent=st.z;
- pr('f-d','f-r',st.fam==='d');pr('ss-on','ss-off',st.ss);pr('c-u','c-n',st.up);grow();
+ tt.style.fontFeatureSettings=st.ss?"'ss01'":'normal';tt.style.textTransform='none';
+ $('wg-o').textContent=st.w;$('sz-o').textContent=st.z;
+ pr('f-d','f-r',st.fam==='d');pr('ss-on','ss-off',st.ss);pr('it-on','it-off',st.s>0);grow();
 }
 $('wg').addEventListener('input',e=>{st.w=+e.target.value;paint()});
-$('sl').addEventListener('input',e=>{st.s=+e.target.value;paint()});
-$('sz').addEventListener('input',e=>{st.z=+e.target.value;paint()});
-$('lh').addEventListener('input',e=>{st.lh=+e.target.value;paint()});
+$('sz').addEventListener('input',e=>{st.z=+e.target.value;st.zt=true;paint()});
+addEventListener('resize',()=>{if(!st.zt&&st.z!==autoZ()){st.z=autoZ();$('sz').value=st.z;paint()}else grow()});
+tt.addEventListener('transitionend',grow);document.fonts&&document.fonts.ready.then(grow);
 $('f-d').onclick=()=>{st.fam='d';paint()};$('f-r').onclick=()=>{st.fam='r';paint()};
 $('ss-on').onclick=()=>{st.ss=true;paint()};$('ss-off').onclick=()=>{st.ss=false;paint()};
-$('c-u').onclick=()=>{st.up=true;paint()};$('c-n').onclick=()=>{st.up=false;paint()};
+$('it-on').onclick=()=>{st.s=10;paint()};$('it-off').onclick=()=>{st.s=0;paint()};
 tt.addEventListener('input',grow);
 const presets=[
  ['Morning','MỘT SÁNG\nTRỜI TRONG XANH'],
@@ -949,11 +973,11 @@ new IntersectionObserver(([e])=>{if(e.isIntersecting)c.classList.remove('on')},{
 /* reveal + progress + hero drift */
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const R=document.documentElement;R.classList.add('rv-on');
-const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -12% 0px'});
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const t=e.target;io.unobserve(t);window.ZDEFER?ZDEFER(t,()=>t.classList.add('in')):t.classList.add('in')}},{rootMargin:'0px 0px -12% 0px'});   /* waits for the ASCII colour change */
 const watch=(sel,step=0)=>document.querySelectorAll(sel).forEach((el,i)=>{if(step)el.style.setProperty('--d0',(i%8)*step+'s');io.observe(el)});
-watch('.sh');
+watch('.sh');document.querySelectorAll('#faq .sh').forEach(e=>{io.unobserve(e);e.classList.add('in')});
 const up=(sel,step)=>{document.querySelectorAll(sel).forEach(e=>e.classList.add('up'));watch(sel,step)};
-up('.fam .f',.15);up('.ltext',0);up('.lnum',0);up('.lic li',.1);up('.lmeta',0);up('.lic .acts',0);up('details',.06);
+up('.fam .f',.15);up('.ltext',0);up('.lnum',0);up('.lic li',.1);up('.lmeta',0);up('.lic .acts',0);   /* FAQ has no entrance: the background change is its entrance */
 const ls=[...document.querySelectorAll('.word span span')];
 let tk=0,lk=-1;const tick=()=>{tk=0;const y=scrollY,h=R.scrollHeight-innerHeight;
  const k=Math.min(1,y/(innerHeight*.9));if(k===lk)return;lk=k;ls.forEach((l,i)=>{l.style.transform=k?`translateY(${-k*(i%2?.05:.12)}em)`:'';l.style.opacity=k?1-k*.8:''})};
@@ -998,11 +1022,11 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
  /* baseline probes in the hero letters: their left edge is the pen origin, their top the baseline */
  const P=H.map(h=>{const i=document.createElement('i');i.style.cssText='display:inline-block;width:0;height:0';h.prepend(i);return i});
  let npt=0;const DG=document.createElementNS(NS,'g');
- const E=G.map((g,k)=>{const sh=document.createElementNS(NS,'path'),hd=document.createElementNS(NS,'path');sh.setAttribute('class','sh');sh.setAttribute('pathLength',1);hd.setAttribute('class','hd');
+ const E=G.map((g,k)=>{const bk=document.createElementNS(NS,'path'),sh=document.createElementNS(NS,'path'),hd=document.createElementNS(NS,'path');bk.setAttribute('class','bk');bk.style.animationDelay=k*.08+'s';svg.prepend(bk);sh.setAttribute('class','sh');sh.setAttribute('pathLength',1);hd.setAttribute('class','hd');
   sh.style.animationDelay=k*.08+'s';svg.append(sh);DG.append(hd);
   const pts=[];g.p[0].forEach((c,ci)=>{for(let i=0;i<c.length;i+=3){const m=document.createElementNS(NS,c[i+2]===0?'rect':'circle');m.setAttribute('class','pt');
    m.style.animationDelay=(.35+k*.08+i/3*.012)+'s';DG.append(m);pts.push({m,ci,i,t:c[i+2]});npt++}});
-  return {g,sh,hd,pts}});svg.append(DG);
+  return {g,bk,sh,hd,pts}});svg.append(DG);
  ax.textContent='wght 400 · '+npt+' points';
  /* geometry: w = weight mix 0…1 per letter; returns letter origins/scale for the centred intro word */
  const track=()=>{const hf=parseFloat(getComputedStyle(H[0]).fontSize);return (parseFloat(getComputedStyle(H[0]).letterSpacing)||0)/hf*1000};
@@ -1015,22 +1039,22 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
    let path='',hd='';for(const c of C){const n=c.length;path+=`M${X(c[0][0])} ${Y(c[0][1])}`;
     for(let i=1;i<=n;){const q=c[i%n];if(q[2]===2){const c2=c[(i+1)%n],t=c[(i+2)%n],a=c[i-1];path+=`C${X(q[0])} ${Y(q[1])} ${X(c2[0])} ${Y(c2[1])} ${X(t[0])} ${Y(t[1])}`;
       hd+=`M${X(a[0])} ${Y(a[1])}L${X(q[0])} ${Y(q[1])}M${X(c2[0])} ${Y(c2[1])}L${X(t[0])} ${Y(t[1])}`;i+=3}else{if(i<n)path+=`L${X(q[0])} ${Y(q[1])}`;i++}}path+='Z'}
-   e.sh.setAttribute('d',path);e.sh.style.fillOpacity=fill;e.sh.style.strokeOpacity=1-cl((fill-.6)/.4);
+   e.sh.setAttribute('d',path);e.bk.setAttribute('d',path);e.sh.style.fillOpacity=fill;e.sh.style.strokeOpacity=1-cl((fill-.6)/.4);
    e.hd.setAttribute('d',dots>0?hd:'');
    const r=Math.max(2,Math.min(4.2,o.s*8)),q=r*1.8;
    e.pts.forEach(pt=>{const v=C[pt.ci][pt.i/3],x=X(v[0]),y=Y(v[1]),m=pt.m;
     if(pt.t===0){m.setAttribute('x',x-q/2);m.setAttribute('y',y-q/2);m.setAttribute('width',q);m.setAttribute('height',q)}else{m.setAttribute('cx',x);m.setAttribute('cy',y);m.setAttribute('r',pt.t===2?r*.8:r)}})})}
  let fonts=false,hurry=false,done=false,t=0,last=performance.now(),flyT=null;
- function out(){if(done)return;done=true;R.classList.remove('ob-on');rest.forEach(l=>l.style.removeProperty('--a'));['--q','--hm','--t','--c'].forEach(v=>R.style.removeProperty(v));P.forEach(p=>p.remove())}
+ function out(){if(done)return;done=true;R.classList.remove('ob-on');dispatchEvent(new Event('ob-out'));rest.forEach(l=>l.style.removeProperty('--a'));['--q','--hm','--t','--c'].forEach(v=>R.style.removeProperty(v));P.forEach(p=>p.remove())}
  function frame(now){if(done)return;t+=Math.min(.05,(now-last)/1000)*(hurry?4:1);last=now;
   const ws=G.map((g,k)=>ez(cl((t-1-k*.12)/1.1))),fill=ez(cl((t-2.6)/.5)),dots=1-cl((t-2.6)/.4);
   const wr=Math.round(400+300*ws[2]);ax.textContent=t<2.7?`wght ${wr} · ${npt} points`:'wght 400 → 700 · one variable file';
   const A=introGeo(ws);
-  if(t>=3.1&&fonts&&flyT===null)flyT=t;
+  if(t>=3.1&&fonts&&flyT===null){flyT=t;dispatchEvent(new Event('ob-out'))}   /* the page turns to the hero's inverse while the word flies */
   if(flyT===null){render(ws,A,fill,dots)}
   else{const p=cl((t-flyT)/1.4),e=ez(cl(p/.8)),B=heroGeo();
    render(ws,A.map((a,k)=>({x:lerp(a.x,B[k].x,e),y:lerp(a.y,B[k].y,e),s:lerp(a.s,B[k].s,e)})),1,0);
-   rest.forEach((l,i)=>l.style.setProperty('--a',ez(cl((p-.5-i*.03)/.25)).toFixed(3)));
+   rest.forEach((l,i)=>l.style.setProperty('--a',ez(cl((p-.42-i*.045)/.3)).toFixed(3)));
    R.style.setProperty('--q',(1-cl(p/.2)).toFixed(3));R.style.setProperty('--hm',cl((p-.62)/.25).toFixed(3));
    R.style.setProperty('--t',cl((p-.7)/.25).toFixed(3));R.style.setProperty('--c',ez(cl((p-.45)/.55)).toFixed(3));
    if(p>=1){out();return}}
@@ -1090,54 +1114,134 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
 (()=>{const n=document.getElementById('gskip'),g=document.getElementById('glyphs');if(!n||!g)return;const as=[...n.querySelectorAll('a')];
  let r=0,ly=scrollY;const upd=()=>{r=0;const y=scrollY;if(Math.abs(y-ly)>4){n.classList.toggle('back',y<ly);ly=y}const q=g.getBoundingClientRect(),on=q.top<innerHeight*.5&&q.bottom>innerHeight*.75;n.classList.toggle('on',on);as.forEach(a=>a.tabIndex=on?0:-1)};
  addEventListener('scroll',()=>{if(!r)r=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();
- as.forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1),t=document.getElementById(id);if(!t)return;e.preventDefault();
-  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:t.getBoundingClientRect().top+scrollY,behavior:red?'auto':'smooth'})}))})();
+ /* one handler only (the page's glide must not run as well), and a touch acts on finger-up: a tap that lands while the
+    page is still coasting only stops the scroll in the browser and never becomes a click, which read as "tap twice" */
+ const go=a=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;window.glide?glide(t):t.scrollIntoView()};
+ let down=null,tdone=0;
+ as.forEach(a=>{a.addEventListener('pointerdown',e=>{down=e.pointerType==='mouse'?null:{a,x:e.clientX,y:e.clientY}});
+  a.addEventListener('pointerup',e=>{if(!down||down.a!==a||Math.hypot(e.clientX-down.x,e.clientY-down.y)>12)return;down=null;tdone=performance.now();go(a)});
+  a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(performance.now()-tdone>700)go(a)})})})();
 </script>
 <script>addEventListener('hashchange',()=>{if(location.hash)setTimeout(()=>history.replaceState(null,'',location.pathname+location.search),50)})</script>
 <script>
-/* families background: an ASCII field typeset in ZenDS. The ramp is measured from the font itself — characters × weight
-   400–700, sorted by ink — so denser cells are literally heavier glyphs. Default family in ZenDS, Rounded in ZenDS Rounded
-   (a diagonal wipe swaps them as the section scrolls); the pointer thickens the field around it. Runs only while visible. */
-(()=>{const sec=document.getElementById('families'),cv=sec&&sec.querySelector('.asc');if(!cv||!cv.getContext)return;
- const ctx=cv.getContext('2d'),R=document.documentElement,cs=getComputedStyle(R),
+/* ASCII ZEN: the logo glyph (U+E001) extruded and turning in 3D, drawn as text in ZenDS — behind the intro and behind
+   Families (none in the hero). Each cell casts a ray into the solid; the lit side picks a character from a ramp measured
+   from the font itself (characters × weight 400–700, sorted by real ink), so brighter faces are literally heavier glyphs.
+   In Families the letters, and the logo, wipe from ZenDS to ZenDS Rounded with the panels. Glyphs are kept white and
+   tinted with the live --ink each frame, so the page inverse fades through them too. Runs only while on screen. */
+(()=>{const R=document.documentElement,cs=getComputedStyle(R),
   FAM=[cs.getPropertyValue('--d').split(',')[0].trim(),cs.getPropertyValue('--r').split(',')[0].trim()],
   red=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover:none)').matches,
-  CH='.,:;-~=+*/!|?<>^%#&@0258ZENDSMWAzendsmw',WT=[400,550,700],LV=14;
- let W=0,H=0,dpr=1,cell=14,cols=0,rows=0,atl=[],mx=-1e4,my=-1e4,pm=0,on=false,raf=0,t0=performance.now(),ink='#9c4234';
- function measure(f){/* ink coverage of every (char, weight) in family f → LV evenly spaced levels, lightest first */
-  const S=48,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d',{willReadFrequently:true}),out=[];
+  CH='.,:;-~=+*/!|?<>^%#&@0258ZENDSMWAzendsmw',WT=[400,550,700],LV=14,ZEN='\uE001';
+ let LVS=null,MK=null,mx=.5,my=.5;
+ function measure(f){const S=48,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d',{willReadFrequently:true}),out=[];
   for(const w of WT)for(const ch of CH){x.clearRect(0,0,S,S);x.font=`${w} ${S*.8}px ${f}`;x.textAlign='center';x.textBaseline='middle';x.fillText(ch,S/2,S/2);
    const d=x.getImageData(0,0,S,S).data;let a=0;for(let i=3;i<d.length;i+=4)a+=d[i];out.push({ch,w,a})}
   out.sort((p,q)=>p.a-q.a);const lv=[];for(let i=0;i<LV;i++)lv.push(out[Math.round(i*(out.length-1)/(LV-1))]);return lv}
- function atlas(f,lv){/* one strip per family: LV cells, ink colour baked in */
-  const s=Math.ceil(cell*dpr),c=document.createElement('canvas');c.width=s*LV;c.height=s;const x=c.getContext('2d');
-  x.fillStyle=ink;x.textAlign='center';x.textBaseline='middle';
-  lv.forEach((g,i)=>{x.font=`${g.w} ${s*.92}px ${f}`;x.fillText(g.ch,i*s+s/2,s*.54)});return c}
- let LVS=null;
- function setup(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);
-  cell=W<600?13:W<1100?14:16;cols=Math.ceil(W/cell)+1;rows=Math.ceil(H/cell)+1;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
-  ink=getComputedStyle(sec).color;if(!LVS)LVS=FAM.map(measure);atl=FAM.map((f,i)=>atlas(f,LVS[i]));draw(performance.now())}
- function famMix(){/* 0 = Default, 1 = Rounded, following the pinned scroll (or which panel is on screen when not pinned) */
-  const r=sec.getBoundingClientRect(),span=r.height-innerHeight;if(span<=1){const f=sec.querySelectorAll('.f');if(f[1]){const b=f[1].getBoundingClientRect();return b.top<innerHeight*.5?1:0}return 0}
-  const p=Math.min(1,Math.max(0,-r.top/span));const q=Math.min(1,Math.max(0,(p-.3)/.4));return q*q*(3-2*q)}
- function draw(now){const t=red?0:(now-t0)/1000,s=Math.ceil(cell*dpr),m=famMix(),z=cell*dpr;
-  ctx.clearRect(0,0,cv.width,cv.height);ctx.globalAlpha=.16;
-  const r2=Math.pow(Math.min(W,H)*.22,2);
-  for(let j=0;j<rows;j++){const y=j*cell;for(let i=0;i<cols;i++){const x=i*cell;
-   let v=.5+.28*Math.sin(x*.011+t*.35+Math.sin(y*.013-t*.22)*1.6)+.22*Math.cos(y*.017-t*.28+Math.cos(x*.007+t*.17)*1.3);   /* slow interfering swells */
-   const dx=x-mx,dy=y-my,d2=dx*dx+dy*dy;if(d2<r2*4)v+=.75*Math.exp(-d2/r2);
-   v=(v-.42)/.75;if(v<=0)continue;const k=Math.min(LV-1,Math.floor(v*LV));
-   const f=((i/cols)*.6+(j/rows)*.4+.06*Math.sin(i*.9+j*.7))<m*1.12-.06?1:0;                             /* diagonal wipe Default → Rounded */
-   ctx.drawImage(atl[f],k*s,0,s,s,Math.round(x*dpr-z/2),Math.round(y*dpr-z/2),s,s)}}
-  ctx.globalAlpha=1}
- function loop(now){raf=0;if(!on)return;draw(now);if(!red)raf=requestAnimationFrame(loop)}
- const kick=()=>{if(on&&!raf)raf=requestAnimationFrame(loop)};
- new IntersectionObserver(es=>{on=es[0].isIntersecting&&!document.hidden;kick()}).observe(sec);
- document.addEventListener('visibilitychange',()=>{on=!document.hidden&&sec.getBoundingClientRect().bottom>0&&sec.getBoundingClientRect().top<innerHeight;kick()});
- if(!touch)addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;if(red)kick()},{passive:true});
- if(red)addEventListener('scroll',kick,{passive:true});
- let rs=0;new ResizeObserver(()=>{clearTimeout(rs);rs=setTimeout(setup,120)}).observe(cv);
- Promise.all(FAM.flatMap(f=>WT.map(w=>document.fonts.load(`${w} 40px ${f}`)))).then(()=>document.fonts.ready).then(setup)})();
+ function mask(f){/* the logo as a bitmap: 1 = solid. Object units: the longer half-extent is 1 */
+  const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});x.font=`700 400px ${f}`;
+  const m=x.measureText(ZEN),l=m.actualBoundingBoxLeft,r=m.actualBoundingBoxRight,a=m.actualBoundingBoxAscent,d=m.actualBoundingBoxDescent;
+  if(!(l+r>1&&a+d>1))return null;const sc=240/Math.max(l+r,a+d),pad=3;
+  c.width=Math.ceil((l+r)*sc)+pad*2;c.height=Math.ceil((a+d)*sc)+pad*2;x.font=`700 ${400*sc}px ${f}`;x.fillText(ZEN,pad+l*sc,pad+a*sc);
+  const D=x.getImageData(0,0,c.width,c.height).data,w=c.width,h=c.height,A=new Uint8Array(w*h);for(let i=0;i<w*h;i++)A[i]=D[i*4+3]>127?1:0;
+  const s=Math.max(w,h)/2;return {A,w,h,s,hx:w/2/s,hy:h/2/s}}
+ function spin(host,cv,o){const ctx=cv.getContext('2d');let W=0,H=0,dpr=1,cell=14,cols=0,rows=0,atl=[],on=false,raf=0,yaw=o.yaw0||-.5,tx=0,ty=0,last=performance.now();
+  function atlas(f,lv){const s=Math.ceil(cell*dpr),c=document.createElement('canvas');c.width=s*LV;c.height=s;const x=c.getContext('2d');
+   x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';lv.forEach((g,i)=>{x.font=`${g.w} ${s*.92}px ${f}`;x.fillText(g.ch,i*s+s/2,s*.54)});return c}
+  function setup(){const r=cv.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);
+   cell=innerWidth<600?10:innerWidth<1100?12:13;cols=Math.ceil(W/cell)+1;rows=Math.ceil(H/cell)+1;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+   atl=FAM.map((f,i)=>atlas(f,LVS[i]));draw(performance.now())}
+  function draw(now){if(!atl.length)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(!red)yaw+=dt*(o.speed||.55);
+   if(!touch){tx+=((mx-.5)*.7-tx)*.05;ty+=((my-.5)*.45-ty)*.05}                                   /* the pointer leans the logo */
+   const Y=yaw+tx,P=-.2+.07*Math.sin(yaw*.6)+ty,cy=Math.cos(Y),sy=Math.sin(Y),cp=Math.cos(P),sp=Math.sin(P),
+    m=o.mix?o.mix():0,K=Math.min(W*(o.size||.34),H*(o.hs||.5)),X0=W/2,Y0=H*(o.cy||.5),hd=.2,s=Math.ceil(cell*dpr),z=cell*dpr,
+    dx=-cp*sy,dy=sp,dz=cp*cy,                                                                   /* view ray (0,0,1) in object space: spin about its own upright, camera tilted */
+    stp=.8*cell/K;
+   ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,cv.width,cv.height);ctx.globalAlpha=1;
+   for(let j=0;j<rows;j++){const v0=(j*cell-Y0)/K;if(Math.abs(v0)>1.15)continue;
+    for(let i=0;i<cols;i++){const u0=(i*cell-X0)/K;if(u0*u0+v0*v0>1.25)continue;
+     const f=m<=0?0:m>=1?1:((i/cols)*.6+(j/rows)*.4+.06*Math.sin(i*.9+j*.7))<m*1.12-.06?1:0,M=MK[f]||MK[0];
+     const ox=u0*cy+v0*sp*sy,oy=v0*cp,oz=u0*sy-v0*sp*cy;                                       /* cell origin in object space */
+     let t0=-9,t1=9,ax=-1;                                                                       /* slab test against the logo's box */
+     for(const [O,Dd,E,k] of [[ox,dx,M.hx,0],[oy,dy,M.hy,1],[oz,dz,hd,2]]){if(Math.abs(Dd)<1e-6){if(Math.abs(O)>E){t0=9;break}continue}
+      let a=(-E-O)/Dd,b=(E-O)/Dd;if(a>b){const q=a;a=b;b=q}if(a>t0){t0=a;ax=k}if(b<t1)t1=b}
+     if(t0>=t1)continue;let hit=NaN,first=true;
+     for(let t=t0+1e-4;t<=t1;t+=stp,first=false){const px=ox+t*dx,py=oy+t*dy,qx=(px*M.s+M.w/2)|0,qy=(py*M.s+M.h/2)|0;
+      if(qx>=0&&qy>=0&&qx<M.w&&qy<M.h&&M.A[qy*M.w+qx]){hit=t;break}}
+     if(hit!==hit)continue;let nx,ny,nz;
+     if(first&&ax===2){nx=0;ny=0;nz=dz>0?-1:1}                                                   /* a face of the slab */
+     else{const px=ox+hit*dx,py=oy+hit*dy,qx=(px*M.s+M.w/2)|0,qy=(py*M.s+M.h/2)|0,e=2,
+       g=(a,b)=>a<0||b<0||a>=M.w||b>=M.h?0:M.A[b*M.w+a];nx=g(qx-e,qy)-g(qx+e,qy);ny=g(qx,qy-e)-g(qx,qy+e);nz=0;   /* the side wall */
+      const n=Math.hypot(nx,ny);if(n<1e-6){nx=-dx;ny=-dy}else{nx/=n;ny/=n}if(nx*dx+ny*dy>0){nx=-nx;ny=-ny}}
+     const vx=nx*cy+nz*sy,z1=-nx*sy+nz*cy,ry=ny*cp-z1*sp,vz=ny*sp+z1*cp;                          /* normal back to view space */
+     let lx=-1.5-u0,ly=-1.7-v0,lz=-2.4-hit;const ll=Math.hypot(lx,ly,lz);lx/=ll;ly/=ll;lz/=ll;   /* a point light up-left of the viewer: faces shade across, not flat */
+     const lam=Math.max(0,vx*lx+ry*ly+vz*lz),v=.34+.7*lam,k=Math.min(LV-1,Math.floor(v*LV));
+     ctx.drawImage(atl[f],k*s,0,s,s,Math.round(i*cell*dpr-z/2),Math.round(j*cell*dpr-z/2),s,s)}}
+   ctx.globalCompositeOperation='source-in';ctx.globalAlpha=o.alpha||.5;ctx.fillStyle=getComputedStyle(host).color;ctx.fillRect(0,0,cv.width,cv.height);
+   ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1}
+  function loop(now){raf=0;if(!on)return;draw(now);if(!red)raf=requestAnimationFrame(loop)}
+  const kick=()=>{if(on&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
+  new IntersectionObserver(es=>{on=es[0].isIntersecting&&!document.hidden;if(on&&!W)setup();kick()}).observe(cv);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)on=false;else{const b=cv.getBoundingClientRect();on=b.width>0&&b.bottom>0&&b.top<innerHeight}kick()});
+  let rs=0;new ResizeObserver(()=>{clearTimeout(rs);rs=setTimeout(setup,120)}).observe(cv);
+  if(red){addEventListener('scroll',kick,{passive:true});new MutationObserver(()=>{if(on)draw(performance.now())}).observe(R,{attributes:true,attributeFilter:['class']})}
+  return {setup}}
+ const mk=host=>{const c=document.createElement('canvas');c.className='asc';c.setAttribute('aria-hidden','true');host.insertBefore(c,host.firstChild);return c};
+ const ob=document.getElementById('ob'),fam=document.getElementById('families'),list=[];
+ if(ob&&R.classList.contains('ob-on'))list.push([ob,mk(ob),{alpha:.42,size:.36,hs:.44,yaw0:-1.1,speed:.9}]);
+ if(fam){list.push([fam,mk(fam.querySelector('.fstage')),{alpha:.2,size:.4,hs:.46,mix(){
+  const r=fam.getBoundingClientRect(),span=r.height-innerHeight;if(span<=1){const f=fam.querySelectorAll('.f');if(f[1]){const b=f[1].getBoundingClientRect();return b.top<innerHeight*.5?1:0}return 0}
+  const p=Math.min(1,Math.max(0,-r.top/span));const q=Math.min(1,Math.max(0,(p-.3)/.4));return q*q*(3-2*q)}}])}
+ if(!touch)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight},{passive:true});
+ Promise.all(FAM.flatMap(f=>WT.map(w=>document.fonts.load(`${w} 40px ${f}`)))).then(()=>document.fonts.ready).then(()=>{
+  MK=FAM.map(mask);if(!MK[0])return;LVS=FAM.map(measure);window.ZRAMP={lv:LVS[0],f:FAM[0]};window.dispatchEvent(new Event('zramp'));list.forEach(([h,c,o])=>spin(h,c,o).setup())})})();
+</script>
+<script>
+/* page inverse: the section under the middle of the screen decides — hero, playground, languages and license are paper-on-ink */
+(()=>{const R=document.documentElement,INV=['top','playground','languages','license'],S=[...document.querySelectorAll('main>section')];let raf=0;let fly=false;addEventListener('ob-out',()=>{fly=true});
+ /* a section's entrance animations wait until the page has finished turning to that section's colour */
+ let Q=[];const ready=el=>{const s=el.closest('main>section');return !window.ZBUSY&&(!s||R.classList.contains('inv')===INV.includes(s.id))};
+ const flush=()=>{Q=Q.filter(q=>{if(!q.el.isConnected)return false;if(ready(q.el)){q.fn();return false}return true})};
+ window.ZDEFER=(el,fn)=>{if(ready(el))fn();else Q.push({el,fn})};addEventListener('zswap-done',flush);
+ function upd(){raf=0;const y=innerHeight*.5;let s=null;for(const e of S){const r=e.getBoundingClientRect();if(r.top<=y&&r.bottom>y){s=e;break}}
+  const on=(fly||!R.classList.contains('ob-on'))&&!!s&&INV.includes(s.id);if(on!==R.classList.contains('inv')&&!(window.ZSWAP&&ZSWAP(on)))R.classList.toggle('inv',on);if(Q.length)flush()}
+ addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);addEventListener('ob-out',upd);
+ requestAnimationFrame(()=>{upd();requestAnimationFrame(()=>R.classList.add('tr'))})})();
+</script>
+<script>
+/* license price as a slot machine: the reels roll each time the price comes into view, stopping left to right. */
+(()=>{const amt=document.querySelector('.lic .amt>span');if(!amt||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const txt=amt.textContent.trim();amt.setAttribute('aria-label',txt);amt.textContent='';const reels=[];
+ for(const ch of txt){if(!/\d/.test(ch)){const s=document.createElement('span');s.className='rl';s.setAttribute('aria-hidden','true');s.className='rl rs';s.textContent=ch;amt.append(s);continue}
+  const s=document.createElement('span');s.className='rl';s.setAttribute('aria-hidden','true');s.innerHTML=`<span class="rz">${ch}</span><span class="rc"><span>${ch}</span></span>`;amt.append(s);
+  reels.push({d:ch,c:s.querySelector('.rc')})}
+ let busy=false;
+ function spin(){if(busy)return;busy=true;let end=0;
+  reels.forEach((r,i)=>{const n=12+i*6,dur=1.1+i*.38,col=[r.d];for(let k=0;k<n;k++)col.push(String((Math.random()*10)|0));col.push(r.d);
+   r.c.classList.remove('go');r.c.style.setProperty('--y',0);r.c.innerHTML=col.map(d=>`<span>${d}</span>`).join('');r.c.offsetHeight;
+   r.c.style.setProperty('--t',dur+'s');r.c.classList.add('go');r.c.style.setProperty('--y',n+1);end=Math.max(end,dur)});
+  setTimeout(()=>{reels.forEach(r=>{r.c.classList.remove('go');r.c.style.setProperty('--y',0);r.c.innerHTML=`<span>${r.d}</span>`});busy=false},end*1000+150)}
+ let armed=true;new IntersectionObserver(([e])=>{if(e.intersectionRatio>=.6&&armed){armed=false;window.ZDEFER?ZDEFER(amt,spin):spin()}else if(!e.isIntersecting)armed=true},{threshold:[0,.6]}).observe(amt)})();
+</script>
+<script>
+/* Ink-dot switch for the page inverse: a dot opens in the middle of the screen and spreads until it fills it.
+   Inside the dot every pixel already shows the other palette, because the swap is exact: white "difference" gives
+   255−x, then adding (156,65,46) maps paper #fffef9 ↔ ink #9c4234 and every mix of the two in between. The page
+   underneath stays live (scrolling, animation); when the dot covers the screen the real colours swap in the same frame
+   and the dot goes away. Without blend support or with reduced motion the colours simply fade. */
+(()=>{const R=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches||!CSS.supports('mix-blend-mode','plus-lighter'))return;
+ const L=['a','b'].map(k=>{const d=document.createElement('div');d.className='swp '+k;d.setAttribute('aria-hidden','true');document.body.appendChild(d);return d}),
+  set=(k,v)=>L.forEach(d=>d.style.setProperty(k,v));   /* on the layers only, so the page isn't restyled every frame */
+ const T=1100,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let busy=false,want=false;
+ function run(){if(want===R.classList.contains('inv')){busy=false;window.ZBUSY=false;dispatchEvent(new Event('zswap-done'));return}
+  busy=true;window.ZBUSY=true;const W=innerWidth,H=innerHeight,F=Math.max(40,Math.min(W,H)*.12),far=Math.hypot(W,H)/2+F,t0=performance.now(),to=want;
+  set('--x',W/2+'px');set('--y',H/2+'px');set('--r','0px');R.classList.add('dot');
+  const f=now=>{const p=Math.min(1,(now-t0)/T),r=6+ease(p)*(far-6);set('--r',r.toFixed(1)+'px');set('--f',Math.min(F,r*.3).toFixed(1)+'px');   /* the edge softens as the dot grows */
+   if(p<1)return requestAnimationFrame(f);
+   R.classList.toggle('inv',to);R.classList.remove('dot');busy=false;
+   if(want!==R.classList.contains('inv'))run();else{window.ZBUSY=false;dispatchEvent(new Event('zswap-done'))}};
+  requestAnimationFrame(f)}
+ R.classList.add('nt');window.ZSWAP=on=>{want=on;if(!busy)run();return true}})();
 </script>
 </body>
 </html>
