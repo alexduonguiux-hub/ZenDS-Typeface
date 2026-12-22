@@ -4,11 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZenDS Typeface</title>
-<meta property="og:type" content="website"><meta property="og:site_name" content="ZenDS Type"><meta property="og:url" content="https://zendstype.dizai.studio/">
-<meta property="og:title" content="ZenDS Typeface"><meta property="og:description" content="ZenDS and ZenDS Rounded — a condensed display typeface family by Đìzai Studio. Variable weight 400–700 and italic, full Vietnamese, Latin and Cyrillic. One license for every use.">
-<meta property="og:image" content="https://zendstype.dizai.studio/og.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ZenDS Typeface by Đìzai Studio: Default and Rounded, 16 styles, variable; Vietnamese, Latin, Cyrillic">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* a reload starts over at the top (no restored scroll, no #section left by the menu or jump button); shared #links still deep-link */
 (()=>{if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -374,7 +369,7 @@ footer .base>:last-child{grid-column:7/13}
 /* Reveal runs on IntersectionObserver + transitions, so it works in every browser. */
 .rv-on .sh{border-top-color:transparent;background:linear-gradient(currentColor,currentColor) 0 0/0% 1px no-repeat;transition:background-size 1s cubic-bezier(.2,.7,.2,1)}
 .rv-on .sh.in{background-size:100% 1px}
-.rv-on #faq .sh,.rv-on #faq .sh>*{transition:none}.rv-on .sh>*{opacity:0;transform:translateY(.7em);transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv-on #faq .sh,.rv-on #faq .sh>*,.rv-on #languages .sh,.rv-on #languages .sh>*{transition:none}   /* Languages has no motion at all: the background change is its entrance */.rv-on .sh>*{opacity:0;transform:translateY(.7em);transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv-on .sh.in>*{opacity:1;transform:none}
 .rv-on .sh.in .ht{transition-delay:.12s}.rv-on .sh.in .ds,.rv-on .sh.in .box,.rv-on .sh.in .meta{transition-delay:.28s}
 .rv-on .up{opacity:0;transform:translateY(40px);transition:opacity .8s,transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d0,0s)}
@@ -388,7 +383,16 @@ footer .base>:last-child{grid-column:7/13}
 
 /* ═════ v3 — centred layout (Figma 2767:3178) ═════ */
 .top .logo .zen,.flogo .zen{font-weight:400;margin:0 .08em;letter-spacing:0}
-.top .logo{font-size:calc(var(--S)*1.5)}/* logo 1.5× on every screen */
+.top .logo{font-size:calc(var(--S)*1.5)}
+/* header logo: the full name only over the hero; below it the words slide into the mark and the mark grows */
+.top .logo{display:inline-flex;align-items:baseline}
+.top .logo .lw{display:inline-grid;grid-template-columns:1fr;transition:grid-template-columns .6s cubic-bezier(.65,0,.35,1),opacity .35s .2s}
+.top .logo .lw>*{display:flex;min-width:0;overflow:hidden;padding-block:.25em;margin-block:-.25em}
+.top .logo .lw.r>*{justify-content:flex-end}
+.top .logo .zen{display:inline-block;transform-origin:50% 41%;transition:transform .6s cubic-bezier(.65,0,.35,1)}
+.top.mini .logo .lw{grid-template-columns:0fr;opacity:0;transition:grid-template-columns .6s cubic-bezier(.65,0,.35,1),opacity .25s}
+.top.mini .logo .zen{transform:scale(1.7)}
+@media(prefers-reduced-motion:reduce){.top .logo .lw,.top .logo .zen{transition:none}}/* logo 1.5× on every screen */
 .top .cur{display:none}
 section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 .sh{display:block;border-top:0;padding-top:0;margin:0 var(--m) calc(var(--u)*5)}
@@ -534,7 +538,7 @@ html.cc2 #cur{background:rgb(252 252 252)}html.cc2 #cur2{background:rgb(119 37 0
 <body>
 <div id="ob" aria-hidden="true"><svg id="obsvg"></svg><span id="obax">wght 400</span></div>
 <header class="top g">
- <a class="logo" href="#top" aria-label="ZenDS Type">ZenDS<span class="zen" aria-hidden="true">&#xE001;</span><small>Type</small></a>
+ <a class="logo" href="#top" aria-label="ZenDS Type"><span class="lw l"><span>ZenDS</span></span><span class="zen" aria-hidden="true">&#xE001;</span><span class="lw r"><small>Type</small></span></a>
  <nav id="snav" aria-label="Sections"><a href="#playground">Playground</a><a href="#tester">Tester</a><a href="#glyphs">Glyphs</a><a href="#families">Families</a><a href="#languages">Languages</a><a href="#license">License</a><a href="#faq">FAQ</a></nav>
  <button class="mbtn" type="button" aria-expanded="false" aria-controls="snav"><span>Menu</span><span>Close</span></button>
  <a class="buy" href="#license"><span>Buy · <i class="pr">$229</i></span></a>
@@ -568,8 +572,8 @@ html.cc2 #cur{background:rgb(252 252 252)}html.cc2 #cur2{background:rgb(119 37 0
   </div>
  </div>
  <div class="presets" id="presets"></div>
- <textarea id="tt" spellcheck="false" aria-label="Type tester text" rows="2">MỘT SÁNG
-TRỜI TRONG XANH</textarea>
+ <textarea id="tt" spellcheck="false" aria-label="Type tester text" rows="2">VỞ SẠCH
+CHỮ ĐẸP</textarea>
  </div>
 </section>
 
@@ -611,7 +615,7 @@ TRỜI TRONG XANH</textarea>
 <section id="languages" aria-labelledby="lg-h">
  <div class="sh c"><span class="ds">Latin, Vietnamese, Cyrillic</span><h2 id="lg-h">Languages</h2></div>
  <div class="g">
-  <div class="lnum scrub">340+</div>
+  <div class="lnum">340+</div>
   <p class="ltext"><span lang="vi"><b>Tiếng Việt</b><sup>VI</sup>Tất cả mọi người sinh ra đều được tự do và bình đẳng về nhân phẩm và quyền. </span><span lang="en"><b>English</b><sup>EN</sup>All human beings are born free and equal in dignity and rights. </span><span lang="fr"><b>Français</b><sup>FR</sup>Tous les êtres humains naissent libres et égaux en dignité et en droits. </span><span lang="de"><b>Deutsch</b><sup>DE</sup>Alle Menschen sind frei und gleich an Würde und Rechten geboren. </span><span lang="es"><b>Español</b><sup>ES</sup>Todos los seres humanos nacen libres e iguales en dignidad y derechos. </span><span lang="pl"><b>Polski</b><sup>PL</sup>Wszyscy ludzie rodzą się wolni i równi pod względem swej godności i swych praw. </span><span lang="tr"><b>Türkçe</b><sup>TR</sup>Bütün insanlar hür, haysiyet ve haklar bakımından eşit doğarlar. </span><span lang="ru"><b>Русский</b><sup>RU</sup>Все люди рождаются свободными и равными в своем достоинстве и правах. </span><span lang="bg"><b>Български</b><sup>BG</sup>Всички хора се раждат свободни и равни по достойнство и права. </span></p>
   <p class="lsrc">Sample: Article 1 of the Universal Declaration of Human Rights, in 9 of them</p>
  </div>
@@ -625,7 +629,7 @@ TRỜI TRONG XANH</textarea>
   <ul>
    <li>Print, packaging, logos</li><li>Web, apps, video</li><li>Unlimited users</li><li>Free updates forever</li>
   </ul>
-  <div class="acts"><a class="btn solid" id="buylic" href="mailto:hello@dizai.studio?subject=ZenDS%20license"><span>Buy license</span><span class="v">$229</span></a><a class="btn" id="trial" href="ZenDS-v1.000-Trial.zip"><span>Free trial · Regular</span><span class="v">293 KB</span></a></div>
+  <div class="acts"><a class="btn solid" id="buylic" href="mailto:hello@dizai.studio?subject=ZenDS%20license"><span>Buy license</span><span class="v">$229</span></a><a class="btn" id="trial" href="ZenDS-v1.000-Trial.zip"><span>Free trial · Regular</span><span class="v">297 KB</span></a></div>
   <p class="note">Trial: personal, non-commercial use.</p>
  </div>
 </section>
@@ -887,7 +891,7 @@ new ResizeObserver(placeMetrics).observe(document.querySelector('.gfig'));docume
  glr=(()=>{const cv=document.createElement('canvas');cv.className='glc';cv.setAttribute('aria-hidden','true');
   const gl=cv.getContext('webgl',{premultipliedAlpha:true,antialias:false,alpha:true});if(!gl)return null;const LODX=!!gl.getExtension('EXT_shader_texture_lod');
   const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  const LITE=car.clientWidth<700||matchMedia('(pointer: coarse)').matches;/* phones: far fewer samples, lower resolution — keeps the GPU and memory light so the browser never kills the tab */
+  const LITE=car.clientWidth<700||matchMedia('(pointer: coarse)').matches;const TS=gl.getParameter(gl.MAX_TEXTURE_SIZE)>=4096?1024:512;   /* poster texture: 1024 px a poster, so the front poster stays sharp on 2×/3× screens *//* phones: far fewer samples, lower resolution — keeps the GPU and memory light so the browser never kills the tab */
   const FS=(LITE?'#define NI 4\n#define NK 1\n':'#define NI 6\n#define NK 3\n')+(LODX?'#extension GL_EXT_shader_texture_lod : enable\n#define TL(a,b,c) texture2DLodEXT(a,b,c)\n':'#define TL(a,b,c) texture2D(a,b,c-gLod0)\n')+`precision highp float;
 uniform vec2 uRes;uniform float uDpr,uR,uCw,uA,uStep,uP,uFov,uOff,uMode;uniform sampler2D uTex;float gLod0=0.;
 /* which card a screen ray hits, where on it (q 0..1) and at what angle (th) */
@@ -912,8 +916,10 @@ vec2 bend(vec2 q,float amt,float disp){vec2 d=q-.5;float r=length(d)/.54;
 void main(){vec2 s=vec2(gl_FragCoord.x/uDpr-uRes.x*.5,uRes.y*.5-gl_FragCoord.y/uDpr);
  vec2 q;float id,th;vec3 L;if(!hit(s,q,id,th,L)){gl_FragColor=vec4(0.);return;}
  float px=1./uDpr;vec2 a1=qOn(s+vec2(px,0.),th,L)-q,a2=qOn(s+vec2(0.,px),th,L)-q;vec2 fp=abs(a1)+abs(a2);
- float cov=clamp(min(q.x,1.-q.x)/fp.x+.5,0.,1.)*clamp(min(q.y,1.-q.y)/fp.y+.5,0.,1.);float lod0=log2(max(max(fp.x,fp.y)*512.,1.));gLod0=lod0;
+ float cov=clamp(min(q.x,1.-q.x)/fp.x+.5,0.,1.)*clamp(min(q.y,1.-q.y)/fp.y+.5,0.,1.);float lod0=log2(max(max(fp.x,fp.y)*${TS}.,1.));gLod0=lod0;
  float amt=smoothstep(.56,1.,abs(s.x)/(uRes.x*.5));amt*=amt*(3.-2.*amt);
+ float u=min(gl_FragCoord.x/uDpr,uRes.x-gl_FragCoord.x/uDpr)/(uRes.x*.15),tn=u<1.?.35*(1.-u)*min(1.,(1.-u)/.8):0.;   /* same curve the CSS edge wash had (35% → 0 across 15%, masked from 20%) */
+ if(amt<.001){gl_FragColor=vec4(tex(q,id,lod0),1.)*cov*(1.-tn);return;}   /* unbent middle: every spectral sample is the same texel, so read it once */
   /* spectral sampling: 6 wavelengths from red to violet, each refracted a little differently, blur growing with the bend */
  vec3 acc=vec3(0.),wsum=vec3(0.);float br=.012*amt,lod=lod0+1.6*amt;
  for(int i=0;i<NI;i++){float t=float(i)/float(NI-1);float disp=mix(-1.,1.,t);
@@ -921,24 +927,25 @@ void main(){vec2 s=vec2(gl_FragCoord.x/uDpr-uRes.x*.5,uRes.y*.5-gl_FragCoord.y/u
   for(int k=0;k<NK;k++){float an=float(i*NK+k)*2.39996;vec2 o=vec2(cos(an),sin(an))*br*sqrt((float(k)+.5)/float(NK));
    acc+=tex(bend(q+o,amt,disp),id,lod)*w;wsum+=w;}}
  vec3 c=acc/wsum;c=mix(c,c*1.08,amt);float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,1.+.2*amt);
- float u=min(gl_FragCoord.x/uDpr,uRes.x-gl_FragCoord.x/uDpr)/(uRes.x*.15),tn=u<1.?.35*(1.-u)*min(1.,(1.-u)/.8):0.;   /* same curve the CSS edge wash had (35% → 0 across 15%, masked from 20%) */
  gl_FragColor=vec4(clamp(c,0.,1.),1.)*cov*(1.-tn);}`;
   const sh=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x};
   let pr;try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw gl.getProgramInfoLog(pr)}catch(e){console.warn("carousel gl",e);return null}
   gl.useProgram(pr);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const pl=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,2,gl.FLOAT,false,0,0);
   const U={};['uRes','uDpr','uR','uCw','uA','uStep','uP','uTex','uFov','uOff','uMode'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
-  const tex=gl.createTexture();let dpr=1,W=0,H=0;
+  const tex=gl.createTexture();let dpr=1,W=0,H=0,cap=2,lt=0;const fq=[],LO=LITE?1.25:1.5;
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();R.ok=false;car.classList.remove('webgl');cv.remove()});
   const R={ok:false,cv,
-   size(){W=car.clientWidth;H=car.clientHeight;dpr=Math.min(devicePixelRatio||1,LITE?1.25:1.5);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);if(R.ok)R.draw()},
-   draw(){gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uDpr,dpr);gl.uniform1f(U.uR,Rr);gl.uniform1f(U.uCw,cw);gl.uniform1f(U.uA,A*Math.PI/180);gl.uniform1f(U.uOff,off);gl.uniform1f(U.uMode,mode);
+   size(){W=car.clientWidth;H=car.clientHeight;dpr=Math.min(devicePixelRatio||1,cap);   /* up to 2× (was 1.25 phones / 1.5): upscaled by the screen, the posters went soft and blocky */cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);if(R.ok)R.draw()},
+   draw(){const n=performance.now();   /* a GPU that can't keep 25 fps while the ring turns steps the resolution down, never below the old one */
+    if(n-lt<100){fq.push(n-lt);if(fq.length>=45){fq.sort((a,b)=>a-b);const m=fq[22];fq.length=0;if(m>40&&cap>LO){cap=Math.max(LO,cap-.25);lt=n;R.size();return}}}lt=n;
+    gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uDpr,dpr);gl.uniform1f(U.uR,Rr);gl.uniform1f(U.uCw,cw);gl.uniform1f(U.uA,A*Math.PI/180);gl.uniform1f(U.uOff,off);gl.uniform1f(U.uMode,mode);
     gl.uniform1f(U.uStep,step*Math.PI/180);gl.uniform1f(U.uP,P);gl.uniform1f(U.uFov,Math.atan(W/2/Rr));gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3)}};
   const ims=base.map(c=>c.querySelector('img'));
   Promise.all(ims.map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve())).then(()=>{
-   const T=512,at=document.createElement('canvas');at.width=T*4;at.height=T*2;const g=at.getContext('2d');
+   const T=TS,at=document.createElement('canvas');at.width=T*4;at.height=T*2;const g=at.getContext('2d');
    ims.forEach((im,i)=>g.drawImage(im,(i%4)*T,Math.floor(i/4)*T,T,T));
-   try{gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,at)}catch(e){return}
+   try{gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,at)}catch(e){return}at.width=at.height=0;   /* uploaded: free the 2D copy */
    gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.uniform1i(U.uTex,0);
    car.appendChild(cv);car.classList.add('webgl');   /* not 'gl': that class is the glyph viewer's sticky bar on phones */R.ok=true;R.size()});
@@ -1021,9 +1028,9 @@ new IntersectionObserver(([e])=>{if(e.isIntersecting)c.classList.remove('on')},{
 const R=document.documentElement;R.classList.add('rv-on');
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const t=e.target;io.unobserve(t);window.ZDEFER?ZDEFER(t,()=>t.classList.add('in')):t.classList.add('in')}},{rootMargin:'0px 0px -12% 0px'});   /* waits for the ASCII colour change */
 const watch=(sel,step=0)=>document.querySelectorAll(sel).forEach((el,i)=>{if(step)el.style.setProperty('--d0',(i%8)*step+'s');io.observe(el)});
-watch('.sh');document.querySelectorAll('#faq .sh').forEach(e=>{io.unobserve(e);e.classList.add('in')});
+watch('.sh');document.querySelectorAll('#faq .sh,#languages .sh').forEach(e=>{io.unobserve(e);e.classList.add('in')});
 const up=(sel,step)=>{document.querySelectorAll(sel).forEach(e=>e.classList.add('up'));watch(sel,step)};
-up('.fam .f',.15);up('.ltext',0);up('.lnum',0);up('.lic li',.1);up('.lmeta',0);up('.lic .acts',0);   /* FAQ has no entrance: the background change is its entrance */
+up('.fam .f',.15);up('.lic li',.1);up('.lmeta',0);up('.lic .acts',0);   /* FAQ has no entrance: the background change is its entrance */
 const ls=[...document.querySelectorAll('.word span span')];
 let tk=0,lk=-1;const tick=()=>{tk=0;const y=scrollY,h=R.scrollHeight-innerHeight;
  const k=Math.min(1,y/(innerHeight*.9));if(k===lk)return;lk=k;ls.forEach((l,i)=>{l.style.transform=k?`translateY(${-k*(i%2?.05:.12)}em)`:'';l.style.opacity=k?1-k*.8:''})};
@@ -1278,7 +1285,7 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
 </script>
 <script>
 /* license price and the 340+ language count as slot machines: the reels roll each time the price comes into view, stopping left to right. */
-(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(const amt of document.querySelectorAll('.lic .amt>span,#languages .lnum')){
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(const amt of document.querySelectorAll('.lic .amt>span')){
  const txt=amt.textContent.trim();amt.setAttribute('aria-label',txt);amt.textContent='';const reels=[];
  for(const ch of txt){if(!/\d/.test(ch)){const s=document.createElement('span');s.className='rl';s.setAttribute('aria-hidden','true');s.className='rl rs';s.textContent=ch;amt.append(s);continue}
   const s=document.createElement('span');s.className='rl';s.setAttribute('aria-hidden','true');s.innerHTML=`<span class="rz">${ch}</span><span class="rc"><span>${ch}</span></span>`;amt.append(s);
@@ -1355,6 +1362,11 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
    else{d.dataset.closing='1';const h1=s.offsetHeight+(parseFloat(getComputedStyle(d).borderTopWidth)||0)+(d.matches(':last-child')?parseFloat(getComputedStyle(d).borderBottomWidth)||0:0);
     const p=d.querySelector('p');p&&p.animate({opacity:[1,0]},{duration:200,easing:'ease-out',fill:'forwards'});
     an=d.animate({height:[h0+'px',h1+'px']},{duration:360,easing:E});an.onfinish=()=>{an=null;d.open=false;delete d.dataset.closing;p&&p.getAnimations().forEach(a=>a.cancel())}}})}})();
+</script>
+<script>
+(()=>{const h=document.querySelector('.top'),hero=document.getElementById('top');if(!h||!hero)return;   /* full logo while the hero is under the header, the mark alone after */
+ let raf=0;const upd=()=>{raf=0;h.classList.toggle('mini',hero.getBoundingClientRect().bottom<=h.getBoundingClientRect().bottom+1)};
+ addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()})();
 </script>
 </body>
 </html>
