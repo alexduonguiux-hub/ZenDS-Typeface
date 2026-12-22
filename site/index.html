@@ -172,7 +172,7 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 .ctrls .box>span{margin-right:auto}  /* label left, buttons keep their size on the right */
 .ctrls>.sls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(min-width:1280px){.ctrls{flex-direction:row}.ctrls .segs{flex:3 1 0;min-width:0}.ctrls>.sls{flex:2.4 1 0;min-width:0}}   /* big screens: one row */
-@media(max-width:600px){.ctrls>.sls{grid-template-columns:1fr}.ctrls .sl.sz{display:none}.ctrls .segs{gap:4px}
+@media(max-width:600px){.ctrls>.sls{grid-template-columns:1fr}.ctrls .sls .sl label{min-width:2.6em}.ctrls .sls .sl output{min-width:4ch}.ctrls .segs{gap:4px}
  .ctrls .segs>.box>button{padding:0 4px;font-size:14px}#tester .presets{display:none}}
 #tt.sl{transition:font-variation-settings .45s cubic-bezier(.3,0,.2,1)}   /* only the Italic switch eases; the weight slider follows the hand */
 .ctrls .sl input{flex:1 1 0;width:auto;min-width:40px}
@@ -434,9 +434,9 @@ html.dot #playground.pin>.g{z-index:66}   /* sticky makes its own stacking layer
 :is(.amt,.lnum) .rl{display:inline-block;line-height:1;position:relative;vertical-align:top;overflow:hidden;height:.72em;margin:.14em -.4em;padding:0 .4em}   /* window by overflow, not clip-path: Safari does not clip the moving reel with clip-path */
 .rl .rz{display:inline;position:relative;top:-.14em;margin:0;visibility:hidden}
 .rl.rs{overflow:visible;height:auto;margin:0;padding:0}
-.rl .rc{position:absolute;left:50%;top:-.14em;margin:0;display:flex;flex-direction:column;align-items:center;translate:-50% calc(var(--y,0) * -1em)}
+.rl .rc{position:absolute;left:50%;top:-.14em;margin:0;display:flex;flex-direction:column;align-items:center;transform:translate3d(-50%,calc(var(--y,0) * -1em),0)}.rl .rc.pre{will-change:transform}
 .rl .rc>span{display:block;margin:0;line-height:1}
-.rl .rc.go{transition:translate var(--t,1.2s) cubic-bezier(.12,.62,.24,1.035)}
+.rl .rc.go{transition:transform var(--t,1.2s) cubic-bezier(.3,.45,.3,1.05)}
 .lnum .rl{margin-top:.07em;margin-bottom:.07em}.lnum .rl.rs{line-height:inherit;margin:0}   /* 340+ rolls like the price: its .86 line keeps the price's window, .07em in from each side */
 .fam .f .L{font-size:clamp(100px,28.6vw,520px)}  /* same size as the $229 in License (phones: smaller so ROUNDED fits at 700) */
 /* SCROLL TYPE: big words breathe through the weight axis (400 at the screen edges → 700 at its centre)
@@ -656,7 +656,7 @@ links.forEach(a=>{const t=document.querySelector(a.hash);if(t)io.observe(t)});
 
 /* tester */
 const heroZ=()=>{const w=document.getElementById('word');const z=w&&Math.round(parseFloat(getComputedStyle(w).fontSize));if(z>24)document.getElementById('sz').max=z;return +document.getElementById('sz').max};   /* the Size slider tops out at the hero ZENDS TYPEFACE size */
-const autoZ=()=>(heroZ(),innerWidth>600)?+document.getElementById('sz').max:Math.round(Math.min(140,Math.max(44,innerWidth*.12)));   /* wherever the Size slider shows, it starts at full (max); phones, which have no slider, size to the screen */
+const autoZ=()=>heroZ();   /* the tester starts at the Size slider's max, which is the hero ZENDS TYPEFACE size on every screen */
 const st={fam:'d',w:700,s:0,z:autoZ(),ss:false,up:false,zt:false};
 $('sz').value=st.z;
 const tt=$('tt');
@@ -1261,11 +1261,13 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
   const s=document.createElement('span');s.className='rl';s.setAttribute('aria-hidden','true');s.innerHTML=`<span class="rz">${ch}</span><span class="rc"><span>${ch}</span></span>`;amt.append(s);
   reels.push({d:ch,c:s.querySelector('.rc')})}
  let busy=false;
+ /* top speed about a quarter of a digit per 60 Hz frame (phones): any faster and the digits strobe instead of rolling */
  function spin(){if(busy)return;busy=true;let end=0;
-  reels.forEach((r,i)=>{const n=12+i*6,dur=1.1+i*.38,col=[r.d];for(let k=0;k<n;k++)col.push(String((Math.random()*10)|0));col.push(r.d);
-   r.c.classList.remove('go');r.c.style.setProperty('--y',0);r.c.innerHTML=col.map(d=>`<span>${d}</span>`).join('');r.c.offsetHeight;
-   r.c.style.setProperty('--t',dur+'s');r.c.classList.add('go');r.c.style.setProperty('--y',n+1);end=Math.max(end,dur)});
-  setTimeout(()=>{reels.forEach(r=>{r.c.classList.remove('go');r.c.style.setProperty('--y',0);r.c.innerHTML=`<span>${r.d}</span>`});busy=false},end*1000+150)}
+  reels.forEach((r,i)=>{const dur=1.3+i*.4,n=Math.round(dur*10)-1,col=[r.d];for(let k=0;k<n;k++)col.push(String((Math.random()*10)|0));col.push(r.d);
+   r.c.classList.remove('go');r.c.style.setProperty('--y',0);r.c.innerHTML=col.map(d=>`<span>${d}</span>`).join('');r.c.style.setProperty('--t',dur+'s');r.c.classList.add('pre');r.n=n;end=Math.max(end,dur)});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{   /* the column gets its own layer and is drawn first: nothing to paint once it moves */
+   reels.forEach(r=>{r.c.classList.add('go');r.c.style.setProperty('--y',r.n+1)});
+   setTimeout(()=>{reels.forEach(r=>{r.c.classList.remove('go','pre');r.c.style.setProperty('--y',0);r.c.innerHTML=`<span>${r.d}</span>`});busy=false},end*1000+150)}))}
  let armed=true;new IntersectionObserver(([e])=>{if(e.intersectionRatio>=.6&&armed){armed=false;window.ZDEFER?ZDEFER(amt,spin):spin()}else if(!e.isIntersecting)armed=true},{threshold:[0,.6]}).observe(amt)}})();
 </script>
 <script>
