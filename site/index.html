@@ -30,20 +30,22 @@
 /* PAGE INVERSE: hero + playground and license turn the whole page ink-on-paper → paper-on-ink. The two colours are
    registered so the browser can interpolate them; every colour on the page derives from them, so the page fades as one. */
 @property --ink{syntax:'<color>';inherits:true;initial-value:#9c4234}
-@property --paper{syntax:'<color>';inherits:true;initial-value:#fffef9}
-html.inv{--ink:#fffef9;--paper:#9c4234;--shade:color-mix(in srgb,var(--ink) 86%,#000)}
+@property --paper{syntax:'<color>';inherits:true;initial-value:#d7dfc8}
+html.inv{--ink:#d7dfc8;--paper:#9c4234;--shade:color-mix(in srgb,var(--ink) 86%,#000)}
+/* active toggle: lighter than the paper; on the inverse its exact swap partner (252−x+(119,37,0)), so the ink dot needs no jump */
+html.inv{--side-bg:#842f13}
 .swp{position:fixed;left:0;top:0;width:100%;height:100%;z-index:65;pointer-events:none;display:none}
-html.dot .swp{display:block}html.sw *,html.sw *::before,html.sw *::after{transition:none!important}html.dot .car{position:relative;z-index:66}.ccv{display:none;position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}html.dot .ccv{display:block}html.dot .car::before,html.dot .car::after{background:none}   /* the carousel sits above the dot, so it paints the dot itself behind its posters, opaque (new paper → old paper), so it is the same whether or not the browser blends under it (Safari doesn't under a 3D layer) */   /* posters are photos: keep them above the dot so it doesn't recolour them */
-.swp.a{--c:#fff;mix-blend-mode:difference}.swp.b{--c:rgb(156 65 46);mix-blend-mode:plus-lighter}   /* two separate layers: a wrapper would isolate the blend */
+html.dot .swp{display:block}html.sw *,html.sw *::before,html.sw *::after{transition:none!important}html.dot .car{position:relative;z-index:66}html.dot .car::before,html.dot .car::after{background:none}   /* the carousel sits above the dot but is see-through: around its posters the page shows the very same blend as everywhere else (no painted copy, so no seam if a browser blends a shade off) */   /* posters are photos: keep them above the dot so it doesn't recolour them */
+.swp.a{--c:rgb(252 252 252);mix-blend-mode:difference}.swp.b{--c:rgb(119 37 0);mix-blend-mode:plus-lighter}   /* two separate layers: a wrapper would isolate the blend */
 html.tr.nt{transition:none}   /* the ASCII wipe does the change; the colour fade is only the fallback */
 html.tr{transition:--ink .9s cubic-bezier(.45,0,.2,1),--paper .9s cubic-bezier(.45,0,.2,1)}
-html.inv.cc #cur{background:var(--ink);mix-blend-mode:normal}
-html.inv.cc #cur span{color:var(--paper)}
-:root{color-scheme:light;--ink:#9c4234;--paper:#fffef9;--mute:var(--ink);--hair:color-mix(in srgb,var(--ink) 28%,transparent);--tint:color-mix(in srgb,var(--ink) 12%,transparent);
+html.inv.cc:not(.cc2) #cur{background:var(--ink);mix-blend-mode:normal}
+html.inv.cc:not(.cc2) #cur span{color:var(--paper)}
+:root{color-scheme:light;--ink:#9c4234;--paper:#d7dfc8;--mute:var(--ink);--hair:color-mix(in srgb,var(--ink) 28%,transparent);--tint:color-mix(in srgb,var(--ink) 12%,transparent);
  --d:"ZenDS",Impact,"Arial Narrow",sans-serif;--r:"ZenDS Rounded","ZenDS",Impact,sans-serif;
  --m:clamp(16px,2.5vw,40px);--gut:clamp(12px,1.4vw,24px);--u:8px;
  --S:clamp(15px,1.2vw,18px);--M:clamp(28px,3.4vw,52px);--L:clamp(64px,10vw,170px);--P:clamp(20px,1.9vw,28px);
- --side-bg:var(--paper);--paper2:var(--paper);--shade:color-mix(in srgb,var(--ink) 59%,#000);--brick:var(--ink);--coral:var(--ink);--cream:var(--paper);--tone:color-mix(in srgb,var(--ink) 5.5%,transparent)}
+ --side-bg:#eff2e9;--paper2:var(--paper);--shade:color-mix(in srgb,var(--ink) 59%,#000);--brick:var(--ink);--coral:var(--ink);--cream:var(--paper);--tone:color-mix(in srgb,var(--ink) 5.5%,transparent)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:56px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;font-kerning:normal;font-synthesis:none;font-optical-sizing:auto;-webkit-text-size-adjust:100%;text-size-adjust:100%}/* crisp type: grayscale AA (no colour fringes), exact unhinted outlines at fractional sizes, real kerning, never faux bold/italic */
 svg path{shape-rendering:geometricPrecision}
@@ -239,7 +241,7 @@ input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent;box
 .grp button{width:100%;aspect-ratio:1;background:none;border:0;cursor:pointer;color:var(--ink);font-size:28px;line-height:1;font-family:var(--gf);font-variation-settings:'wght' var(--gw);text-transform:none;letter-spacing:0;transition:transform .12s}
 .grp button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent);transform:scale(1.12)}
 .grp button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-@media(max-width:780px){.gx{grid-template-columns:minmax(0,1fr)}.gl{position:sticky;top:48px;z-index:2;background:var(--paper);padding:8px 0 4px;align-self:start}.gstick{position:static}.gfig{--fs:110px}.gctl{margin-bottom:6px}.gctl .box>*{padding:0 10px;min-height:38px;min-width:0}@media(max-width:600px){.gctl #gw{flex:1 1 0}.gctl #gw>button{flex:1 1 0;justify-content:center}}.ginfo{padding-top:6px}}
+@media(max-width:780px){.gx{grid-template-columns:minmax(0,1fr)}.gl{position:sticky;top:48px;z-index:2;background:var(--paper);padding:8px 0 4px;align-self:start}.gstick{position:static}.gfig{--fs:clamp(110px,min(34vw,22svh),150px)}.gctl{margin-bottom:6px}.gctl .box>*{padding:0 10px;min-height:38px;min-width:0}@media(max-width:600px){.gctl #gw{flex:1 1 0}.gctl #gw>button{flex:1 1 0;justify-content:center}}.ginfo{padding-top:6px}}
 
 /* ── families: two columns, like the two-column foot of a gallery poster ── */
 .fam .f{grid-column:span 6;display:flex;flex-direction:column;gap:calc(var(--u)*2)}
@@ -296,6 +298,8 @@ input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent;box
 .card img{display:block;width:100%;height:100%;pointer-events:none}
 .glc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .car.webgl .ring{opacity:0}
+.car.webgl{perspective:none}.car.webgl .ring{transform:none!important;transform-style:flat}.car.webgl .card{transform:none}   /* WebGL draws the ring: keep the hidden CSS ring flat, so the carousel is a plain 2D layer (Safari won't blend across a 3D one) */
+.car.webgl::before,.car.webgl::after{background:none}   /* the shader fades the posters' sides itself (as alpha), so the paper behind shows through and swaps with the page */
 
 .car::before,.car::after{content:"";position:absolute;top:0;bottom:0;width:15%;z-index:2;pointer-events:none;
  }
@@ -399,7 +403,7 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 #playground.pin{padding-top:24px;position:relative}
 #playground.pin>.g{position:sticky;top:var(--stk,48px)}   /* sits right under the hero text, scrolls up pushing it away, then holds mid-screen */
 #playground .pinsp{height:var(--sp,0px)}
-html.dot #playground.pin>.g{z-index:66}   /* sticky makes its own stacking layer: lift it with the carousel so the ink dot doesn't swap the posters' backdrop twice */
+html.dot #playground.pin>.g{z-index:66;pointer-events:none}html.dot #playground.pin .car{pointer-events:auto}   /* sticky makes its own stacking layer: lift it with the carousel so the ink dot doesn't swap the posters' backdrop twice */
 .presets{justify-content:center}
 #tt{text-align:center}
 .fam .g{row-gap:80px}
@@ -428,7 +432,8 @@ html.dot #playground.pin>.g{z-index:66}   /* sticky makes its own stacking layer
 .fam.pin .fidx{display:block;position:absolute;left:var(--m);bottom:calc(var(--u)*4);font-size:var(--S)}
 #languages .lnum{text-align:center}
 #languages .lsrc{grid-column:1/13;text-align:center}
-#languages .ltext{letter-spacing:.01em;text-align:center;text-wrap:balance}
+#languages .ltext{letter-spacing:.01em;text-align:center;text-wrap:pretty}   /* balance gives up past 6 lines (Chrome), and this runs longer */
+main p,main li,footer p,summary .t{text-wrap:pretty}.say,.lsrc,.note{text-wrap:balance}   /* no lone word on a last line; the script below binds the last two words for browsers without these */
 .lic .amt{text-align:center;font-size:clamp(140px,28.6vw,520px)}
 /* SLOT DIGITS (price, 340+ languages): each digit is a reel that spins and stops left to right; the window is the band between the rules */
 :is(.amt,.lnum) .rl{display:inline-block;line-height:1;position:relative;vertical-align:top;overflow:hidden;height:.72em;margin:.14em -.4em;padding:0 .4em}   /* window by overflow, not clip-path: Safari does not clip the moving reel with clip-path */
@@ -488,20 +493,22 @@ html.ob-on{overflow:hidden}
 .ob-on .hmeta{opacity:var(--hm,0)}
 .ob-on #playground{opacity:var(--c,0);translate:0 calc((1 - var(--c,0)) * 24vh)}
 
-/* custom cursor (mouse only): a difference disc tuned so that on paper it reads as the ink brown (#fffef9 − #9c4234 = #63bcc5); over the carousel it grows and says Swipe */
-#cur{display:none}
+/* custom cursor (mouse only): two discs, like the ink dot: "difference" with 252 (252−x) then plus-lighter (119,37,0) swap paper ↔ ink exactly,
+   so on either palette the disc reads as the other colour and text under it flips too. Without plus-lighter: one difference disc (#d7dfc8 − #9c4234 = #3b9d94), solid on the inverse */
+#cur,#cur2{display:none}
 @media (hover:hover) and (pointer:fine){
 html.cc,html.cc *{cursor:none!important}
 html.cc textarea,html.cc input:not([type=range]){cursor:text!important}
-html.cc #cur{display:grid;place-items:center;position:fixed;left:0;top:0;z-index:70;pointer-events:none;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#63bcc5;mix-blend-mode:difference;opacity:0;
+html.cc :is(#cur,#cur2){display:grid;place-items:center;position:fixed;left:0;top:0;z-index:70;pointer-events:none;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#3b9d94;mix-blend-mode:difference;opacity:0;
  transition:width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1),margin .45s cubic-bezier(.2,.8,.2,1),opacity .2s,scale .2s}
 html.cc #cur span{font:600 var(--S)/1 var(--d);text-transform:uppercase;letter-spacing:.05em;color:#000;white-space:nowrap;opacity:0;transform:scale(.5);transition:opacity .2s,transform .35s cubic-bezier(.2,.8,.2,1)}
-html.cc #cur.on{opacity:1}
-html.cc #cur.ln{width:26px;height:26px;margin:-13px 0 0 -13px}
-html.cc #cur.sw{width:96px;height:96px;margin:-48px 0 0 -48px}
+html.cc :is(#cur,#cur2).on{opacity:1}
+html.cc :is(#cur,#cur2).ln{width:26px;height:26px;margin:-13px 0 0 -13px}
+html.cc :is(#cur,#cur2).sw{width:96px;height:96px;margin:-48px 0 0 -48px}
 html.cc #cur.sw span{opacity:1;transform:none;transition-delay:.08s}
-html.cc #cur.dn{scale:.85}
-html.cc #cur.tx{opacity:0}
+html.cc :is(#cur,#cur2).dn{scale:.85}
+html.cc :is(#cur,#cur2).tx{opacity:0}
+html.cc2 #cur{background:rgb(252 252 252)}html.cc2 #cur2{background:rgb(119 37 0);mix-blend-mode:plus-lighter}
 }
 
 /* floating section jumps while inside the long glyph set: back up to the tester, on to the families */
@@ -909,7 +916,8 @@ void main(){vec2 s=vec2(gl_FragCoord.x/uDpr-uRes.x*.5,uRes.y*.5-gl_FragCoord.y/u
   for(int k=0;k<NK;k++){float an=float(i*NK+k)*2.39996;vec2 o=vec2(cos(an),sin(an))*br*sqrt((float(k)+.5)/float(NK));
    acc+=tex(bend(q+o,amt,disp),id,lod)*w;wsum+=w;}}
  vec3 c=acc/wsum;c=mix(c,c*1.08,amt);float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,1.+.2*amt);
- gl_FragColor=vec4(clamp(c,0.,1.),1.)*cov;}`;
+ float u=min(gl_FragCoord.x/uDpr,uRes.x-gl_FragCoord.x/uDpr)/(uRes.x*.15),tn=u<1.?.35*(1.-u)*min(1.,(1.-u)/.8):0.;   /* same curve the CSS edge wash had (35% → 0 across 15%, masked from 20%) */
+ gl_FragColor=vec4(clamp(c,0.,1.),1.)*cov*(1.-tn);}`;
   const sh=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x};
   let pr;try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw gl.getProgramInfoLog(pr)}catch(e){console.warn("carousel gl",e);return null}
   gl.useProgram(pr);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
@@ -1120,11 +1128,13 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
 <script>
 (()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
  const R=document.documentElement,c=document.createElement('div');c.id='cur';c.setAttribute('aria-hidden','true');document.body.appendChild(c);R.classList.add('cc');
+ const c2=CSS.supports('mix-blend-mode','plus-lighter')?document.createElement('div'):null;   /* the second disc of the exact swap: follows the first one's position and state */
+ if(c2){c2.id='cur2';c2.setAttribute('aria-hidden','true');document.body.appendChild(c2);R.classList.add('cc2');new MutationObserver(()=>{c2.className=c.className}).observe(c,{attributes:true,attributeFilter:['class']})}
  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;let x=0,y=0,tx=0,ty=0,raf=0;
  function state(t){t=t instanceof Element?t:null;   /* no "Swipe" bubble over the carousel any more: the scroll turns it */
   c.classList.toggle('ln',!!(t&&t.closest('a,button,summary,label,input[type=range],.gl button,[role=button]')));
   c.classList.toggle('tx',!!(t&&t.closest('textarea,input:not([type=range]),[contenteditable=true]')))}
- function tick(){const k=red?1:.3;x+=(tx-x)*k;y+=(ty-y)*k;c.style.translate=`${x.toFixed(1)}px ${y.toFixed(1)}px`;raf=Math.abs(tx-x)+Math.abs(ty-y)>.2?requestAnimationFrame(tick):0}
+ function tick(){const k=red?1:.3;x+=(tx-x)*k;y+=(ty-y)*k;c.style.translate=`${x.toFixed(1)}px ${y.toFixed(1)}px`;if(c2)c2.style.translate=c.style.translate;raf=Math.abs(tx-x)+Math.abs(ty-y)>.2?requestAnimationFrame(tick):0}
  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;
   if(!c.classList.contains('on')){x=tx;y=ty;c.classList.add('on')}
   state(e.target);if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
@@ -1254,6 +1264,14 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
  requestAnimationFrame(()=>{upd();requestAnimationFrame(()=>R.classList.add('tr'))})})();
 </script>
 <script>
+/* no lone word on a last line, in every browser: the last two words of each text block are bound with a no-break space */
+(()=>{for(const el of document.querySelectorAll('main p,main li,footer p,summary .t')){if(el.closest('.lnum,.amt,.word,.hmeta')||el.querySelector('p,li,div'))continue;
+ const w=el.textContent.trim().split(/[ \t\n]+/);if(w.length<3||w[w.length-1].length+w[w.length-2].length>22)continue;
+ const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];let t;while(t=tw.nextNode())ns.push(t);
+ let word=false;out:for(let i=ns.length-1;i>=0;i--){const x=ns[i].data;for(let j=x.length-1;j>=0;j--){const sp=x[j]===' '||x[j]==='\n'||x[j]==='\t';
+  if(!sp){word=true;continue}if(!word)continue;let k=j;while(k>0&&/[ \t\n]/.test(x[k-1]))k--;ns[i].data=x.slice(0,k)+'\u00a0'+x.slice(j+1);break out}}}})();
+</script>
+<script>
 /* license price and the 340+ language count as slot machines: the reels roll each time the price comes into view, stopping left to right. */
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(const amt of document.querySelectorAll('.lic .amt>span,#languages .lnum')){
  const txt=amt.textContent.trim();amt.setAttribute('aria-label',txt);amt.textContent='';const reels=[];
@@ -1272,27 +1290,25 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
 </script>
 <script>
 /* Ink-dot switch for the page inverse: a dot opens in the middle of the screen and spreads until it fills it.
-   Inside the dot every pixel already shows the other palette, because the swap is exact: white "difference" gives
-   255−x, then adding (156,65,46) maps paper #fffef9 ↔ ink #9c4234 and every mix of the two in between. The page
+   Inside the dot every pixel already shows the other palette, because the swap is exact: a near-white (252) "difference" gives
+   252−x, then adding (119,37,0) maps paper #d7dfc8 ↔ ink #9c4234 (252 = the difference that makes the swap exact in all three channels) and every mix of the two in between. The page
    underneath stays live (scrolling, animation); when the dot covers the screen the real colours swap in the same frame
    and the dot goes away. Without blend support or with reduced motion the colours simply fade. */
-(()=>{const R=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches||!CSS.supports('mix-blend-mode','plus-lighter'))return;
+(()=>{const R=document.documentElement;const INKDOT=true;
+ if(!INKDOT||matchMedia('(prefers-reduced-motion: reduce)').matches||!CSS.supports('mix-blend-mode','plus-lighter'))return;
  const L=['a','b'].map(k=>{const d=document.createElement('canvas');d.className='swp '+k;d.setAttribute('aria-hidden','true');document.body.appendChild(d);return d}),
   car=document.querySelector('.car'),[ca,cb]=L.map(c=>c.getContext('2d'));
- /* the carousel sits above the blend layers (so the posters keep their colours): behind its posters it gets the same picture,
-    old paper with the new paper showing through the dot and its ASCII rim, cut from the same mask */
- const cc=car&&document.createElement('canvas'),cx2=cc&&cc.getContext('2d'),tmp=document.createElement('canvas'),tx=tmp.getContext('2d');
- if(cc){cc.className='ccv';cc.setAttribute('aria-hidden','true');car.prepend(cc)}
- function carPaint(np,op){if(!cc)return;const b=car.getBoundingClientRect();if(b.bottom<=0||b.top>=innerHeight)return;
-  const w=Math.round(b.width*dpr),h=Math.round(b.height*dpr);if(cc.width!==w||cc.height!==h){cc.width=w;cc.height=h;tmp.width=w;tmp.height=h}
-  tx.globalCompositeOperation='source-over';tx.clearRect(0,0,w,h);{const sx=Math.round(b.left*dpr),sy=Math.round(b.top*dpr),x0=Math.max(0,sx),y0=Math.max(0,sy),x1=Math.min(L[0].width,sx+w),y1=Math.min(L[0].height,sy+h);if(x1>x0&&y1>y0)tx.drawImage(L[0],x0,y0,x1-x0,y1-y0,x0-sx,y0-sy,x1-x0,y1-y0)}   /* Safari draws nothing if the source rect leaves the canvas: copy only the on-screen part */tx.globalCompositeOperation='source-in';tx.fillStyle=np;tx.fillRect(0,0,w,h);
-  cx2.fillStyle=op;cx2.fillRect(0,0,w,h);cx2.drawImage(tmp,0,0)}
+ /* the carousel sits above the blend layers so the posters keep their colours; it is see-through, so the page behind it swaps like
+    the rest. Lifted, it would also cover the sticky header: clip it to below the header, as the header normally hides it */
+ const hd=document.querySelector('.top');
+ function clipCar(){if(!car)return;const b=car.getBoundingClientRect(),k=hd?Math.ceil(hd.getBoundingClientRect().bottom-b.top):0;
+  const v=k>0&&b.bottom>0?`inset(${Math.min(k,Math.ceil(b.height))}px 0 0 0)`:'';if(car.style.clipPath!==v)car.style.clipPath=v}
  /* the dot's rim is ASCII instead of a blur: across the rim band each grid cell holds a character, heavy ones on the inner side
     thinning to dots on the outer side. Both blend layers draw the very same shapes, so inside every character the swap is exact. */
  const RAMP='@#8%&$*+=~-:·.',GL=[];let cell=0,dpr=1,W0=0,H0=0;
  function atlas(){cell=Math.round(Math.max(10,Math.min(16,innerWidth/90)));GL.length=0;
   for(const ch of RAMP){const g=document.createElement('canvas'),z=Math.ceil(cell*dpr);g.width=g.height=z;const x=g.getContext('2d');
-   x.fillStyle='#fff';x.font=`700 ${(cell*1.18*dpr).toFixed(1)}px ${getComputedStyle(R).getPropertyValue('--d')||'sans-serif'}`;x.textAlign='center';x.textBaseline='middle';
+   x.fillStyle='rgb(252,252,252)';x.font=`700 ${(cell*1.18*dpr).toFixed(1)}px ${getComputedStyle(R).getPropertyValue('--d')||'sans-serif'}`;x.textAlign='center';x.textBaseline='middle';
    x.fillText(ch,z/2,z/2+cell*.06*dpr);GL.push(g)}}
  const hash=(i,j)=>{let h=(i*374761393+j*668265263)^0x5bf03635;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296};
  /* the spread is made of the grid itself: each cell gets a coverage v from its distance to the centre, pushed in and out by smooth
@@ -1300,7 +1316,7 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
     from heavy to light, and the rim's characters re-roll now and then. */
  const vn=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,u=fx*fx*(3-2*fx),w=fy*fy*(3-2*fy);
   const a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);return a+(b-a)*u+(c-a)*w+(a-b-c+d)*u*w};
- function draw(cx,cy,r,F,tt=0){const w=L[0].width,h=L[0].height;ca.setTransform(1,0,0,1,0,0);ca.clearRect(0,0,w,h);ca.fillStyle='#fff';const D=v=>Math.round(v*cell*dpr);   /* whole device pixels: no hairline seams between rows */
+ function draw(cx,cy,r,F,tt=0){const w=L[0].width,h=L[0].height;ca.setTransform(1,0,0,1,0,0);ca.clearRect(0,0,w,h);ca.fillStyle='rgb(252,252,252)';const D=v=>Math.round(v*cell*dpr);   /* whole device pixels: no hairline seams between rows */
   const n=GL.length,A=F*1.3,cols=Math.ceil(W0/cell),rows=Math.ceil(H0/cell),tk=Math.floor(tt/110);
   for(let j=0;j<rows;j++){const y=(j+.5)*cell,Y0=D(j),Yh=D(j+1)-Y0;let run=-1;
    for(let i=0;i<=cols;i++){let v=-1;
@@ -1309,16 +1325,16 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
     if(v>=1){if(run<0)run=i;continue}
     if(run>=0){ca.fillRect(D(run),Y0,D(i)-D(run),Yh);run=-1}
     if(v>0){const k=Math.min(n-1,Math.max(0,Math.floor((1-v)*n+(hash(i*7+tk,j*13)-.5)*2.2)));ca.drawImage(GL[k],D(i),Y0,D(i+1)-D(i),Yh)}}}
-  cb.setTransform(1,0,0,1,0,0);cb.globalCompositeOperation='copy';cb.drawImage(L[0],0,0);cb.globalCompositeOperation='source-in';cb.fillStyle='#9c412e';cb.fillRect(0,0,w,h);cb.globalCompositeOperation='source-over'}
+  cb.setTransform(1,0,0,1,0,0);cb.globalCompositeOperation='copy';cb.drawImage(L[0],0,0);cb.globalCompositeOperation='source-in';cb.fillStyle='#772500';cb.fillRect(0,0,w,h);cb.globalCompositeOperation='source-over'}
  const T=1100,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let busy=false,want=false;
  function run(){if(want===R.classList.contains('inv')){busy=false;window.ZBUSY=false;dispatchEvent(new Event('zswap-done'));return}
   busy=true;window.ZBUSY=true;const W=innerWidth,H=innerHeight,F=Math.max(48,Math.min(W,H)*.16),far=Math.hypot(W,H)/2+F*2.3+40,t0=performance.now(),to=want;
   const nd=Math.min(devicePixelRatio||1,1.5);if(nd!==dpr||W!==W0||H!==H0||!GL.length){dpr=nd;W0=W;H0=H;L.forEach(c=>{c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)});atlas()}
-  const np=to?'#9c4234':'#fffef9',op=to?'#fffef9':'#9c4234';draw(W/2,H/2,0,F);carPaint(np,op);R.classList.add('dot');
+  draw(W/2,H/2,0,F);clipCar();R.classList.add('dot');
   const f=now=>{const p=Math.min(1,(now-t0)/T),r=6+ease(p)*(far-6),fb=Math.min(F,r*.5+8);draw(W/2,H/2,r,fb,now-t0);
-   carPaint(np,op);
+   clipCar();
    if(p<1)return requestAnimationFrame(f);
-   R.classList.add('sw');R.classList.toggle('inv',to);R.classList.remove('dot');   /* buttons and switches have their own colour transitions: without .sw they would fade from the old palette after the dot has already shown the new one */
+   R.classList.add('sw');R.classList.toggle('inv',to);R.classList.remove('dot');if(car)car.style.clipPath='';   /* buttons and switches have their own colour transitions: without .sw they would fade from the old palette after the dot has already shown the new one */
    requestAnimationFrame(()=>requestAnimationFrame(()=>{R.classList.remove('sw');getComputedStyle(R).color;   /* transitions back on (and applied) before any entrance starts */busy=false;
     if(want!==R.classList.contains('inv'))run();else{window.ZBUSY=false;dispatchEvent(new Event('zswap-done'))}}))};
   requestAnimationFrame(f)}
