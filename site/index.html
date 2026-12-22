@@ -635,7 +635,7 @@ CHỮ ĐẸP</textarea>
  <div class="g">
   <div class="amt rule"><span class="scrub">$229</span></div>
   <p class="offer" data-until="2027-02-03T00:00:00+07:00"><b>$68.70 with code ZENDS70</b><span>70% off through 2 Feb 2027</span></p>
-  <script>{const o=document.querySelector('.offer');if(o&&Date.now()>=Date.parse(o.dataset.until))o.remove()}</script>
+  <script>{const o=document.querySelector('.offer');if(o){const u=Date.parse(o.dataset.until),chk=()=>{if(Date.now()<u)return;o.remove();clearInterval(iv);removeEventListener('visibilitychange',chk)},iv=setInterval(chk,30000);addEventListener('visibilitychange',chk);chk()}}</script>
   <div class="lmeta"><span>USD, one - time</span><span>Both families · 16 styles</span><span>OTF, TTF, WOFF2, variable</span></div>
   <ul>
    <li>Print, packaging, logos</li><li>Web, apps, video</li><li>Unlimited users</li><li>Free updates forever</li>
