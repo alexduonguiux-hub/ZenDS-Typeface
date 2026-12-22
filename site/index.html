@@ -463,6 +463,10 @@ main p,main li,footer p,summary .t{text-wrap:pretty}.say,.lsrc,.note{text-wrap:b
 .scrub{font-weight:400;font-variation-settings:'wght' var(--w,600),'slnt' var(--sk,0)}
 .fam.pin .f .L>span{transform:none}
 .fam.pin .f .L .lt{display:inline-block;transform:translateY(calc(var(--o,0)*112%));will-change:transform}
+/* launch offer: plain text under the price; the script beside it removes it once data-until has passed */
+.lic .offer{grid-column:1/13;display:flex;flex-direction:column;align-items:center;gap:14px;margin:36px 0 0;text-align:center}
+.lic .offer b{font-size:var(--M);line-height:1;font-weight:600;letter-spacing:0;text-box:trim-both cap alphabetic}
+.lic .offer span{line-height:1;text-box:trim-both cap alphabetic}
 .lic .lmeta{display:flex;flex-direction:column;align-items:center;gap:4px;line-height:24px;margin:32px 0 40px;font-feature-settings:"case" 1}
 .lic .lmeta span{text-box:trim-both cap alphabetic;font-feature-settings:"case" 1}
 .lic ul{display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -630,6 +634,8 @@ CHỮ ĐẸP</textarea>
  <div class="sh"><h2 id="lc-h">License</h2></div>
  <div class="g">
   <div class="amt rule"><span class="scrub">$229</span></div>
+  <p class="offer" data-until="2027-02-03T00:00:00+07:00"><b>$68.70 with code ZENDS70</b><span>70% off through 2 Feb 2027</span></p>
+  <script>{const o=document.querySelector('.offer');if(o&&Date.now()>=Date.parse(o.dataset.until))o.remove()}</script>
   <div class="lmeta"><span>USD, one - time</span><span>Both families · 16 styles</span><span>OTF, TTF, WOFF2, variable</span></div>
   <ul>
    <li>Print, packaging, logos</li><li>Web, apps, video</li><li>Unlimited users</li><li>Free updates forever</li>
@@ -1035,7 +1041,7 @@ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){co
 const watch=(sel,step=0)=>document.querySelectorAll(sel).forEach((el,i)=>{if(step)el.style.setProperty('--d0',(i%8)*step+'s');io.observe(el)});
 watch('.sh');document.querySelectorAll('#faq .sh,#languages .sh').forEach(e=>{io.unobserve(e);e.classList.add('in')});
 const up=(sel,step)=>{document.querySelectorAll(sel).forEach(e=>e.classList.add('up'));watch(sel,step)};
-up('.fam .f',.15);up('.lic li',.1);up('.lmeta',0);up('.lic .acts',0);   /* FAQ has no entrance: the background change is its entrance */
+up('.fam .f',.15);up('.lic li',.1);up('.offer',0);up('.lmeta',0);up('.lic .acts',0);   /* FAQ has no entrance: the background change is its entrance */
 const ls=[...document.querySelectorAll('.word span span')];
 let tk=0,lk=-1;const tick=()=>{tk=0;const y=scrollY,h=R.scrollHeight-innerHeight;
  const k=Math.min(1,y/(innerHeight*.9));if(k===lk)return;lk=k;ls.forEach((l,i)=>{l.style.transform=k?`translateY(${-k*(i%2?.05:.12)}em)`:'';l.style.opacity=k?1-k*.8:''})};
