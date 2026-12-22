@@ -16,6 +16,14 @@
  if(location.hash)return;const top=()=>scrollTo(0,0);top();document.addEventListener('DOMContentLoaded',top);
  addEventListener('load',()=>{top();requestAnimationFrame(top);setTimeout(top,120)});
  addEventListener('pageshow',e=>{if(!e.persisted)top()});document.fonts&&document.fonts.ready.then(()=>{if(scrollY<innerHeight*.5)top()})})();</script>
+<script>/* a phone's address bar shrinks and grows the window while you scroll. Anything laid out from the screen height reads ZVH():
+   on touch screens the small viewport (100svh) or, with 'l', the large one (100lvh): both hold still while the bars move.
+   Desktop: the window height. ZRZ(fn): a resize handler that ignores height-only changes on touch screens. */
+(()=>{const touch=matchMedia('(hover:none)').matches,P={},V={},Wd={};
+ window.ZVH=(k='s')=>{if(!touch)return innerHeight;if(innerWidth!==Wd[k]||!V[k]){Wd[k]=innerWidth;let p=P[k];
+   if(!p){p=P[k]=document.createElement('div');p.setAttribute('aria-hidden','true');p.style.cssText=`position:fixed;left:0;top:0;width:1px;height:100vh;height:100${k}vh;visibility:hidden;pointer-events:none;z-index:-9`}
+   if(!p.isConnected)(document.body||document.documentElement).appendChild(p);const v=p.getBoundingClientRect().height;V[k]=v>100?v:innerHeight}return V[k]};
+ window.ZRZ=f=>{let w=innerWidth;addEventListener('resize',()=>{if(touch&&innerWidth===w)return;w=innerWidth;f()})}})();</script>
 <script>/* intro: decide before first paint (skipped for deep links and reduced motion) */
 (()=>{if(location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.classList.add('ob-on')})();
 (()=>{const R=document.documentElement;if(!R.classList.contains('ob-on')&&(!location.hash||/^#(top|playground|languages|license)$/.test(location.hash)))R.classList.add('inv')})();   /* the intro itself stays on paper */</script>
@@ -39,7 +47,7 @@
 html.inv{--ink:#d7dfc8;--paper:#9c4234;--shade:color-mix(in srgb,var(--ink) 86%,#000)}
 /* active toggle: lighter than the paper; on the inverse its exact swap partner (252−x+(119,37,0)), so the ink dot needs no jump */
 html.inv{--side-bg:#842f13}
-.swp{position:fixed;left:0;top:0;width:100%;height:100%;z-index:65;pointer-events:none;display:none}
+.swp{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:65;pointer-events:none;display:none}
 html.dot .swp{display:block}html.sw *,html.sw *::before,html.sw *::after{transition:none!important}html.dot .car{position:relative;z-index:66}html.dot .car::before,html.dot .car::after{background:none}   /* the carousel sits above the dot but is see-through: around its posters the page shows the very same blend as everywhere else (no painted copy, so no seam if a browser blends a shade off) */   /* posters are photos: keep them above the dot so it doesn't recolour them */
 .swp.a{--c:rgb(252 252 252);mix-blend-mode:difference}.swp.b{--c:rgb(119 37 0);mix-blend-mode:plus-lighter}   /* two separate layers: a wrapper would isolate the blend */
 html.tr.nt{transition:none}   /* the ASCII wipe does the change; the colour fade is only the fallback */
@@ -428,7 +436,7 @@ html.dot #playground.pin>.g{z-index:66;pointer-events:none}html.dot #playground.
 /* families: ASCII field set in ZenDS behind the big words */
 .fam .fstage{position:relative}
 .asc{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block;opacity:var(--al,.3)}
-.asc.fly{position:fixed;z-index:-1}   /* the ZEN logo that travels from Families to the end of License: above the page colour, under all content */
+.asc.fly{position:fixed;z-index:-1;bottom:auto;height:100vh;height:100lvh}   /* the tallest screen: never stretched and redrawn as the address bar moves */   /* the ZEN logo that travels from Families to the end of License: above the page colour, under all content */
 .fam .fstage>.g,.fam .fstage>.fidx{position:relative;z-index:1}
 .fam.pin .fstage>.fidx{position:absolute}
 #ob .asc{z-index:0;opacity:calc((1 - var(--c,0))*var(--al,.42))}#ob svg,#obax{z-index:1}
@@ -672,8 +680,8 @@ const pr=(a,b,v)=>{$(a).setAttribute('aria-pressed',v);$(b).setAttribute('aria-p
 function fit(){for(const el of document.querySelectorAll('.fit')){const p=el.parentElement,cs=getComputedStyle(p);const w=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);el.style.animation='none';const v=el.style.fontVariationSettings;if(el.classList.contains('b'))el.style.fontVariationSettings="'wght' 700";el.style.fontSize='100px';el.style.fontSize=(100*w/el.getBoundingClientRect().width*0.995)+'px';el.style.animation='';el.style.fontVariationSettings=v}capHero()}
 /* the hero never grows past one screen: shrink ZENDS until everything fits */
 /* the hero takes the first screen less a peek of the carousel: its top 40% shows on every device */
-function heroPeek(){const h=document.querySelector('.hero'),car=$('car'),pg=$('playground');if(!h||!car||!pg)return 0;if(innerWidth<=600&&pg.classList.contains('pin')){h.style.minHeight='0px';const hh=h.offsetHeight,gap=parseFloat(getComputedStyle(pg).paddingTop)||0,ch=car.offsetHeight;   /* gap from the layout, not the screen: the intro slides the playground down 24vh while it runs */const T=Math.max(0,(innerHeight-48-hh-gap-ch)/2);h.style.minHeight=(hh+T).toFixed(1)+'px';return gap+ch}const peek=car.getBoundingClientRect().top-h.getBoundingClientRect().bottom+car.offsetHeight*.4;h.style.minHeight=`max(0px,calc(100svh - ${(48+peek).toFixed(1)}px))`;return peek}
-function capHero(){const h=document.querySelector('.hero'),wf=$('wfit');if(!h||!wf)return;const hb=()=>h.style.setProperty('--hb',parseFloat(wf.style.fontSize)*.4+'px');hb();const peek=heroPeek();if(innerWidth<=600)return;const avail=innerHeight-48-peek;for(let i=0;i<3;i++){const last=h.lastElementChild.getBoundingClientRect(),top=h.getBoundingClientRect().top;const need=last.bottom-top+parseFloat(getComputedStyle(h).paddingBottom);const over=need-avail;if(over<=0)break;const fs=parseFloat(wf.style.fontSize);wf.style.fontSize=Math.max(60,fs-over/(0.84+.4*.8)-1)+'px';hb()}}
+function heroPeek(){const h=document.querySelector('.hero'),car=$('car'),pg=$('playground');if(!h||!car||!pg)return 0;if(innerWidth<=600&&pg.classList.contains('pin')){h.style.minHeight='0px';const hh=h.offsetHeight,gap=parseFloat(getComputedStyle(pg).paddingTop)||0,ch=car.offsetHeight;   /* gap from the layout, not the screen: the intro slides the playground down 24vh while it runs */const T=Math.max(0,(ZVH()-48-hh-gap-ch)/2);h.style.minHeight=(hh+T).toFixed(1)+'px';return gap+ch}const peek=car.getBoundingClientRect().top-h.getBoundingClientRect().bottom+car.offsetHeight*.4;h.style.minHeight=`max(0px,calc(100svh - ${(48+peek).toFixed(1)}px))`;return peek}
+function capHero(){const h=document.querySelector('.hero'),wf=$('wfit');if(!h||!wf)return;const hb=()=>h.style.setProperty('--hb',parseFloat(wf.style.fontSize)*.4+'px');hb();const peek=heroPeek();if(innerWidth<=600)return;const avail=ZVH()-48-peek;for(let i=0;i<3;i++){const last=h.lastElementChild.getBoundingClientRect(),top=h.getBoundingClientRect().top;const need=last.bottom-top+parseFloat(getComputedStyle(h).paddingBottom);const over=need-avail;if(over<=0)break;const fs=parseFloat(wf.style.fontSize);wf.style.fontSize=Math.max(60,fs-over/(0.84+.4*.8)-1)+'px';hb()}}
 const fro=new ResizeObserver(fit);fro.observe(document.body);heroPeek();{let pw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==pw){pw=innerWidth;heroPeek()}})}/* the mobile address bar changes the height on scroll: ignore that */if($('car'))new ResizeObserver(()=>{heroPeek();capHero()}).observe($('car'));{const w=document.querySelector('.hero .word');if(w)new ResizeObserver(()=>heroPeek()).observe(w)}   /* the word is measured once its webfont arrives (fonts.ready can resolve before the load even starts) */document.fonts.ready.then(fit);
 
 /* section index follows scroll */
@@ -699,7 +707,7 @@ function paint(){
 $('wg').addEventListener('input',e=>{tt.classList.remove('sl');st.w=+e.target.value;paint()});
 $('sz').addEventListener('input',e=>{st.z=+e.target.value;st.zt=true;paint()});
 function reZ(){const z=autoZ();if(!st.zt&&st.z!==z){st.z=z;$('sz').value=st.z;paint()}else if(st.z>+$('sz').max){st.z=+$('sz').max;$('sz').value=st.z;paint()}else{$('sz').value=st.z;grow()}}
-addEventListener('resize',reZ);if($('word'))new ResizeObserver(reZ).observe($('word'));document.fonts&&document.fonts.ready.then(reZ);
+ZRZ(reZ);if($('word'))new ResizeObserver(reZ).observe($('word'));document.fonts&&document.fonts.ready.then(reZ);
 tt.addEventListener('transitionend',grow);document.fonts&&document.fonts.ready.then(grow);
 $('f-d').onclick=()=>{st.fam='d';paint()};$('f-r').onclick=()=>{st.fam='r';paint()};
 $('ss-on').onclick=()=>{st.ss=true;paint()};$('ss-off').onclick=()=>{st.ss=false;paint()};
@@ -805,7 +813,7 @@ new ResizeObserver(placeMetrics).observe(document.querySelector('.gfig'));docume
  const fs=[...sec.querySelectorAll('.f')],n=fs.length,fi=document.getElementById('fi');if(n<2)return;
  sec.classList.add('pin');sec.style.setProperty('--n',n);
  const ss=x=>x<=0?0:x>=1?1:x*x*(3-2*x);let raf=0;
- function upd(){raf=0;const r=sec.getBoundingClientRect(),span=r.height-innerHeight;
+ function upd(){raf=0;const r=sec.getBoundingClientRect(),span=r.height-ZVH();
   const p=Math.min(1,Math.max(0,-r.top/Math.max(1,span)))*(n-1);           /* 0 … n−1 */
   fs.forEach((f,i)=>{const d=p-i;                                             /* <0 coming, >0 gone */
    const o=d<=0?ss(Math.min(1,(-d-.3)/.4))*1:-ss(Math.min(1,(d-.3)/.4));      /* hold ±.3 around its own step, slide in .4 */
@@ -964,10 +972,10 @@ void main(){vec2 s=vec2(gl_FragCoord.x/uDpr-uRes.x*.5,uRes.y*.5-gl_FragCoord.y/u
  /* pinned: the ring turns through every poster once across the section's extra scroll; drag still adds its own turn on top */
  const sec=document.getElementById('playground'),pin=!red&&!!sec;
  let stk=48,span=1,pt=24;
- function pinSize(){if(!pin)return;const H=innerHeight,ch=car.offsetHeight;stk=Math.round(48+Math.max(0,(H-48-ch)/2));   /* whole pixels: Safari leaves a hairline at a half-pixel sticky edge */span=H*(innerWidth<700?1.2:1.4);
+ function pinSize(){if(!pin)return;const H=ZVH(),ch=car.offsetHeight;stk=Math.round(48+Math.max(0,(H-48-ch)/2));   /* whole pixels: Safari leaves a hairline at a half-pixel sticky edge */span=H*(innerWidth<700?1.2:1.4);
   pt=parseFloat(getComputedStyle(sec).paddingTop)||0;sec.style.setProperty('--stk',stk.toFixed(1)+'px');sec.style.setProperty('--sp',span.toFixed(0)+'px')}
  if(pin){sec.classList.add('pin');const sp=document.createElement('div');sp.className='pinsp';sp.setAttribute('aria-hidden','true');sec.appendChild(sp);pinSize();
-  new ResizeObserver(()=>{pinSize();scr()}).observe(car);addEventListener('resize',()=>{pinSize();scr()})}
+  new ResizeObserver(()=>{pinSize();scr()}).observe(car);ZRZ(()=>{pinSize();scr()})}
  function scr(){if(!pin)return;const r=sec.getBoundingClientRect();
   const p=Math.min(1,Math.max(0,(stk-(r.top+pt))/Math.max(1,span)));   /* 0 when the carousel reaches its hold, 1 when it lets go */const ns=p*360*P/N;   /* one pass of the posters: each one comes by once */if(ns!==sc){sc=ns;if(!raf)paint()}}
  addEventListener('scroll',scr,{passive:true});
@@ -1044,7 +1052,7 @@ const up=(sel,step)=>{document.querySelectorAll(sel).forEach(e=>e.classList.add(
 up('.fam .f',.15);up('.lic li',.1);up('.offer',0);up('.lmeta',0);up('.lic .acts',0);   /* FAQ has no entrance: the background change is its entrance */
 const ls=[...document.querySelectorAll('.word span span')];
 let tk=0,lk=-1;const tick=()=>{tk=0;const y=scrollY;   /* (no scrollHeight read: it forced a layout every scroll frame) */
- const k=Math.min(1,y/(innerHeight*.9));if(k===lk)return;lk=k;ls.forEach((l,i)=>{l.style.transform=k?`translateY(${-k*(i%2?.05:.12)}em)`:'';l.style.opacity=k?1-k*.8:''})};
+ const k=Math.min(1,y/(ZVH()*.9));if(k===lk)return;lk=k;ls.forEach((l,i)=>{l.style.transform=k?`translateY(${-k*(i%2?.05:.12)}em)`:'';l.style.opacity=k?1-k*.8:''})};
 addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:true});tick();})();
 </script>
 <script>
@@ -1064,7 +1072,7 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
  function frame(now){raf=0;const dt=Math.max(8,now-t),v=(scrollY-y)/dt;y=scrollY;t=now;
   const tk=-Math.min(10,Math.abs(v)*4),tb=Math.min(60,Math.abs(v)*30);
   sk+=(tk-sk)*(tk<sk?.35:.08);bump+=(tb-bump)*(tb>bump?.35:.08);   /* lean in fast, settle slowly */
-  const h=innerHeight,ks=sk.toFixed(2);   /* the lean goes on the scrubbed words only: set on <html> it restyled the whole page every scroll frame */
+  const h=ZVH(),ks=sk.toFixed(2);   /* the lean goes on the scrubbed words only: set on <html> it restyled the whole page every scroll frame */
   for(const e of W){const r=e.getBoundingClientRect();if(r.bottom<-50||r.top>h+50)continue;
    const c=Math.abs((r.top+r.bottom)/2-h/2)/(h*.55);
    e.style.setProperty('--sk',ks);e.style.setProperty('--w',Math.min(700,400+300*(1-ss(c))+bump).toFixed(1))}
@@ -1145,7 +1153,7 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
    if(!mq.matches&&!always[g[0]]){els.forEach(e=>e.style.fontSize='');continue}
    const box=els[0].parentElement,cs=getComputedStyle(box),cw=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
    const hw=parseFloat(getComputedStyle(document.getElementById('word')).fontSize);const fs=Math.min(hw*(mult[g[0]]||1),...els.map(e=>cw*.96/w700(e)));els.forEach(e=>e.style.fontSize=fs.toFixed(1)+'px')}}
- document.fonts.ready.then(run);addEventListener('resize',run);mq.addEventListener('change',run);{const wd=document.getElementById('word');if(wd)new ResizeObserver(()=>requestAnimationFrame(run)).observe(wd)}})();
+ document.fonts.ready.then(run);ZRZ(run);mq.addEventListener('change',run);{const wd=document.getElementById('word');if(wd)new ResizeObserver(()=>requestAnimationFrame(run)).observe(wd)}})();
 </script>
 <script>
 (()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
@@ -1265,12 +1273,12 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
  if(ob&&R.classList.contains('ob-on'))list.push([ob,mk(ob),{alpha:.42,size:.36,hs:.44,yaw0:-1.1,speed:.9}]);
  const lic=document.getElementById('license');
  /* progress of the trip: 0 when Families' top reaches mid-screen, 1 when License's bottom does */
- const trip=()=>{if(!fam||!lic)return -1;const a=fam.getBoundingClientRect().top,b=lic.getBoundingClientRect().bottom,m=innerHeight*.5;return (m-a)/Math.max(1,b-a)};
+ const trip=()=>{if(!fam||!lic)return -1;const a=fam.getBoundingClientRect().top,b=lic.getBoundingClientRect().bottom,m=ZVH()*.5;return (m-a)/Math.max(1,b-a)};
  if(fam){const fly=document.createElement('canvas');fly.className='asc fly';fly.setAttribute('aria-hidden','true');document.body.prepend(fly);
   list.push([document.querySelector('main')||document.body,fly,{alpha:.2,size:.4,hs:.46,scrollSpin:.0035,
   cy(){const p=Math.min(1,Math.max(0,trip()));return .24+.52*p},                                   /* drifts from the upper part of the screen to the lower */
   vis(){const p=trip();if(p<=0||p>=1)return 0;const e=x=>x*x*(3-2*x);return Math.min(e(Math.min(1,p/.05)),e(Math.min(1,(1-p)/.06)))},mix(){
-  const r=fam.getBoundingClientRect(),span=r.height-innerHeight;if(span<=1){const f=fam.querySelectorAll('.f');if(f[1]){const b=f[1].getBoundingClientRect();return b.top<innerHeight*.5?1:0}return 0}
+  const r=fam.getBoundingClientRect(),span=r.height-ZVH();if(span<=1){const f=fam.querySelectorAll('.f');if(f[1]){const b=f[1].getBoundingClientRect();return b.top<ZVH()*.5?1:0}return 0}
   const p=Math.min(1,Math.max(0,-r.top/span));const q=Math.min(1,Math.max(0,(p-.3)/.4));return q*q*(3-2*q)}}])}
  if(!touch)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight},{passive:true});
  Promise.all(FAM.flatMap(f=>WT.map(w=>document.fonts.load(`${w} 40px ${f}`)))).then(()=>document.fonts.ready).then(()=>{
@@ -1283,7 +1291,7 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
  let Q=[];const ready=el=>{const s=el.closest('main>section');return !window.ZBUSY&&(!s||R.classList.contains('inv')===INV.includes(s.id))};
  const flush=()=>{Q=Q.filter(q=>{if(!q.el.isConnected)return false;if(ready(q.el)){q.fn();return false}return true})};
  window.ZDEFER=(el,fn)=>{if(ready(el))fn();else Q.push({el,fn})};addEventListener('zswap-done',flush);
- function upd(){raf=0;const y=innerHeight*.5;let s=null;for(const e of S){const r=e.getBoundingClientRect();if(r.top<=y&&r.bottom>y){s=e;break}}
+ function upd(){raf=0;const y=ZVH()*.5;let s=null;for(const e of S){const r=e.getBoundingClientRect();if(r.top<=y&&r.bottom>y){s=e;break}}
   const on=(fly||!R.classList.contains('ob-on'))&&!!s&&INV.includes(s.id);if(on!==R.classList.contains('inv')&&!(window.ZSWAP&&ZSWAP(on)))R.classList.toggle('inv',on);if(Q.length)flush()}
  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);addEventListener('ob-out',upd);
  requestAnimationFrame(()=>{upd();requestAnimationFrame(()=>R.classList.add('tr'))})})();
@@ -1353,7 +1361,7 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
   cb.setTransform(1,0,0,1,0,0);cb.globalCompositeOperation='copy';cb.drawImage(L[0],0,0);cb.globalCompositeOperation='source-in';cb.fillStyle='#772500';cb.fillRect(0,0,w,h);cb.globalCompositeOperation='source-over'}
  const T=1100,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let busy=false,want=false;
  function run(){if(want===R.classList.contains('inv')){busy=false;window.ZBUSY=false;dispatchEvent(new Event('zswap-done'));return}
-  busy=true;window.ZBUSY=true;const W=innerWidth,H=innerHeight,F=Math.max(48,Math.min(W,H)*.16),far=Math.hypot(W,H)/2+F*2.3+40,t0=performance.now(),to=want;
+  busy=true;window.ZBUSY=true;const W=innerWidth,H=ZVH('l'),F=Math.max(48,Math.min(W,H)*.16),far=Math.hypot(W,H)/2+F*2.3+40,t0=performance.now(),to=want;
   const nd=Math.min(devicePixelRatio||1,1.5);if(nd!==dpr||W!==W0||H!==H0||!GL.length){dpr=nd;W0=W;H0=H;L.forEach(c=>{c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)});atlas()}
   draw(W/2,H/2,0,F);clipCar();R.classList.add('dot');
   const f=now=>{const p=Math.min(1,(now-t0)/T),r=6+ease(p)*(far-6),fb=Math.min(F,r*.5+8);draw(W/2,H/2,r,fb,now-t0);
