@@ -1043,7 +1043,7 @@ watch('.sh');document.querySelectorAll('#faq .sh,#languages .sh').forEach(e=>{io
 const up=(sel,step)=>{document.querySelectorAll(sel).forEach(e=>e.classList.add('up'));watch(sel,step)};
 up('.fam .f',.15);up('.lic li',.1);up('.offer',0);up('.lmeta',0);up('.lic .acts',0);   /* FAQ has no entrance: the background change is its entrance */
 const ls=[...document.querySelectorAll('.word span span')];
-let tk=0,lk=-1;const tick=()=>{tk=0;const y=scrollY,h=R.scrollHeight-innerHeight;
+let tk=0,lk=-1;const tick=()=>{tk=0;const y=scrollY;   /* (no scrollHeight read: it forced a layout every scroll frame) */
  const k=Math.min(1,y/(innerHeight*.9));if(k===lk)return;lk=k;ls.forEach((l,i)=>{l.style.transform=k?`translateY(${-k*(i%2?.05:.12)}em)`:'';l.style.opacity=k?1-k*.8:''})};
 addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:true});tick();})();
 </script>
@@ -1064,11 +1064,10 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
  function frame(now){raf=0;const dt=Math.max(8,now-t),v=(scrollY-y)/dt;y=scrollY;t=now;
   const tk=-Math.min(10,Math.abs(v)*4),tb=Math.min(60,Math.abs(v)*30);
   sk+=(tk-sk)*(tk<sk?.35:.08);bump+=(tb-bump)*(tb>bump?.35:.08);   /* lean in fast, settle slowly */
-  R.style.setProperty('--sk',sk.toFixed(2));
-  const h=innerHeight;
+  const h=innerHeight,ks=sk.toFixed(2);   /* the lean goes on the scrubbed words only: set on <html> it restyled the whole page every scroll frame */
   for(const e of W){const r=e.getBoundingClientRect();if(r.bottom<-50||r.top>h+50)continue;
    const c=Math.abs((r.top+r.bottom)/2-h/2)/(h*.55);
-   e.style.setProperty('--w',Math.min(700,400+300*(1-ss(c))+bump).toFixed(1))}
+   e.style.setProperty('--sk',ks);e.style.setProperty('--w',Math.min(700,400+300*(1-ss(c))+bump).toFixed(1))}
   if(Math.abs(sk)>.02||bump>.5||Math.abs(v)>.001)raf=requestAnimationFrame(frame)}
  const go=()=>{if(!raf)raf=requestAnimationFrame(frame)};
  addEventListener('scroll',go,{passive:true});addEventListener('resize',go);document.fonts&&document.fonts.ready.then(go);go()})();
@@ -1213,11 +1212,12 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
   c.width=Math.ceil((l+r)*sc)+pad*2;c.height=Math.ceil((a+d)*sc)+pad*2;x.font=`700 ${400*sc}px ${f}`;x.fillText(ZEN,pad+l*sc,pad+a*sc);
   const D=x.getImageData(0,0,c.width,c.height).data,w=c.width,h=c.height,A=new Uint8Array(w*h);for(let i=0;i<w*h;i++)A[i]=D[i*4+3]>127?1:0;
   const s=Math.max(w,h)/2;return {A,w,h,s,hx:w/2/s,hy:h/2/s}}
- function spin(host,cv,o){const ctx=cv.getContext('2d');let W=0,H=0,dpr=1,cell=14,cols=0,rows=0,atl=[],on=false,raf=0,yaw=o.yaw0||-.5,tx=0,ty=0,last=performance.now();
+ function spin(host,cv,o){const ctx=cv.getContext('2d');let W=0,H=0,dpr=1,cell=14,cols=0,rows=0,atl=[],on=false,raf=0,yaw=o.yaw0||-.5,tx=0,ty=0,last=performance.now(),
+   col='',colK=null,colT=0,pb=null;   /* tint colour read only around a page-colour change; pb: the box drawn last frame */
   function atlas(f,lv){const s=Math.ceil(cell*dpr),c=document.createElement('canvas');c.width=s*LV;c.height=s;const x=c.getContext('2d');
    x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';lv.forEach((g,i)=>{x.font=`${g.w} ${s*.92}px ${f}`;x.fillText(g.ch,i*s+s/2,s*.54)});return c}
   function setup(){const r=cv.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);
-   cell=innerWidth<600?10:innerWidth<1100?12:13;cols=Math.ceil(W/cell)+1;rows=Math.ceil(H/cell)+1;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+   cell=innerWidth<600?10:innerWidth<1100?12:13;cols=Math.ceil(W/cell)+1;rows=Math.ceil(H/cell)+1;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);pb=[0,0,cv.width,cv.height];
    atl=FAM.map((f,i)=>atlas(f,LVS[i]));draw(performance.now())}
   function draw(now){if(!atl.length)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(!red)yaw+=dt*(o.speed||.55);
    if(!touch){tx+=((mx-.5)*.7-tx)*.05;ty+=((my-.5)*.45-ty)*.05}                                   /* the pointer leans the logo */
@@ -1225,7 +1225,8 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
     m=o.mix?o.mix():0,K=Math.min(W*(o.size||.34),H*(o.hs||.5)),X0=W/2,Y0=H*(typeof o.cy==='function'?o.cy():o.cy||.5),hd=.2,s=Math.ceil(cell*dpr),z=cell*dpr,
     dx=-cp*sy,dy=sp,dz=cp*cy,                                                                   /* view ray (0,0,1) in object space: spin about its own upright, camera tilted */
     stp=.8*cell/K;
-   ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,cv.width,cv.height);ctx.globalAlpha=1;
+   const rr=1.13*K+cell,bx=Math.max(0,Math.floor((X0-rr)*dpr)),by=Math.max(0,Math.floor((Y0-rr)*dpr)),bw=Math.min(cv.width,Math.ceil((X0+rr)*dpr))-bx,bh=Math.min(cv.height,Math.ceil((Y0+rr)*dpr))-by;
+   ctx.globalCompositeOperation='source-over';if(pb)ctx.clearRect(pb[0],pb[1],pb[2],pb[3]);ctx.clearRect(bx,by,bw,bh);pb=[bx,by,bw,bh];ctx.globalAlpha=1;   /* only the logo's box, not the whole screen */
    for(let j=0;j<rows;j++){const v0=(j*cell-Y0)/K;if(Math.abs(v0)>1.15)continue;
     for(let i=0;i<cols;i++){const u0=(i*cell-X0)/K;if(u0*u0+v0*v0>1.25)continue;
      const f=m<=0?0:m>=1?1:((i/cols)*.6+(j/rows)*.4+.06*Math.sin(i*.9+j*.7))<m*1.12-.06?1:0,M=MK[f]||MK[0];
@@ -1246,9 +1247,10 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
      const lam=Math.max(0,vx*lx+ry*ly+vz*lz),v=.34+.7*lam,k=Math.min(LV-1,Math.floor(v*LV));
      ctx.drawImage(atl[f],k*s,0,s,s,Math.round(i*cell*dpr-z/2),Math.round(j*cell*dpr-z/2),s,s)}}
    ctx.globalCompositeOperation='source-in';const al=(o.alpha||.5)*(o.vis?o.vis():1);   /* tint at full strength, fade with CSS opacity: Safari ignores globalAlpha under source-in */
-   ctx.globalAlpha=1;ctx.fillStyle=getComputedStyle(host).color;ctx.fillRect(0,0,cv.width,cv.height);cv.style.setProperty('--al',al.toFixed(3));
+   ctx.globalAlpha=1;const ck=R.className;if(ck!==colK){colK=ck;colT=now+1500}if(now<colT||!col)col=getComputedStyle(host).color;ctx.fillStyle=col;ctx.fillRect(bx,by,bw,bh);cv.style.setProperty('--al',al.toFixed(3));
    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1}
-  function loop(now){raf=0;if(!on)return;draw(now);if(!red)raf=requestAnimationFrame(loop)}
+  const half=touch&&!!o.vis;   /* on phones the flying logo redraws at 30 fps: it turns slowly in coarse cells, and the scroll gets the other half of each frame */
+  function loop(now){raf=0;if(!on)return;if(!(half&&now-last<30))draw(now);if(!red)raf=requestAnimationFrame(loop)}
   const kick=()=>{if(on&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
   if(o.vis){let ls=scrollY;const gate=()=>{const v=o.vis();yaw+=(scrollY-ls)*(o.scrollSpin||0);ls=scrollY;   /* scrolling turns it too */
     on=v>0&&!document.hidden;cv.style.visibility=v>0?'visible':'hidden';if(on&&!W)setup();kick()};
