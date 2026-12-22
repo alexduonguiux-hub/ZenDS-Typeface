@@ -295,7 +295,7 @@ input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent;box
 .card{position:absolute;left:calc(var(--cw,300px)/-2);top:calc(var(--cw,300px)/-2);width:var(--cw,300px);height:var(--cw,300px);margin:0;transform:rotateY(calc(var(--i)*var(--st,22.5deg)*-1)) translateZ(calc(var(--R,600px)*-1)) translateY(var(--oy,0px)) rotate(var(--rz,0rad)) scale(var(--sc,1));backface-visibility:hidden}
 .card img{display:block;width:100%;height:100%;pointer-events:none}
 .glc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.car.gl .ring{opacity:0}
+.car.webgl .ring{opacity:0}
 
 .car::before,.car::after{content:"";position:absolute;top:0;bottom:0;width:15%;z-index:2;pointer-events:none;
  }
@@ -645,9 +645,9 @@ const pr=(a,b,v)=>{$(a).setAttribute('aria-pressed',v);$(b).setAttribute('aria-p
 function fit(){for(const el of document.querySelectorAll('.fit')){const p=el.parentElement,cs=getComputedStyle(p);const w=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);el.style.animation='none';const v=el.style.fontVariationSettings;if(el.classList.contains('b'))el.style.fontVariationSettings="'wght' 700";el.style.fontSize='100px';el.style.fontSize=(100*w/el.getBoundingClientRect().width*0.995)+'px';el.style.animation='';el.style.fontVariationSettings=v}capHero()}
 /* the hero never grows past one screen: shrink ZENDS until everything fits */
 /* the hero takes the first screen less a peek of the carousel: its top 40% shows on every device */
-function heroPeek(){const h=document.querySelector('.hero'),car=$('car'),pg=$('playground');if(!h||!car||!pg)return 0;if(innerWidth<=600&&pg.classList.contains('pin')){h.style.minHeight='0px';const hh=h.offsetHeight,gap=car.getBoundingClientRect().top-h.getBoundingClientRect().bottom,ch=car.offsetHeight;const T=Math.max(0,(innerHeight-48-hh-gap-ch)/2);h.style.minHeight=(hh+T).toFixed(1)+'px';return gap+ch}const peek=car.getBoundingClientRect().top-h.getBoundingClientRect().bottom+car.offsetHeight*.4;h.style.minHeight=`max(0px,calc(100svh - ${(48+peek).toFixed(1)}px))`;return peek}
+function heroPeek(){const h=document.querySelector('.hero'),car=$('car'),pg=$('playground');if(!h||!car||!pg)return 0;if(innerWidth<=600&&pg.classList.contains('pin')){h.style.minHeight='0px';const hh=h.offsetHeight,gap=parseFloat(getComputedStyle(pg).paddingTop)||0,ch=car.offsetHeight;   /* gap from the layout, not the screen: the intro slides the playground down 24vh while it runs */const T=Math.max(0,(innerHeight-48-hh-gap-ch)/2);h.style.minHeight=(hh+T).toFixed(1)+'px';return gap+ch}const peek=car.getBoundingClientRect().top-h.getBoundingClientRect().bottom+car.offsetHeight*.4;h.style.minHeight=`max(0px,calc(100svh - ${(48+peek).toFixed(1)}px))`;return peek}
 function capHero(){const h=document.querySelector('.hero'),wf=$('wfit');if(!h||!wf)return;const hb=()=>h.style.setProperty('--hb',parseFloat(wf.style.fontSize)*.4+'px');hb();const peek=heroPeek();if(innerWidth<=600)return;const avail=innerHeight-48-peek;for(let i=0;i<3;i++){const last=h.lastElementChild.getBoundingClientRect(),top=h.getBoundingClientRect().top;const need=last.bottom-top+parseFloat(getComputedStyle(h).paddingBottom);const over=need-avail;if(over<=0)break;const fs=parseFloat(wf.style.fontSize);wf.style.fontSize=Math.max(60,fs-over/(0.84+.4*.8)-1)+'px';hb()}}
-const fro=new ResizeObserver(fit);fro.observe(document.body);heroPeek();{let pw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==pw){pw=innerWidth;heroPeek()}})}/* the mobile address bar changes the height on scroll: ignore that */if($('car'))new ResizeObserver(()=>{heroPeek();capHero()}).observe($('car'));document.fonts.ready.then(fit);
+const fro=new ResizeObserver(fit);fro.observe(document.body);heroPeek();{let pw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==pw){pw=innerWidth;heroPeek()}})}/* the mobile address bar changes the height on scroll: ignore that */if($('car'))new ResizeObserver(()=>{heroPeek();capHero()}).observe($('car'));{const w=document.querySelector('.hero .word');if(w)new ResizeObserver(()=>heroPeek()).observe(w)}   /* the word is measured once its webfont arrives (fonts.ready can resolve before the load even starts) */document.fonts.ready.then(fit);
 
 /* section index follows scroll */
 const links=[...document.querySelectorAll('.top nav a')];
@@ -842,7 +842,7 @@ new ResizeObserver(placeMetrics).observe(document.querySelector('.gfig'));docume
  const all=[...ring.children],P=base.length,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let N=16,step=22.5,cw=300,Rr=600,off=0,mode=1,sc=0,A=0,a=0,v=0,target=null,drag=null,hover=false,last=performance.now(),idle=0,glr=null;
  function layout(){const W=car.clientWidth,small=W<700;N=small?P*Math.max(1,Math.round(12/P)):P*Math.max(1,Math.round(16/P));step=360/N;
-  const th=(small?30:36)*Math.PI/180,R=W/2/Math.tan(th);Rr=R;cw=2*R*Math.sin(Math.PI/N)*.93;
+  const th=(W<=600?20:small?30:36)*Math.PI/180,R=W/2/Math.tan(th);   /* phones: a wider ring, so each poster is ~1.6× bigger (sides run off the screen) */Rr=R;cw=2*R*Math.sin(Math.PI/N)*.93;
   car.style.setProperty('--R',R.toFixed(1)+'px');car.style.setProperty('--cw',cw.toFixed(1)+'px');car.style.setProperty('--st',step+'deg');
   off=cw*.13;   /* arrangement amplitude: 13% of a card */
   car.style.setProperty('--ch',(cw/Math.cos(th)*1.08+[0,2,4.4,0,0][mode]*off).toFixed(0)+'px');
@@ -916,7 +916,7 @@ void main(){vec2 s=vec2(gl_FragCoord.x/uDpr-uRes.x*.5,uRes.y*.5-gl_FragCoord.y/u
   const pl=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,2,gl.FLOAT,false,0,0);
   const U={};['uRes','uDpr','uR','uCw','uA','uStep','uP','uTex','uFov','uOff','uMode'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
   const tex=gl.createTexture();let dpr=1,W=0,H=0;
-  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();R.ok=false;car.classList.remove('gl');cv.remove()});
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();R.ok=false;car.classList.remove('webgl');cv.remove()});
   const R={ok:false,cv,
    size(){W=car.clientWidth;H=car.clientHeight;dpr=Math.min(devicePixelRatio||1,LITE?1.25:1.5);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);if(R.ok)R.draw()},
    draw(){gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uDpr,dpr);gl.uniform1f(U.uR,Rr);gl.uniform1f(U.uCw,cw);gl.uniform1f(U.uA,A*Math.PI/180);gl.uniform1f(U.uOff,off);gl.uniform1f(U.uMode,mode);
@@ -928,12 +928,12 @@ void main(){vec2 s=vec2(gl_FragCoord.x/uDpr-uRes.x*.5,uRes.y*.5-gl_FragCoord.y/u
    try{gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,at)}catch(e){return}
    gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.uniform1i(U.uTex,0);
-   car.appendChild(cv);car.classList.add('gl');R.ok=true;R.size()});
+   car.appendChild(cv);car.classList.add('webgl');   /* not 'gl': that class is the glyph viewer's sticky bar on phones */R.ok=true;R.size()});
   return R})();
  /* pinned: the ring turns through every poster once across the section's extra scroll; drag still adds its own turn on top */
  const sec=document.getElementById('playground'),pin=!red&&!!sec;
  let stk=48,span=1,pt=24;
- function pinSize(){if(!pin)return;const H=innerHeight,ch=car.offsetHeight;stk=48+Math.max(0,(H-48-ch)/2);span=H*(innerWidth<700?1.2:1.4);
+ function pinSize(){if(!pin)return;const H=innerHeight,ch=car.offsetHeight;stk=Math.round(48+Math.max(0,(H-48-ch)/2));   /* whole pixels: Safari leaves a hairline at a half-pixel sticky edge */span=H*(innerWidth<700?1.2:1.4);
   pt=parseFloat(getComputedStyle(sec).paddingTop)||0;sec.style.setProperty('--stk',stk.toFixed(1)+'px');sec.style.setProperty('--sp',span.toFixed(0)+'px')}
  if(pin){sec.classList.add('pin');const sp=document.createElement('div');sp.className='pinsp';sp.setAttribute('aria-hidden','true');sec.appendChild(sp);pinSize();
   new ResizeObserver(()=>{pinSize();scr()}).observe(car);addEventListener('resize',()=>{pinSize();scr()})}
