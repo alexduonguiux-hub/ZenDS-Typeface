@@ -43,22 +43,22 @@
 /* PAGE INVERSE: hero + playground and license turn the whole page ink-on-paper → paper-on-ink. The two colours are
    registered so the browser can interpolate them; every colour on the page derives from them, so the page fades as one. */
 @property --ink{syntax:'<color>';inherits:true;initial-value:#9c4234}
-@property --paper{syntax:'<color>';inherits:true;initial-value:#def4f5}
-html.inv{--ink:#def4f5;--paper:#9c4234;--shade:color-mix(in srgb,var(--ink) 86%,#000)}
-/* active toggle: lighter than the paper; on the inverse its exact swap partner (252−x+(126,58,45)), so the ink dot needs no jump */
-html.inv{--side-bg:#883b2e}
+@property --paper{syntax:'<color>';inherits:true;initial-value:#dce8d5}
+html.inv{--ink:#dce8d5;--paper:#9c4234;--shade:color-mix(in srgb,var(--ink) 86%,#000)}
+/* active toggle: lighter than the paper; on the inverse its exact swap partner (252−x+(124,46,13)), so the ink dot needs no jump */
+html.inv{--side-bg:#87341b}
 .swp{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:65;pointer-events:none;display:none}
 html.dot .swp{display:block}html.sw *,html.sw *::before,html.sw *::after{transition:none!important}html.dot .car{position:relative;z-index:66}html.dot .car::before,html.dot .car::after{background:none}   /* the carousel sits above the dot but is see-through: around its posters the page shows the very same blend as everywhere else (no painted copy, so no seam if a browser blends a shade off) */   /* posters are photos: keep them above the dot so it doesn't recolour them */
-.swp.a{--c:rgb(252 252 252);mix-blend-mode:difference}.swp.b{--c:rgb(126 58 45);mix-blend-mode:plus-lighter}   /* two separate layers: a wrapper would isolate the blend */
+.swp.a{--c:rgb(252 252 252);mix-blend-mode:difference}.swp.b{--c:rgb(124 46 13);mix-blend-mode:plus-lighter}   /* two separate layers: a wrapper would isolate the blend */
 html.tr.nt{transition:none}   /* the ASCII wipe does the change; the colour fade is only the fallback */
 html.tr{transition:--ink .9s cubic-bezier(.45,0,.2,1),--paper .9s cubic-bezier(.45,0,.2,1)}
 html.inv.cc:not(.cc2) #cur{background:var(--ink);mix-blend-mode:normal}
 html.inv.cc:not(.cc2) #cur span{color:var(--paper)}
-:root{color-scheme:light;--ink:#9c4234;--paper:#def4f5;--mute:var(--ink);--hair:color-mix(in srgb,var(--ink) 28%,transparent);--tint:color-mix(in srgb,var(--ink) 12%,transparent);
+:root{color-scheme:light;--ink:#9c4234;--paper:#dce8d5;--mute:var(--ink);--hair:color-mix(in srgb,var(--ink) 28%,transparent);--tint:color-mix(in srgb,var(--ink) 12%,transparent);
  --d:"ZenDS",Impact,"Arial Narrow",sans-serif;--r:"ZenDS Rounded","ZenDS",Impact,sans-serif;
  --m:clamp(16px,2.5vw,40px);--gut:clamp(12px,1.4vw,24px);--u:8px;
  --S:clamp(15px,1.2vw,18px);--M:clamp(28px,3.4vw,52px);--L:clamp(64px,10vw,170px);--P:clamp(20px,1.9vw,28px);
- --side-bg:#f2fbfb;--paper2:var(--paper);--shade:color-mix(in srgb,var(--ink) 59%,#000);--brick:var(--ink);--coral:var(--ink);--cream:var(--paper);--tone:color-mix(in srgb,var(--ink) 5.5%,transparent)}
+ --side-bg:#f1f6ee;--paper2:var(--paper);--shade:color-mix(in srgb,var(--ink) 59%,#000);--brick:var(--ink);--coral:var(--ink);--cream:var(--paper);--tone:color-mix(in srgb,var(--ink) 5.5%,transparent)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:56px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;font-kerning:normal;font-synthesis:none;font-optical-sizing:auto;-webkit-text-size-adjust:100%;text-size-adjust:100%}/* crisp type: grayscale AA (no colour fringes), exact unhinted outlines at fractional sizes, real kerning, never faux bold/italic */
 svg path{shape-rendering:geometricPrecision}
@@ -520,13 +520,13 @@ html.ob-on{overflow:hidden}
 .ob-on .hmeta{opacity:var(--hm,0)}
 .ob-on #playground{opacity:var(--c,0);translate:0 calc((1 - var(--c,0)) * 24vh)}
 
-/* custom cursor (mouse only): two discs, like the ink dot: "difference" with 252 (252−x) then plus-lighter (126,58,45) swap paper ↔ ink exactly,
-   so on either palette the disc reads as the other colour and text under it flips too. Without plus-lighter: one difference disc (#def4f5 − #9c4234 = #42b2c1), solid on the inverse */
+/* custom cursor (mouse only): two discs, like the ink dot: "difference" with 252 (252−x) then plus-lighter (124,46,13) swap paper ↔ ink exactly,
+   so on either palette the disc reads as the other colour and text under it flips too. Without plus-lighter: one difference disc (#dce8d5 − #9c4234 = #40a6a1), solid on the inverse */
 #cur,#cur2{display:none}
 @media (hover:hover) and (pointer:fine){
 html.cc,html.cc *{cursor:none!important}
 html.cc textarea,html.cc input:not([type=range]){cursor:text!important}
-html.cc :is(#cur,#cur2){display:grid;place-items:center;position:fixed;left:0;top:0;z-index:70;pointer-events:none;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#42b2c1;mix-blend-mode:difference;opacity:0;
+html.cc :is(#cur,#cur2){display:grid;place-items:center;position:fixed;left:0;top:0;z-index:70;pointer-events:none;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#40a6a1;mix-blend-mode:difference;opacity:0;
  transition:width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1),margin .45s cubic-bezier(.2,.8,.2,1),opacity .2s,scale .2s}
 html.cc #cur span{font:600 var(--S)/1 var(--d);text-transform:uppercase;letter-spacing:.05em;color:#000;white-space:nowrap;opacity:0;transform:scale(.5);transition:opacity .2s,transform .35s cubic-bezier(.2,.8,.2,1)}
 html.cc :is(#cur,#cur2).on{opacity:1}
@@ -535,7 +535,7 @@ html.cc :is(#cur,#cur2).sw{width:96px;height:96px;margin:-48px 0 0 -48px}
 html.cc #cur.sw span{opacity:1;transform:none;transition-delay:.08s}
 html.cc :is(#cur,#cur2).dn{scale:.85}
 html.cc :is(#cur,#cur2).tx{opacity:0}
-html.cc2 #cur{background:rgb(252 252 252)}html.cc2 #cur2{background:rgb(126 58 45);mix-blend-mode:plus-lighter}
+html.cc2 #cur{background:rgb(252 252 252)}html.cc2 #cur2{background:rgb(124 46 13);mix-blend-mode:plus-lighter}
 }
 
 /* floating section jumps while inside the long glyph set: back up to the tester, on to the families */
@@ -1326,7 +1326,7 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
 <script>
 /* Ink-dot switch for the page inverse: a dot opens in the middle of the screen and spreads until it fills it.
    Inside the dot every pixel already shows the other palette, because the swap is exact: a near-white (252) "difference" gives
-   252−x, then adding (126,58,45) maps paper #def4f5 ↔ ink #9c4234 (252: above every channel of both colours, so the difference never folds back) and every mix of the two in between. The page
+   252−x, then adding (124,46,13) maps paper #dce8d5 ↔ ink #9c4234 (252: above every channel of both colours, so the difference never folds back) and every mix of the two in between. The page
    underneath stays live (scrolling, animation); when the dot covers the screen the real colours swap in the same frame
    and the dot goes away. Without blend support or with reduced motion the colours simply fade. */
 (()=>{const R=document.documentElement;const INKDOT=true;
@@ -1360,7 +1360,7 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
     if(v>=1){if(run<0)run=i;continue}
     if(run>=0){ca.fillRect(D(run),Y0,D(i)-D(run),Yh);run=-1}
     if(v>0){const k=Math.min(n-1,Math.max(0,Math.floor((1-v)*n+(hash(i*7+tk,j*13)-.5)*2.2)));ca.drawImage(GL[k],D(i),Y0,D(i+1)-D(i),Yh)}}}
-  cb.setTransform(1,0,0,1,0,0);cb.globalCompositeOperation='copy';cb.drawImage(L[0],0,0);cb.globalCompositeOperation='source-in';cb.fillStyle='#7e3a2d';cb.fillRect(0,0,w,h);cb.globalCompositeOperation='source-over'}
+  cb.setTransform(1,0,0,1,0,0);cb.globalCompositeOperation='copy';cb.drawImage(L[0],0,0);cb.globalCompositeOperation='source-in';cb.fillStyle='#7c2e0d';cb.fillRect(0,0,w,h);cb.globalCompositeOperation='source-over'}
  const T=1100,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let busy=false,want=false;
  function run(){if(want===R.classList.contains('inv')){busy=false;window.ZBUSY=false;dispatchEvent(new Event('zswap-done'));return}
   busy=true;window.ZBUSY=true;const W=innerWidth,H=ZVH('l'),F=Math.max(48,Math.min(W,H)*.16),far=Math.hypot(W,H)/2+F*2.3+40,t0=performance.now(),to=want;
