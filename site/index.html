@@ -29,8 +29,8 @@
 (()=>{const R=document.documentElement;if(!R.classList.contains('ob-on')&&(!location.hash||/^#(top|playground|languages|license)$/.test(location.hash)))R.classList.add('inv')})();   /* the intro itself stays on paper */</script>
 <meta name="description" content="ZenDS and ZenDS Rounded — a condensed display typeface family by Đìzai Studio. Variable weight 400–700 and italic, full Vietnamese, Latin and Cyrillic. One license for every use.">
 <style>
-@font-face{font-family:"ZenDS";src:url("fonts/ZenDS-VF-1000.woff2") format("woff2");font-weight:400 700;font-display:block}
-@font-face{font-family:"ZenDS Rounded";src:url("fonts/ZenDSRounded-VF-1000.woff2") format("woff2");font-weight:400 700;font-display:block}
+@font-face{font-family:"ZenDS";src:url("fonts/ZenDS-VF-1000.woff2?v=r67") format("woff2");font-weight:400 700;font-display:block}
+@font-face{font-family:"ZenDS Rounded";src:url("fonts/ZenDSRounded-VF-1000.woff2?v=r67") format("woff2");font-weight:400 700;font-display:block}
 /* ───────── grid module ─────────
    12 columns · gutter --gut · margin --m · baseline unit --u (8px)
    type scale (one family, three sizes that matter):
@@ -43,22 +43,22 @@
 /* PAGE INVERSE: hero + playground and license turn the whole page ink-on-paper → paper-on-ink. The two colours are
    registered so the browser can interpolate them; every colour on the page derives from them, so the page fades as one. */
 @property --ink{syntax:'<color>';inherits:true;initial-value:#9c4234}
-@property --paper{syntax:'<color>';inherits:true;initial-value:#d7dfc8}
-html.inv{--ink:#d7dfc8;--paper:#9c4234;--shade:color-mix(in srgb,var(--ink) 86%,#000)}
-/* active toggle: lighter than the paper; on the inverse its exact swap partner (252−x+(119,37,0)), so the ink dot needs no jump */
-html.inv{--side-bg:#842f13}
+@property --paper{syntax:'<color>';inherits:true;initial-value:#def4f5}
+html.inv{--ink:#def4f5;--paper:#9c4234;--shade:color-mix(in srgb,var(--ink) 86%,#000)}
+/* active toggle: lighter than the paper; on the inverse its exact swap partner (252−x+(126,58,45)), so the ink dot needs no jump */
+html.inv{--side-bg:#883b2e}
 .swp{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:65;pointer-events:none;display:none}
 html.dot .swp{display:block}html.sw *,html.sw *::before,html.sw *::after{transition:none!important}html.dot .car{position:relative;z-index:66}html.dot .car::before,html.dot .car::after{background:none}   /* the carousel sits above the dot but is see-through: around its posters the page shows the very same blend as everywhere else (no painted copy, so no seam if a browser blends a shade off) */   /* posters are photos: keep them above the dot so it doesn't recolour them */
-.swp.a{--c:rgb(252 252 252);mix-blend-mode:difference}.swp.b{--c:rgb(119 37 0);mix-blend-mode:plus-lighter}   /* two separate layers: a wrapper would isolate the blend */
+.swp.a{--c:rgb(252 252 252);mix-blend-mode:difference}.swp.b{--c:rgb(126 58 45);mix-blend-mode:plus-lighter}   /* two separate layers: a wrapper would isolate the blend */
 html.tr.nt{transition:none}   /* the ASCII wipe does the change; the colour fade is only the fallback */
 html.tr{transition:--ink .9s cubic-bezier(.45,0,.2,1),--paper .9s cubic-bezier(.45,0,.2,1)}
 html.inv.cc:not(.cc2) #cur{background:var(--ink);mix-blend-mode:normal}
 html.inv.cc:not(.cc2) #cur span{color:var(--paper)}
-:root{color-scheme:light;--ink:#9c4234;--paper:#d7dfc8;--mute:var(--ink);--hair:color-mix(in srgb,var(--ink) 28%,transparent);--tint:color-mix(in srgb,var(--ink) 12%,transparent);
+:root{color-scheme:light;--ink:#9c4234;--paper:#def4f5;--mute:var(--ink);--hair:color-mix(in srgb,var(--ink) 28%,transparent);--tint:color-mix(in srgb,var(--ink) 12%,transparent);
  --d:"ZenDS",Impact,"Arial Narrow",sans-serif;--r:"ZenDS Rounded","ZenDS",Impact,sans-serif;
  --m:clamp(16px,2.5vw,40px);--gut:clamp(12px,1.4vw,24px);--u:8px;
  --S:clamp(15px,1.2vw,18px);--M:clamp(28px,3.4vw,52px);--L:clamp(64px,10vw,170px);--P:clamp(20px,1.9vw,28px);
- --side-bg:#eff2e9;--paper2:var(--paper);--shade:color-mix(in srgb,var(--ink) 59%,#000);--brick:var(--ink);--coral:var(--ink);--cream:var(--paper);--tone:color-mix(in srgb,var(--ink) 5.5%,transparent)}
+ --side-bg:#f2fbfb;--paper2:var(--paper);--shade:color-mix(in srgb,var(--ink) 59%,#000);--brick:var(--ink);--coral:var(--ink);--cream:var(--paper);--tone:color-mix(in srgb,var(--ink) 5.5%,transparent)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:56px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;font-kerning:normal;font-synthesis:none;font-optical-sizing:auto;-webkit-text-size-adjust:100%;text-size-adjust:100%}/* crisp type: grayscale AA (no colour fringes), exact unhinted outlines at fractional sizes, real kerning, never faux bold/italic */
 svg path{shape-rendering:geometricPrecision}
@@ -310,6 +310,7 @@ input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent;box
 .card{position:absolute;left:calc(var(--cw,300px)/-2);top:calc(var(--cw,300px)/-2);width:var(--cw,300px);height:var(--cw,300px);margin:0;transform:rotateY(calc(var(--i)*var(--st,22.5deg)*-1)) translateZ(calc(var(--R,600px)*-1)) translateY(var(--oy,0px)) rotate(var(--rz,0rad)) scale(var(--sc,1));backface-visibility:hidden}
 .card img{display:block;width:100%;height:100%;pointer-events:none}
 .glc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.car.pf:focus-visible{outline:0}   /* clicked, dragged or tapped: no focus ring (it read as two stray lines across the page); Tab or ← → bring it back */
 .car.webgl .ring{opacity:0}
 .car.webgl{perspective:none}.car.webgl .ring{transform:none!important;transform-style:flat}.car.webgl .card{transform:none}   /* WebGL draws the ring: keep the hidden CSS ring flat, so the carousel is a plain 2D layer (Safari won't blend across a 3D one) */
 .car.webgl::before,.car.webgl::after{background:none}   /* the shader fades the posters' sides itself (as alpha), so the paper behind shows through and swaps with the page */
@@ -519,13 +520,13 @@ html.ob-on{overflow:hidden}
 .ob-on .hmeta{opacity:var(--hm,0)}
 .ob-on #playground{opacity:var(--c,0);translate:0 calc((1 - var(--c,0)) * 24vh)}
 
-/* custom cursor (mouse only): two discs, like the ink dot: "difference" with 252 (252−x) then plus-lighter (119,37,0) swap paper ↔ ink exactly,
-   so on either palette the disc reads as the other colour and text under it flips too. Without plus-lighter: one difference disc (#d7dfc8 − #9c4234 = #3b9d94), solid on the inverse */
+/* custom cursor (mouse only): two discs, like the ink dot: "difference" with 252 (252−x) then plus-lighter (126,58,45) swap paper ↔ ink exactly,
+   so on either palette the disc reads as the other colour and text under it flips too. Without plus-lighter: one difference disc (#def4f5 − #9c4234 = #42b2c1), solid on the inverse */
 #cur,#cur2{display:none}
 @media (hover:hover) and (pointer:fine){
 html.cc,html.cc *{cursor:none!important}
 html.cc textarea,html.cc input:not([type=range]){cursor:text!important}
-html.cc :is(#cur,#cur2){display:grid;place-items:center;position:fixed;left:0;top:0;z-index:70;pointer-events:none;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#3b9d94;mix-blend-mode:difference;opacity:0;
+html.cc :is(#cur,#cur2){display:grid;place-items:center;position:fixed;left:0;top:0;z-index:70;pointer-events:none;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#42b2c1;mix-blend-mode:difference;opacity:0;
  transition:width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1),margin .45s cubic-bezier(.2,.8,.2,1),opacity .2s,scale .2s}
 html.cc #cur span{font:600 var(--S)/1 var(--d);text-transform:uppercase;letter-spacing:.05em;color:#000;white-space:nowrap;opacity:0;transform:scale(.5);transition:opacity .2s,transform .35s cubic-bezier(.2,.8,.2,1)}
 html.cc :is(#cur,#cur2).on{opacity:1}
@@ -534,7 +535,7 @@ html.cc :is(#cur,#cur2).sw{width:96px;height:96px;margin:-48px 0 0 -48px}
 html.cc #cur.sw span{opacity:1;transform:none;transition-delay:.08s}
 html.cc :is(#cur,#cur2).dn{scale:.85}
 html.cc :is(#cur,#cur2).tx{opacity:0}
-html.cc2 #cur{background:rgb(252 252 252)}html.cc2 #cur2{background:rgb(119 37 0);mix-blend-mode:plus-lighter}
+html.cc2 #cur{background:rgb(252 252 252)}html.cc2 #cur2{background:rgb(126 58 45);mix-blend-mode:plus-lighter}
 }
 
 /* floating section jumps while inside the long glyph set: back up to the tester, on to the families */
@@ -569,7 +570,7 @@ html.cc2 #cur{background:rgb(252 252 252)}html.cc2 #cur2{background:rgb(119 37 0
 
 <section id="playground" aria-label="Playground">
  <div class="g">
- <div class="car" id="car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Posters set in ZenDS"><div class="ring" id="ring"><figure class="card" style="--i:0"><img src="play/s1.webp" alt="ZenDS Typeface poster: Default + Rounded" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:1"><img src="play/s2.webp" alt="Billboard: Bánh mì de M. Vũ est désormais disponible à Paris" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:2"><img src="play/s3.webp" alt="Bánh mì de M. Vũ poster: Les saveurs de la culture culinaire vietnamienne" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:3"><img src="play/s4.webp" alt="ZenDS alphabet, figures and symbols set large on coral" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:4"><img src="play/s5.webp" alt="ZenDS Weather: HCM City 32–36°C" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:5"><img src="play/s6.webp" alt="Nón lá hồn Việt: conical hats lettered in ZenDS" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:6"><img src="play/s7.webp" alt="Run stats set in ZenDS: 23.78 km, 169 bpm" width="900" height="900" draggable="false"></figure></div></div>
+ <div class="car" id="car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Posters set in ZenDS"><div class="ring" id="ring"><figure class="card" style="--i:0"><img src="play/s1.webp" alt="ZenDS Typeface poster: Default + Rounded" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:1"><img src="play/s2.webp" alt="Billboard: Bánh mì de M. Vũ est désormais disponible à Paris" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:2"><img src="play/s3.webp" alt="Bánh mì de M. Vũ poster: Les saveurs de la culture culinaire vietnamienne" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:3"><img src="play/s4.webp?v=2" alt="ZenDS alphabet, figures and symbols set large in plum on pink" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:4"><img src="play/s5.webp?v=2" alt="ZenDS Weather: HCM City 32–36°C" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:5"><img src="play/s6.webp" alt="Nón lá hồn Việt: conical hats lettered in ZenDS" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:6"><img src="play/s7.webp" alt="Run stats set in ZenDS: 23.78 km, 169 bpm" width="900" height="900" draggable="false"></figure></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lensdefs"></defs></svg>
  </div>
 </section>
@@ -648,7 +649,7 @@ CHỮ ĐẸP</textarea>
   <ul>
    <li>Print, packaging, logos</li><li>Web, apps, video</li><li>Unlimited users</li><li>Free updates forever</li>
   </ul>
-  <div class="acts"><a class="btn solid" id="buylic" href="mailto:hello@dizai.studio?subject=ZenDS%20license"><span>Buy license</span><span class="v">$229</span></a><a class="btn" id="trial" href="ZenDS-v1.000-Trial.zip"><span>Free trial · Regular</span><span class="v">293 KB</span></a></div>
+  <div class="acts"><a class="btn solid" id="buylic" href="mailto:hello@dizai.studio?subject=ZenDS%20license"><span>Buy license</span><span class="v">$229</span></a><a class="btn" id="trial" href="ZenDS-v1.000-Trial.zip"><span>Free trial · Regular</span><span class="v">296 KB</span></a></div>
   <p class="note">Trial: personal, non-commercial use.</p>
  </div>
 </section>
@@ -831,7 +832,7 @@ new ResizeObserver(placeMetrics).observe(document.querySelector('.gfig'));docume
  if(!fig||!svg)return;const cache={},NS='http://www.w3.org/2000/svg';let on=false,tok=0;
  /* touch screens: tap toggles the outline, so say so (also once a finger is seen, for hybrids) */
  const key=()=>(document.getElementById('gf-r').getAttribute('aria-pressed')==='true'?'ZenDSRounded':'ZenDS')+'-'+((document.querySelector('#gw [aria-pressed=true]')||{dataset:{w:700}}).dataset.w);
- const load=k=>cache[k]||(cache[k]=fetch('fonts/outline/'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete cache[k];return null}));
+ const load=k=>cache[k]||(cache[k]=fetch('fonts/outline/'+k+'.json?v=r67').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete cache[k];return null}));
  async function draw(){if(!on)return;const t=++tok,d=await load(key());if(t!==tok||!on)return;
   const ch=gtx.textContent,cp=ch.codePointAt(0).toString(16),cs=d&&d.c[cp];svg.textContent='';
   if(!cs){pts.textContent='No outline';return}
@@ -897,13 +898,14 @@ new ResizeObserver(placeMetrics).observe(document.querySelector('.gfig'));docume
   else if(!pin&&!red&&!hover&&idle>1500){a+=dt*.004}
   paint();raf=vis?requestAnimationFrame(tick):0}
  const k=()=>step/(cw*1.05);
- car.addEventListener('pointerdown',e=>{drag={x:e.clientX,a,t:e.timeStamp,px:e.clientX};target=null;v=0;car.setPointerCapture(e.pointerId);car.classList.add('drag')});
+ car.addEventListener('pointerdown',e=>{car.classList.add('pf');drag={x:e.clientX,a,t:e.timeStamp,px:e.clientX};target=null;v=0;car.setPointerCapture(e.pointerId);car.classList.add('drag')});
  car.addEventListener('pointermove',e=>{if(!drag)return;a=drag.a-(e.clientX-drag.x)*k();const dt=e.timeStamp-drag.t;if(dt>0){v=-(e.clientX-drag.px)*k()/dt}drag.t=e.timeStamp;drag.px=e.clientX});
  const up=()=>{if(!drag)return;drag=null;idle=0;car.classList.remove('drag');if(Math.abs(v)<.02){v=0;target=Math.round(a/step)*step}};
  car.addEventListener('pointerup',up);car.addEventListener('pointercancel',up);
  let wt=0;car.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();target=null;v=0;a+=e.deltaX*k();idle=0;clearTimeout(wt);wt=setTimeout(()=>{target=Math.round(a/step)*step},140)},{passive:false});
  car.addEventListener('pointerenter',()=>hover=true);car.addEventListener('pointerleave',()=>{hover=false});
- car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}if(e.key==='ArrowRight'){go(1);e.preventDefault()}});
+ car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')car.classList.remove('pf');if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}if(e.key==='ArrowRight'){go(1);e.preventDefault()}});
+ car.addEventListener('blur',()=>car.classList.remove('pf'));
  /* WebGL: one shader ray-casts the same ring the CSS draws (camera at the ring's centre, flat cards at distance R),
     and bends each poster as one image, continuously with its angle: water-drop bulge, rim bent out,
     spectral dispersion (six wavelengths refracted differently), blur growing with the bend. */
@@ -1324,7 +1326,7 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
 <script>
 /* Ink-dot switch for the page inverse: a dot opens in the middle of the screen and spreads until it fills it.
    Inside the dot every pixel already shows the other palette, because the swap is exact: a near-white (252) "difference" gives
-   252−x, then adding (119,37,0) maps paper #d7dfc8 ↔ ink #9c4234 (252 = the difference that makes the swap exact in all three channels) and every mix of the two in between. The page
+   252−x, then adding (126,58,45) maps paper #def4f5 ↔ ink #9c4234 (252: above every channel of both colours, so the difference never folds back) and every mix of the two in between. The page
    underneath stays live (scrolling, animation); when the dot covers the screen the real colours swap in the same frame
    and the dot goes away. Without blend support or with reduced motion the colours simply fade. */
 (()=>{const R=document.documentElement;const INKDOT=true;
@@ -1358,7 +1360,7 @@ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:t
     if(v>=1){if(run<0)run=i;continue}
     if(run>=0){ca.fillRect(D(run),Y0,D(i)-D(run),Yh);run=-1}
     if(v>0){const k=Math.min(n-1,Math.max(0,Math.floor((1-v)*n+(hash(i*7+tk,j*13)-.5)*2.2)));ca.drawImage(GL[k],D(i),Y0,D(i+1)-D(i),Yh)}}}
-  cb.setTransform(1,0,0,1,0,0);cb.globalCompositeOperation='copy';cb.drawImage(L[0],0,0);cb.globalCompositeOperation='source-in';cb.fillStyle='#772500';cb.fillRect(0,0,w,h);cb.globalCompositeOperation='source-over'}
+  cb.setTransform(1,0,0,1,0,0);cb.globalCompositeOperation='copy';cb.drawImage(L[0],0,0);cb.globalCompositeOperation='source-in';cb.fillStyle='#7e3a2d';cb.fillRect(0,0,w,h);cb.globalCompositeOperation='source-over'}
  const T=1100,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let busy=false,want=false;
  function run(){if(want===R.classList.contains('inv')){busy=false;window.ZBUSY=false;dispatchEvent(new Event('zswap-done'));return}
   busy=true;window.ZBUSY=true;const W=innerWidth,H=ZVH('l'),F=Math.max(48,Math.min(W,H)*.16),far=Math.hypot(W,H)/2+F*2.3+40,t0=performance.now(),to=want;
