@@ -29,8 +29,8 @@
 (()=>{const R=document.documentElement;if(!R.classList.contains('ob-on')&&(!location.hash||/^#(top|playground|languages|license)$/.test(location.hash)))R.classList.add('inv')})();   /* the intro itself stays on paper */</script>
 <meta name="description" content="ZenDS and ZenDS Rounded — a condensed display typeface family by Đìzai Studio. Variable weight 400–700 and italic, full Vietnamese, Latin and Cyrillic. One license for every use.">
 <style>
-@font-face{font-family:"ZenDS";src:url("fonts/ZenDS-VF-1000.woff2?v=r67") format("woff2");font-weight:400 700;font-display:block}
-@font-face{font-family:"ZenDS Rounded";src:url("fonts/ZenDSRounded-VF-1000.woff2?v=r69") format("woff2");font-weight:400 700;font-display:block}
+@font-face{font-family:"ZenDS";src:url("fonts/ZenDS-VF-1000.woff2?v=r70") format("woff2");font-weight:400 700;font-display:block}
+@font-face{font-family:"ZenDS Rounded";src:url("fonts/ZenDSRounded-VF-1000.woff2?v=r70") format("woff2");font-weight:400 700;font-display:block}
 /* ───────── grid module ─────────
    12 columns · gutter --gut · margin --m · baseline unit --u (8px)
    type scale (one family, three sizes that matter):
@@ -649,7 +649,7 @@ CHỮ ĐẸP</textarea>
   <ul>
    <li>Print, packaging, logos</li><li>Web, apps, video</li><li>Unlimited users</li><li>Free updates forever</li>
   </ul>
-  <div class="acts"><a class="btn solid" id="buylic" href="mailto:hello@dizai.studio?subject=ZenDS%20license"><span>Buy license</span><span class="v">$229</span></a><a class="btn" id="trial" href="ZenDS-v1.000-Trial.zip"><span>Free trial · Regular</span><span class="v">295 KB</span></a></div>
+  <div class="acts"><a class="btn solid" id="buylic" href="mailto:hello@dizai.studio?subject=ZenDS%20license"><span>Buy license</span><span class="v">$229</span></a><a class="btn" id="trial" href="ZenDS-v1.000-Trial.zip"><span>Free trial · Regular</span><span class="v">294 KB</span></a></div>
   <p class="note">Trial: personal, non-commercial use.</p>
  </div>
 </section>
@@ -832,7 +832,7 @@ new ResizeObserver(placeMetrics).observe(document.querySelector('.gfig'));docume
  if(!fig||!svg)return;const cache={},NS='http://www.w3.org/2000/svg';let on=false,tok=0;
  /* touch screens: tap toggles the outline, so say so (also once a finger is seen, for hybrids) */
  const key=()=>(document.getElementById('gf-r').getAttribute('aria-pressed')==='true'?'ZenDSRounded':'ZenDS')+'-'+((document.querySelector('#gw [aria-pressed=true]')||{dataset:{w:700}}).dataset.w);
- const load=k=>cache[k]||(cache[k]=fetch('fonts/outline/'+k+'.json?v=r67').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete cache[k];return null}));
+ const load=k=>cache[k]||(cache[k]=fetch('fonts/outline/'+k+'.json?v=r70').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete cache[k];return null}));
  async function draw(){if(!on)return;const t=++tok,d=await load(key());if(t!==tok||!on)return;
   const ch=gtx.textContent,cp=ch.codePointAt(0).toString(16),cs=d&&d.c[cp];svg.textContent='';
   if(!cs){pts.textContent='No outline';return}
